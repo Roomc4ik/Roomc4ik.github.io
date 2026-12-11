@@ -26,12 +26,9 @@
 }
 .reel-card.is-sound .reel-card__sound{ color: var(--bg); background: var(--accent); border-color: var(--accent); }
 
-/* cards rise from below; only in the first row every second one drops from above
-   (a card of a lower row coming from above would cover the video over it) */
+/* every card rises from below: one coming from above covers whatever stands over it */
 .reel-card.reveal{ filter: none; transition: opacity .9s cubic-bezier(.2,.8,.2,1), transform 1s cubic-bezier(.16,.84,.28,1); }
 .reel-card.reveal:nth-child(n){ transform: translateY(140px); }
-@media (min-width: 641px){ .reel-card.reveal:nth-child(2){ transform: translateY(-140px); } }
-@media (min-width: 1025px){ .reel-card.reveal:nth-child(4){ transform: translateY(-140px); } }
 .reel-card.reveal:nth-child(3n+2){ transition-delay: .12s; }
 .reel-card.reveal:nth-child(3n){ transition-delay: .24s; }
 /* от 1025px: 4 ролика в ряд; сетка из 8 половинок, неполный последний ряд ставим по центру */
