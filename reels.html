@@ -202,7 +202,7 @@ img,video{display:block;max-width:100%}
           <div class="hero__cta rv"><a href="https://t.me/Shelmyr" target="_blank" rel="noopener" class="btn btn--acc">Написать в Telegram</a><a href="#work" class="btn btn--line">Все работы</a></div>
         </div>
         <div class="mon rv">
-          <video id="mon" muted loop playsinline preload="auto" poster="video/raremod.jpg" aria-label="RARE MOD, имиджевый ролик"></video>
+          <video id="mon" muted autoplay loop playsinline preload="auto" poster="video/raremod.jpg" aria-label="RARE MOD, имиджевый ролик"></video>
           <button type="button" class="mon__snd" id="monSnd" aria-pressed="false">Включить звук</button>
         </div>
       </div>
@@ -281,14 +281,21 @@ img,video{display:block;max-width:100%}
   ];
   CLIPS.forEach(function(c){c.src='video/'+c.f+'.mp4?v=2';c.poster='video/'+c.f+'.jpg';c.dur=0});
 
-  // works grid: own order, RARE MOD third
+  // autoplay: muted video should start by itself; if the browser refuses, retry on canplay, tab focus or the first gesture
+  var pend=[];
+  function prep(v){v.muted=true;v.defaultMuted=true;v.playsInline=true;v.setAttribute('muted','');v.setAttribute('playsinline','')}
+  function tryPlay(v){var p=v.play();if(p&&p.catch)p.catch(function(){if(pend.indexOf(v)<0)pend.push(v)})}
+  function retry(){var a=pend;pend=[];a.forEach(function(v){if(v.__want&&v.__want())tryPlay(v)})}
+  ['pointerdown','touchstart','keydown','scroll','visibilitychange','focus'].forEach(function(e){addEventListener(e,retry,{passive:true})});
+  // works grid: own order, RARE MOD in the middle column
   var works=$('#works');
-  ['japan','celimax','raremod','creo-1','creo-2','creo-4'].map(function(f){return CLIPS.filter(function(c){return c.f===f})[0]}).forEach(function(c,i){
+  ['japan','raremod','celimax','creo-1','creo-2','creo-4'].map(function(f){return CLIPS.filter(function(c){return c.f===f})[0]}).forEach(function(c,i){
     var el=d.createElement('div'); el.className='card rv'; el.tabIndex=0; el.setAttribute('role','button');
     el.setAttribute('aria-label',c.name+': нажмите, чтобы включить звук');
     el.innerHTML='<div class="card__v"><video src="'+c.src+'" poster="'+c.poster+'" muted loop playsinline preload="metadata"></video><span class="card__snd">Звук</span></div><div class="card__cap"><b>'+c.name+'</b><span>'+c.type+'</span></div>';
     works.appendChild(el);
-    var v=el.querySelector('video');
+    var v=el.querySelector('video'); prep(v); v.__want=function(){return v.__vis};
+    v.addEventListener('canplay',function(){if(v.__vis&&v.paused)tryPlay(v)});
     function setDur(){if(v.duration&&isFinite(v.duration)&&!c.dur){c.dur=v.duration;buildTL()}}
     v.addEventListener('loadedmetadata',setDur); setDur();
     el.addEventListener('click',function(){cardSound(el)});
@@ -302,13 +309,15 @@ img,video{display:block;max-width:100%}
     if(on){setMonSound(false);v.muted=false;v.currentTime=0;v.play();el.classList.add('is-sound');el.querySelector('.card__snd').textContent='Выключить звук'}
   }
   if('IntersectionObserver' in window){
-    var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target.querySelector('video');if(e.isIntersecting){var p=v.play();if(p&&p.catch)p.catch(function(){})}else v.pause()})},{threshold:.35});
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target.querySelector('video');v.__vis=e.isIntersecting;if(e.isIntersecting)tryPlay(v);else v.pause()})},{threshold:.35});
     cards.forEach(function(c){io.observe(c)});
   }
 
   // monitor + timeline: only RARE MOD
   var TL=CLIPS.slice(0,1);
-  var mon=$('#mon'), cur=0, playing=!reduce, seen=true;
+  var mon=$('#mon'), cur=0, playing=true, seen=true;
+  prep(mon); mon.__want=function(){return playing&&seen};
+  mon.addEventListener('canplay',function(){if(playing&&seen&&mon.paused)tryPlay(mon)});
   var track=$('#track'), ruler=$('#ruler'), ph=$('#ph'), area=$('#area');
   TL.forEach(function(c,i){
     var b=d.createElement('div'); b.className='clip'; b.style.backgroundImage='url('+c.poster+')';
@@ -332,7 +341,7 @@ img,video{display:block;max-width:100%}
     var c=TL[cur];
     mon.src=c.src; mon.poster=c.poster;
     mon.addEventListener('loadedmetadata',function h(){mon.removeEventListener('loadedmetadata',h);if(at)mon.currentTime=Math.min(at,(mon.duration||at)-.1);if(!c.dur&&isFinite(mon.duration)){c.dur=mon.duration;buildTL()}});
-    if(playing&&seen){var p=mon.play();if(p&&p.catch)p.catch(function(){})}
+    if(playing&&seen)tryPlay(mon)
     TL.forEach(function(x,k){x.el.classList.toggle('on',k===cur)});
     $('#tlName').innerHTML=c.name+'<span>'+c.type+'</span>';
   }
@@ -358,13 +367,13 @@ img,video{display:block;max-width:100%}
   var IPLAY='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15L19.5 12z"/></svg>', IPAUSE='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.5h4.5v15H6zM13.5 4.5H18v15h-4.5z"/></svg>';
   function drawPlay(){pb.innerHTML=playing?IPAUSE:IPLAY;pb.setAttribute('aria-label',playing?'Пауза':'Смотреть')}
   var pb=$('#play');
-  function setPlay(on){playing=on;drawPlay();if(on&&seen){var p=mon.play();if(p&&p.catch)p.catch(function(){})}else mon.pause()}
+  function setPlay(on){playing=on;drawPlay();if(on&&seen)tryPlay(mon);else mon.pause()}
   pb.addEventListener('click',function(){setPlay(!playing)});
   var ms=$('#monSnd');
   function setMonSound(on){mon.muted=!on;ms.setAttribute('aria-pressed',on?'true':'false');ms.textContent=on?'Выключить звук':'Включить звук'}
   ms.addEventListener('click',function(){var on=mon.muted;if(on){muteCards();if(!playing)setPlay(true)}setMonSound(on)});
   if('IntersectionObserver' in window){
-    new IntersectionObserver(function(es){seen=es[0].isIntersecting;if(seen&&playing){var p=mon.play();if(p&&p.catch)p.catch(function(){})}else mon.pause()},{threshold:.2}).observe($('.mon'));
+    new IntersectionObserver(function(es){seen=es[0].isIntersecting;if(seen&&playing)tryPlay(mon);else mon.pause()},{threshold:.2}).observe($('.mon'));
   }
   addEventListener('resize',buildTL);
   drawPlay();
