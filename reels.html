@@ -279,7 +279,7 @@ img,video{display:block;max-width:100%}
     {f:'creo-2',name:'Строительство нового ресторана',type:'Реклама, говорящая голова'},
     {f:'velta',name:'Карта VELTA',type:'Моушн, концепт рекламы'}
   ];
-  CLIPS.forEach(function(c){c.src='video/'+c.f+'.mp4?v=2';c.poster='video/'+c.f+'.jpg';c.dur=0});
+  CLIPS.forEach(function(c){c.src='video/'+c.f+'.mp4?v=3';c.poster='video/'+c.f+'.jpg';c.dur=0});
 
   // autoplay: muted video should start by itself; if the browser refuses, retry on canplay, tab focus or the first gesture
   var pend=[];
@@ -292,7 +292,7 @@ img,video{display:block;max-width:100%}
   ['japan','raremod','celimax','creo-1','creo-2','velta'].map(function(f){return CLIPS.filter(function(c){return c.f===f})[0]}).forEach(function(c,i){
     var el=d.createElement('div'); el.className='card rv'; el.tabIndex=0; el.setAttribute('role','button');
     el.setAttribute('aria-label',c.name+': нажмите, чтобы включить звук');
-    el.innerHTML='<div class="card__v"><video src="'+c.src+'" poster="'+c.poster+'" muted loop playsinline preload="metadata"></video><span class="card__snd">Звук</span></div><div class="card__cap"><b>'+c.name+'</b><span>'+c.type+'</span></div>';
+    el.innerHTML='<div class="card__v"><video src="'+c.src+'" poster="'+c.poster+'" muted loop playsinline preload="none"></video><span class="card__snd">Звук</span></div><div class="card__cap"><b>'+c.name+'</b><span>'+c.type+'</span></div>';
     works.appendChild(el);
     var v=el.querySelector('video'); prep(v); v.__want=function(){return v.__vis};
     v.addEventListener('canplay',function(){if(v.__vis&&v.paused)tryPlay(v)});
