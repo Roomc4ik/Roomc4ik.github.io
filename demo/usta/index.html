@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>USTA: барбершоп в Алматы</title>
+<meta name="description" content="Концепт-лендинг барбершопа с онлайн-записью: прайс, мастера, выбор времени. Сделан для портфолио Shelmy.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#111110; --paper2:#191816; --ink:#ECE8E0; --mute:#8E8980; --line:#2A2926; --line2:#3A3834;
+  --red:#D63A2F; --red2:#B92D23; --sage:#1B211C;
+  --disp:'Dela Gothic One', 'Arial Black', sans-serif;
+  --body:'Onest', system-ui, sans-serif;
+  --pad:clamp(20px,4vw,56px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);font:400 16px/1.55 var(--body);overflow-x:clip;font-variant-numeric:tabular-nums}
+img{display:block;max-width:100%}
+a{color:inherit}
+button,input{font:inherit;color:inherit}
+.wrap{padding-inline:var(--pad);max-width:1440px;margin-inline:auto}
+
+.concept{background:var(--ink);color:#BDB8AE;font:500 12px/1.4 var(--body);text-align:center;padding:8px var(--pad)}
+.concept b{color:var(--paper)}
+
+/* header */
+.hdr{position:sticky;top:0;z-index:50;background:var(--paper);border-bottom:1px solid var(--line2)}
+.hdr__in{display:flex;align-items:center;gap:32px;height:66px}
+.logo{font:400 28px/1 var(--disp);text-decoration:none;letter-spacing:.02em}
+.logo i{font-style:normal;color:var(--red)}
+.nav{display:flex;gap:28px;margin-left:auto}
+.nav a{text-decoration:none;font-size:15px;font-weight:500}
+.nav a:hover{color:var(--red)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:54px;padding:0 28px;border:0;border-radius:0;cursor:pointer;text-decoration:none;font:600 16px/1 var(--body);transition:background .2s,color .2s,transform .15s}
+.btn:active{transform:translateY(1px)}
+.btn--red{background:var(--red);color:#fff}
+.btn--red:hover{background:var(--red2)}
+.btn--ink{background:var(--ink);color:var(--paper)}
+.btn--line{box-shadow:inset 0 0 0 1.5px var(--ink);background:transparent}
+.btn--line:hover{background:var(--ink);color:var(--paper)}
+.btn--sm{height:42px;padding:0 20px;font-size:15px}
+.burger{display:none;margin-left:auto;width:44px;height:44px;background:none;border:0;cursor:pointer;position:relative}
+.burger span{position:absolute;left:10px;right:10px;height:2px;background:var(--ink);transition:transform .25s}
+.burger span:nth-child(1){top:17px}.burger span:nth-child(2){top:26px}
+.burger[aria-expanded=true] span:nth-child(1){transform:translateY(4.5px) rotate(45deg)}
+.burger[aria-expanded=true] span:nth-child(2){transform:translateY(-4.5px) rotate(-45deg)}
+.mnav{display:none}
+
+/* hero */
+.hero{border-bottom:1px solid var(--line2)}
+.hero__grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);min-height:calc(100svh - 67px - 84px)}
+.kicker{font-size:14px;font-weight:500;display:flex;gap:10px;align-items:center}
+.kicker::before{content:"";width:28px;height:2px;background:var(--red)}
+.hero__ph{position:relative;overflow:hidden;background:#222;min-height:420px}
+.hero__ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:58% 50%}
+.hero__txt{display:flex;flex-direction:column;justify-content:center;padding:clamp(32px,4vw,64px) 0 clamp(32px,4vw,64px) clamp(28px,4.4vw,80px)}
+.hero__title{font:400 clamp(40px,5.6vw,92px)/.92 var(--disp);letter-spacing:-.02em;text-transform:uppercase;margin-top:clamp(18px,2vw,28px)}
+.hero__title span{display:block;white-space:nowrap}
+.hero__title .l2{color:var(--red)}
+.hero__lead{margin-top:clamp(22px,2.4vw,34px);font-size:clamp(16px,1.3vw,19px);line-height:1.5;max-width:470px}
+.hero__lead b{font-weight:600}
+.hero__slots{margin-top:28px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:14px;color:var(--mute)}
+#hs{display:flex;gap:8px;flex-wrap:wrap}
+#hs a{display:inline-flex;align-items:center;height:40px;padding:0 14px;border:1.5px solid var(--ink);color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;transition:background .2s,color .2s}
+#hs a:hover{background:var(--ink);color:var(--paper)}
+.hero__cta{margin-top:28px;display:flex;align-items:center;gap:20px;font-size:14px;color:var(--mute)}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line2)}
+.facts div{padding:18px 20px;font-size:14px;border-right:1px solid var(--line)}
+.facts div:first-child{padding-left:0}
+.facts div:last-child{border-right:0}
+.facts b{display:block;font:400 22px/1.1 var(--disp);margin-bottom:4px}
+
+/* sections */
+.sec{padding-block:clamp(64px,8vw,112px);border-bottom:1px solid var(--line2)}
+.sec__head{display:flex;justify-content:space-between;align-items:end;gap:32px;margin-bottom:clamp(32px,4vw,56px)}
+.sec__title{font:400 clamp(44px,6vw,96px)/.95 var(--disp);text-transform:uppercase;letter-spacing:-.015em}
+.sec__sub{max-width:400px;color:var(--mute)}
+
+/* price menu */
+.menu{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,.85fr);gap:clamp(24px,3vw,48px);align-items:start}
+.menu__group h3{font:400 15px/1 var(--disp);text-transform:uppercase;letter-spacing:.04em;padding-bottom:14px;border-bottom:2px solid #55524C;margin-bottom:6px;display:flex;justify-content:space-between}
+.menu__group+.menu__group{margin-top:44px}
+.item{display:grid;grid-template-columns:auto 1fr auto;gap:0 10px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--line)}
+.item__n{font-weight:600;font-size:17px}
+.item__dots{border-bottom:2px dotted #4A4741;transform:translateY(-4px)}
+.item__p{font-weight:700;font-size:18px;white-space:nowrap}
+.item__d{grid-column:1/4;font-size:14px;color:var(--mute);margin-top:2px}
+.menu__ph{position:sticky;top:96px}
+.menu__ph img{aspect-ratio:5/6;object-fit:cover;width:100%;height:auto}
+.menu__note{margin-top:28px;font-size:14px;color:#8E9A8A}
+.sec--price{border-bottom:0;padding-bottom:0}
+.pframe{background:var(--sage);border:1px solid #29322A;padding:clamp(28px,4.4vw,72px)}
+.pframe .item{border-bottom-color:rgba(236,232,224,.08)}
+.pframe .item__dots{border-bottom-color:rgba(236,232,224,.2)}
+.pframe .item__d{color:#8E9A8A}
+
+/* masters */
+.masters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,28px)}
+.mcard{display:flex;flex-direction:column}
+.mcard__ph{position:relative;aspect-ratio:4/5;overflow:hidden;background:#222}
+.mcard__ph img{width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.mcard:hover .mcard__ph img{transform:scale(1.03)}
+.mcard__lvl{position:absolute;top:0;left:0;background:var(--red);color:#fff;font-size:12px;font-weight:600;padding:8px 12px;text-transform:uppercase;letter-spacing:.04em}
+.mcard h3{font:400 34px/1 var(--disp);text-transform:uppercase;margin:18px 0 8px}
+.mcard p{color:var(--mute);font-size:15px}
+.mcard .btn{margin-top:18px;align-self:start}
+.any{background:var(--paper2);border:1px solid var(--line2);color:var(--ink);aspect-ratio:4/5;padding:clamp(24px,2.4vw,36px);display:flex;flex-direction:column;justify-content:flex-end;gap:14px}
+.any h3{font:400 clamp(34px,3vw,46px)/1 var(--disp);text-transform:uppercase;margin:0}
+.any p{color:var(--mute)}
+.any .btn{margin-top:8px}
+
+/* works */
+.gal{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:clamp(90px,8.4vw,124px);gap:clamp(10px,1.2vw,16px)}
+.gal figure{position:relative;overflow:hidden;background:#222}
+.gal img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.gal figure:hover img{transform:scale(1.04)}
+.gal figcaption{position:absolute;left:0;bottom:0;background:var(--paper);font-size:13px;font-weight:500;padding:8px 12px}
+.g1{grid-column:span 7;grid-row:span 4}
+.g2{grid-column:span 5;grid-row:span 4}
+.g3{grid-column:span 3;grid-row:span 4}
+.g4{grid-column:span 6;grid-row:span 4}
+.g5{grid-column:span 3;grid-row:span 4}
+.g6{grid-column:span 5;grid-row:span 4}
+.g7{grid-column:span 3;grid-row:span 4}
+.g8{grid-column:span 4;grid-row:span 4}
+.g2 img,.g3 img,.g7 img{object-position:50% 30%}
+.g5 img{object-position:50% 60%}
+
+/* reviews */
+.revs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:2px solid #55524C}
+.rv-card{padding:32px 32px 32px 0;display:flex;flex-direction:column;gap:20px}
+.rv-card+.rv-card{border-left:1px solid var(--line);padding-left:32px}
+.rv-card__q{font:400 64px/0.6 var(--disp);color:var(--red);height:28px}
+.rv-card p{font-size:18px;line-height:1.5}
+.rv-card footer{margin-top:auto;display:flex;justify-content:space-between;align-items:end;gap:10px;font-size:14px}
+.rv-card footer b{display:block}
+.rv-card footer span{color:var(--mute)}
+.rv-card .tag{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;border:1px solid var(--line);padding:5px 8px;color:var(--mute);white-space:nowrap}
+
+/* booking */
+.book{background:var(--paper2);color:var(--ink);border-bottom:0;border-top:1px solid var(--line2)}
+.book .sec__sub{color:#A9A398}
+.book__grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:clamp(24px,4vw,64px);align-items:start}
+#bform{min-width:0}
+.bstep{padding:26px 0;border-top:1px solid #3A3833}
+.bstep:first-child{border-top:0;padding-top:0}
+.bstep h3{font:400 15px/1 var(--disp);text-transform:uppercase;letter-spacing:.04em;margin-bottom:16px;display:flex;gap:12px}
+.bstep h3 i{font-style:normal;color:var(--red)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{height:46px;padding:0 16px;background:transparent;border:1px solid #4A4842;color:var(--ink);cursor:pointer;font-size:15px;display:inline-flex;align-items:center;gap:10px;transition:background .15s,border-color .15s,color .15s}
+.chip small{color:#A9A398;font-size:13px}
+.chip:hover{border-color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.chip[aria-pressed=true] small{color:#5F5B55}
+.chip:disabled{opacity:.3;cursor:not-allowed;text-decoration:line-through}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px}
+.slots .chip{justify-content:center;padding:0}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fld{display:grid;gap:6px}
+.fld label{font-size:13px;color:#A9A398}
+.fld input{height:54px;padding:0 16px;background:transparent;border:1px solid #4A4842;border-radius:0;outline:0;color:var(--ink);font-size:16px}
+.fld input:focus{border-color:var(--ink)}
+.fld.err input{border-color:#FF6B60}
+.fld .msg{display:none;font-size:12px;color:#FF8A80}
+.fld.err .msg{display:block}
+.sum{position:sticky;top:96px;background:var(--paper);color:var(--ink);border:1px solid var(--line2);padding:28px}
+.sum h3{font:400 24px/1 var(--disp);text-transform:uppercase;margin-bottom:18px}
+.sum dl{display:grid;grid-template-columns:auto 1fr;gap:10px 16px;font-size:15px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.sum dt{color:var(--mute)}
+.sum dd{text-align:right;font-weight:600}
+.sum__total{display:flex;justify-content:space-between;align-items:baseline;padding:18px 0}
+.sum__total b{font:400 32px/1 var(--disp)}
+.sum .btn{width:100%}
+.sum .btn[disabled]{opacity:.55;cursor:wait}
+.sum__legal{font-size:12px;color:var(--mute);margin-top:10px}
+.sum__err{display:none;font-size:13px;color:var(--red);margin-top:10px}
+.ok{display:none}
+.ok h3{color:var(--red)}
+.ok p{font-size:15px;margin-bottom:12px}
+
+/* place + footer */
+.place{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);border-bottom:1px solid var(--line2)}
+.place img{width:100%;height:100%;object-fit:cover;min-height:360px}
+.place__txt{padding:clamp(28px,4vw,56px);display:flex;flex-direction:column;gap:24px;justify-content:center}
+.place__txt h2{font:400 clamp(40px,4.5vw,72px)/.95 var(--disp);text-transform:uppercase}
+.place dl{display:grid;grid-template-columns:auto 1fr;gap:12px 24px;font-size:16px}
+.place dt{color:var(--mute)}
+.ftr{padding-block:28px;font-size:14px;color:var(--mute)}
+.ftr__in{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.soc{display:flex;gap:8px}
+.soc a{width:46px;height:46px;display:grid;place-items:center;border:1.5px solid var(--ink);color:var(--ink);transition:background .2s,color .2s}
+.soc a:hover{background:var(--ink);color:var(--paper)}
+.soc svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+
+/* reveal */
+.js .rv{opacity:0;transform:translateY(20px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}}
+
+@media (max-width:1080px){
+  .nav{display:none}
+  .hdr .btn{margin-left:auto}
+  .menu{grid-template-columns:1fr 1fr}
+  .menu__ph{display:none}
+  .facts{grid-template-columns:1fr 1fr}
+  .facts div:nth-child(2){border-right:0}
+  .facts div:nth-child(3){padding-left:0}
+  .facts div:nth-child(n+3){border-top:1px solid var(--line)}
+}
+@media (max-width:720px){
+  .hdr__in{height:58px}
+  .hdr .btn{display:none}
+  .burger{display:block}
+  .mnav{display:grid;position:fixed;inset:58px 0 auto 0;z-index:49;background:var(--paper);border-bottom:1px solid var(--line2);padding:8px var(--pad) 24px;transform:translateY(-110%);visibility:hidden;transition:transform .3s}
+  .mnav.open{transform:none;visibility:visible}
+  .mnav a{padding:16px 0;border-bottom:1px solid var(--line);text-decoration:none;font:400 26px/1 var(--disp);text-transform:uppercase}
+  .mnav .btn{margin-top:20px;font:600 16px/1 var(--body);text-transform:none;border:0}
+  .hero__grid{grid-template-columns:1fr;min-height:0}
+  .hero__txt{padding:24px 0 28px}
+  .hero__title{font-size:clamp(34px,11.4vw,80px)}
+  .hero__cta{flex-direction:column;align-items:stretch;gap:10px;text-align:center}
+  .hero__ph{order:2;min-height:0;aspect-ratio:4/3;margin-inline:calc(var(--pad)*-1)}
+  .sec__title{font-size:clamp(40px,12vw,72px)}
+  .facts div{padding:14px 12px 14px 0}
+  .facts div:nth-child(even){padding-left:12px}
+  .facts b{font-size:18px}
+  .sec__head{flex-direction:column;align-items:start;gap:14px}
+  .menu{grid-template-columns:1fr}
+  .masters{grid-template-columns:1fr;gap:40px}
+  .any{aspect-ratio:auto}
+  .gal{grid-template-columns:1fr 1fr;grid-auto-rows:auto}
+  .gal figure{grid-column:span 1!important;grid-row:auto!important;aspect-ratio:3/4}
+  .gal .g1,.gal .g4{grid-column:span 2!important;aspect-ratio:4/3}
+  .gal figcaption{font-size:12px;padding:6px 9px}
+  .pframe{margin-inline:calc(var(--pad)*-1)}
+  .revs{grid-template-columns:1fr}
+  .rv-card{padding:28px 0}
+  .rv-card+.rv-card{border-left:0;border-top:1px solid var(--line);padding-left:0}
+  .book__grid{grid-template-columns:1fr}
+  .fields{grid-template-columns:1fr}
+  #day{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(var(--pad)*-1);padding-inline:var(--pad);scrollbar-width:none}
+  #day .chip{flex:none}
+  .sum{position:static;padding:22px}
+  .place{grid-template-columns:1fr}
+  .place img{min-height:0;aspect-ratio:3/2}
+  .ftr__in{flex-direction:column}
+}
+</style>
+</head>
+<body>
+
+<header class="hdr">
+  <div class="wrap hdr__in">
+    <a href="#top" class="logo">USTA<i>.</i></a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="#price">Прайс</a>
+      <a href="#masters">Мастера</a>
+      <a href="#works">Работы</a>
+      <a href="#reviews">Отзывы</a>
+      <a href="#place">Как найти</a>
+    </nav>
+    <a href="#book" class="btn btn--red btn--sm">Записаться</a>
+    <button class="burger" id="burger" aria-label="Меню" aria-expanded="false" aria-controls="mnav"><span></span><span></span></button>
+  </div>
+</header>
+<nav class="mnav" id="mnav" aria-label="Меню">
+  <a href="#price">Прайс</a>
+  <a href="#masters">Мастера</a>
+  <a href="#works">Работы</a>
+  <a href="#place">Как найти</a>
+  <a href="#book" class="btn btn--red">Выбрать время</a>
+</nav>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero__grid">
+        <figure class="hero__ph">
+          <img src="../../img/usta/hero-wide.webp" alt="Барбер стрижёт клиента ножницами и расчёской" width="1920" height="1281" fetchpriority="high">
+        </figure>
+        <div class="hero__txt">
+          <div class="kicker rv">Барбершоп в Алматы</div>
+          <h1 class="hero__title rv"><span>Стрижём</span><span>минута</span><span class="l2">в минуту</span></h1>
+          <p class="hero__lead rv">Записались на 18:30, значит в 18:30 вы в кресле. <b>Мастер задержал больше чем на 10&nbsp;минут? Стрижка за наш счёт.</b></p>
+          <div class="hero__slots rv"><span id="hsLabel">Ближайшие окна</span><div id="hs"></div></div>
+          <div class="hero__cta rv"><a href="#book" class="btn btn--red">Выбрать время</a><span>Мужская стрижка от 7 000 ₸</span></div>
+        </div>
+      </div>
+      <div class="facts">
+        <div><b>10:00–22:00</b>каждый день</div>
+        <div><b>4 кресла</b>и зона ожидания</div>
+        <div><b>Kaspi QR</b>или картой</div>
+        <div><b>Парковка</b>во дворе</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec--price" id="price">
+    <div class="wrap">
+     <div class="pframe">
+      <div class="sec__head">
+        <h2 class="sec__title rv">Прайс</h2>
+      </div>
+      <div class="menu">
+        <div>
+          <div class="menu__group rv">
+            <h3>Стрижки</h3>
+            <div class="item"><span class="item__n">Мужская стрижка</span><span class="item__dots"></span><span class="item__p">7 000 ₸</span><span class="item__d">Мытьё, стрижка, укладка · 50 мин</span></div>
+            <div class="item"><span class="item__n">Фейд</span><span class="item__dots"></span><span class="item__p">8 000 ₸</span><span class="item__d">Плавный переход от кожи · 60 мин</span></div>
+            <div class="item"><span class="item__n">Машинкой</span><span class="item__dots"></span><span class="item__p">4 500 ₸</span><span class="item__d">Одна или две насадки · 25 мин</span></div>
+            <div class="item"><span class="item__n">Детская, до 12 лет</span><span class="item__dots"></span><span class="item__p">5 000 ₸</span><span class="item__d">40 мин</span></div>
+          </div>
+        </div>
+        <div>
+          <div class="menu__group rv">
+            <h3>Борода и бритьё</h3>
+            <div class="item"><span class="item__n">Оформление бороды</span><span class="item__dots"></span><span class="item__p">4 500 ₸</span><span class="item__d">Форма, контур, горячее полотенце · 30 мин</span></div>
+            <div class="item"><span class="item__n">Бритьё опасной бритвой</span><span class="item__dots"></span><span class="item__p">6 000 ₸</span><span class="item__d">Распаривание, бритьё, уход · 40 мин</span></div>
+          </div>
+          <div class="menu__group rv">
+            <h3>Комплексы</h3>
+            <div class="item"><span class="item__n">Стрижка и борода</span><span class="item__dots"></span><span class="item__p">10 000 ₸</span><span class="item__d">Вместо 11 500 ₸ по отдельности · 80 мин</span></div>
+            <div class="item"><span class="item__n">Отец и сын</span><span class="item__dots"></span><span class="item__p">10 500 ₸</span><span class="item__d">Две стрижки подряд у одного мастера · 90 мин</span></div>
+          </div>
+        </div>
+        <figure class="menu__ph rv">
+          <img src="../../img/usta/fade.webp" alt="Барбер делает фейд машинкой" loading="lazy" width="900" height="1080">
+        </figure>
+      </div>
+      <p class="menu__note">У топ-барбера к цене добавляется 2 000 ₸.</p>
+     </div>
+    </div>
+  </section>
+
+  <section class="sec" id="masters">
+    <div class="wrap">
+      <div class="sec__head">
+        <h2 class="sec__title rv">Мастера</h2>
+      </div>
+      <div class="masters">
+        <article class="mcard rv">
+          <div class="mcard__ph"><img src="../../img/usta/master-erlan.webp" alt="Барбер Ерлан в фартуке" loading="lazy" width="900" height="1125"><span class="mcard__lvl">Топ-барбер</span></div>
+          <h3>Ерлан</h3>
+          <p>Фейды, короткие стрижки, бритьё опасной бритвой.</p>
+          <a href="#book" class="btn btn--line btn--sm" data-master="Ерлан">Записаться к Ерлану</a>
+        </article>
+        <article class="mcard rv">
+          <div class="mcard__ph"><img src="../../img/usta/master-daniyar.webp" alt="Барбер Данияр стрижёт ножницами" loading="lazy" width="900" height="1125"></div>
+          <h3>Данияр</h3>
+          <p>Стрижки ножницами на среднюю длину, оформление бороды.</p>
+          <a href="#book" class="btn btn--line btn--sm" data-master="Данияр">Записаться к Данияру</a>
+        </article>
+        <article class="mcard mcard--any rv">
+          <div class="any">
+            <h3>Мастер не&nbsp;важен?</h3>
+            <p>Выберите «любой свободный», и мы поставим вас в ближайшее окно. Так быстрее всего попасть сегодня.</p>
+            <a href="#book" class="btn btn--red btn--sm" data-master="Любой свободный">Ближайшее время</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="works">
+    <div class="wrap">
+      <div class="sec__head">
+        <h2 class="sec__title rv">Работы</h2>
+      </div>
+      <div class="gal">
+        <figure class="g1 rv"><img src="../../img/usta/g-line.webp" alt="Фейд с выбритым пробором" loading="lazy" width="1400" height="1029"><figcaption>Фейд с выбритым пробором</figcaption></figure>
+        <figure class="g2 rv"><img src="../../img/usta/g-result.webp" alt="Текстурный кроп" loading="lazy" width="900" height="1200"><figcaption>Текстурный кроп</figcaption></figure>
+        <figure class="g3 rv"><img src="../../img/usta/g-curly.webp" alt="Фейд на кудрявые волосы" loading="lazy" width="900" height="1200"><figcaption>Фейд на кудрявые волосы</figcaption></figure>
+        <figure class="g4 rv"><img src="../../img/usta/g-clip.webp" alt="Окантовка машинкой" loading="lazy" width="1400" height="933"><figcaption>Окантовка машинкой</figcaption></figure>
+        <figure class="g5 rv"><img src="../../img/usta/hero.webp" alt="Бритьё опасной бритвой" loading="lazy" width="900" height="1500"><figcaption>Бритьё опасной бритвой</figcaption></figure>
+        <figure class="g6 rv"><img src="../../img/usta/beard.webp" alt="Оформление бороды" loading="lazy" width="1400" height="1050"><figcaption>Оформление бороды</figcaption></figure>
+        <figure class="g7 rv"><img src="../../img/usta/g-neck.webp" alt="Контур шеи триммером" loading="lazy" width="900" height="1200"><figcaption>Контур шеи триммером</figcaption></figure>
+        <figure class="g8 rv"><img src="../../img/usta/g-back.webp" alt="Короткая стрижка машинкой" loading="lazy" width="1400" height="934"><figcaption>Короткая стрижка машинкой</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="reviews">
+    <div class="wrap">
+      <div class="sec__head">
+        <h2 class="sec__title rv">Отзывы</h2>
+      </div>
+      <div class="revs">
+        <article class="rv-card rv">
+          <div class="rv-card__q" aria-hidden="true">“</div>
+          <p>Записался через сайт на 19:00, сел в кресло в 19:00. Для меня это главное, в обед времени в обрез.</p>
+          <footer><div><b>Тимур</b><span>стрижка и борода</span></div></footer>
+        </article>
+        <article class="rv-card rv">
+          <div class="rv-card__q" aria-hidden="true">“</div>
+          <p>Хожу к Ерлану на фейд раз в три недели. Переход ровный, держится до следующего визита.</p>
+          <footer><div><b>Арман</b><span>фейд</span></div></footer>
+        </article>
+        <article class="rv-card rv">
+          <div class="rv-card__q" aria-hidden="true">“</div>
+          <p>Привёл сына на первую стрижку. Мастер не торопился, сын сидел спокойно, оба ушли довольные.</p>
+          <footer><div><b>Нурлан</b><span>отец и сын</span></div></footer>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec book" id="book">
+    <div class="wrap">
+      <div class="sec__head">
+        <h2 class="sec__title rv">Запись</h2>
+        <p class="sec__sub rv">Четыре шага, около минуты. Подтверждение придёт в WhatsApp.</p>
+      </div>
+      <div class="book__grid">
+        <form id="bform" novalidate>
+          <div class="bstep">
+            <h3><i>1</i> Услуга</h3>
+            <div class="chips" id="svc" role="group" aria-label="Услуга">
+              <button type="button" class="chip" data-v="Мужская стрижка" data-p="7000" aria-pressed="true">Стрижка <small>7 000 ₸</small></button>
+              <button type="button" class="chip" data-v="Фейд" data-p="8000" aria-pressed="false">Фейд <small>8 000 ₸</small></button>
+              <button type="button" class="chip" data-v="Стрижка и борода" data-p="10000" aria-pressed="false">Стрижка и борода <small>10 000 ₸</small></button>
+              <button type="button" class="chip" data-v="Оформление бороды" data-p="4500" aria-pressed="false">Борода <small>4 500 ₸</small></button>
+              <button type="button" class="chip" data-v="Бритьё" data-p="6000" aria-pressed="false">Бритьё <small>6 000 ₸</small></button>
+              <button type="button" class="chip" data-v="Машинкой" data-p="4500" aria-pressed="false">Машинкой <small>4 500 ₸</small></button>
+            </div>
+          </div>
+          <div class="bstep">
+            <h3><i>2</i> Мастер</h3>
+            <div class="chips" id="mst" role="group" aria-label="Мастер">
+              <button type="button" class="chip" data-v="Любой свободный" data-add="0" aria-pressed="true">Любой свободный</button>
+              <button type="button" class="chip" data-v="Ерлан" data-add="2000" aria-pressed="false">Ерлан <small>+2 000 ₸</small></button>
+              <button type="button" class="chip" data-v="Данияр" data-add="0" aria-pressed="false">Данияр</button>
+            </div>
+          </div>
+          <div class="bstep">
+            <h3><i>3</i> День и время</h3>
+            <div class="chips" id="day" role="group" aria-label="День" style="margin-bottom:14px"></div>
+            <div class="slots" id="slots" role="group" aria-label="Время"></div>
+          </div>
+          <div class="bstep">
+            <h3><i>4</i> Контакты</h3>
+            <div class="fields">
+              <div class="fld"><label for="b-name">Имя</label><input id="b-name" autocomplete="given-name"><span class="msg">Напишите имя</span></div>
+              <div class="fld"><label for="b-tel">Телефон</label><input id="b-tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 7__ ___ __ __"><span class="msg">Нужен номер из 11 цифр</span></div>
+            </div>
+          </div>
+        </form>
+
+        <aside class="sum" aria-live="polite">
+          <div id="sumForm">
+            <h3>Ваша запись</h3>
+            <dl>
+              <dt>Услуга</dt><dd id="sSvc">Мужская стрижка</dd>
+              <dt>Мастер</dt><dd id="sMst">Любой свободный</dd>
+              <dt>Когда</dt><dd id="sWhen">выберите время</dd>
+            </dl>
+            <div class="sum__total"><span>К оплате в салоне</span><b id="sTotal">7 000 ₸</b></div>
+            <button class="btn btn--red" id="bsend" type="button">Записаться</button>
+            <p class="sum__err" id="sErr">Выберите время и заполните контакты</p>
+            <p class="sum__legal">Нажимая кнопку, вы соглашаетесь на обработку персональных данных.</p>
+          </div>
+          <div class="ok" id="sumOk">
+            <h3>Вы записаны</h3>
+            <p id="okText"></p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="place" id="place">
+    <img src="../../img/usta/interior.webp" alt="Зал барбершопа" loading="lazy" width="1600" height="1068">
+    <div class="place__txt">
+      <h2 class="rv">Как найти</h2>
+      <dl class="rv">
+        <dt>Адрес</dt><dd>Алматы, ул. Кабанбай батыра, 118</dd>
+        <dt>Время</dt><dd>Каждый день 10:00–22:00</dd>
+        <dt>Парковка</dt><dd>Бесплатно, во дворе</dd>
+      </dl>
+      <div class="soc rv" aria-label="Соцсети">
+        <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor"/></svg></a>
+        <a href="#" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M4 20l1.2-3.8A8.5 8.5 0 1 1 8 19l-4 1z"/><path d="M9 8.5c0 3.5 2.6 6.5 6.5 6.5l1-1.6-2-1-1 .9c-1.1-.5-2-1.4-2.6-2.6l.9-1-1-2-1.8.8z" fill="currentColor" stroke="none"/></svg></a>
+        <a href="#" aria-label="Telegram"><svg viewBox="0 0 24 24"><path d="M21 4L3 11.2l5.8 2.1L11 19.5l3.2-3.6 4.8 3.6L21 4z"/><path d="M8.8 13.3L17 7.5"/></svg></a>
+        <a href="#" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M14 3v11.8a3.8 3.8 0 1 1-3.8-3.8"/><path d="M14 3c.4 2.6 2.4 4.4 5 4.6"/></svg></a>
+      </div>
+      <a href="#book" class="btn btn--ink rv" style="align-self:start">Выбрать время</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="ftr">
+  <div class="wrap ftr__in">
+    <span>USTA. Барбершоп в Алматы</span>
+    <span>ул. Кабанбай батыра, 118 · каждый день 10:00–22:00</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var d=document; d.documentElement.classList.add('js');
+  var rv=[].slice.call(d.querySelectorAll('.rv'));
+  function check(){var h=innerHeight; rv=rv.filter(function(el){if(el.getBoundingClientRect().top<h*.92){el.classList.add('in');return false}return true})}
+  check(); addEventListener('scroll',check,{passive:true}); addEventListener('resize',check);
+  setTimeout(function(){rv.forEach(function(e){e.classList.add('in')});rv=[]},4000);
+
+  var b=d.getElementById('burger'), m=d.getElementById('mnav');
+  b.addEventListener('click',function(){var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o)});
+  m.addEventListener('click',function(e){if(e.target.closest('a')){m.classList.remove('open');b.setAttribute('aria-expanded',false)}});
+
+  var fmt=function(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' ₸'};
+  var st={svc:'Мужская стрижка',p:7000,mst:'Любой свободный',add:0,day:null,dayLabel:'',time:null};
+
+  function single(group,cb){
+    group.addEventListener('click',function(e){
+      var c=e.target.closest('.chip'); if(!c||c.disabled) return;
+      group.querySelectorAll('.chip').forEach(function(x){x.setAttribute('aria-pressed',x===c)});
+      cb(c); render();
+    });
+  }
+  single(d.getElementById('svc'),function(c){st.svc=c.dataset.v; st.p=+c.dataset.p});
+  single(d.getElementById('mst'),function(c){st.mst=c.dataset.v; st.add=+c.dataset.add; buildSlots()});
+
+  // days: today + 6
+  var days=d.getElementById('day'), names=['вс','пн','вт','ср','чт','пт','сб'], months=['янв','фев','мар','апр','мая','июн','июл','авг','сен','окт','ноя','дек'];
+  var now=new Date(), start=now.getHours()>=20?1:0;
+  for(var i=start;i<start+7;i++){
+    var dt=new Date(now.getFullYear(),now.getMonth(),now.getDate()+i);
+    var lbl=i===0?'Сегодня':i===1?'Завтра':names[dt.getDay()]+', '+dt.getDate()+' '+months[dt.getMonth()];
+    var long=i===0?'сегодня':i===1?'завтра':names[dt.getDay()]+', '+dt.getDate()+' '+months[dt.getMonth()];
+    var c=d.createElement('button'); c.type='button'; c.className='chip'; c.textContent=lbl; c.dataset.i=i; c.dataset.long=long; c.setAttribute('aria-pressed',i===start);
+    days.appendChild(c);
+  }
+  st.day=start; st.dayLabel=start?'завтра':'сегодня';
+  single(days,function(c){st.day=+c.dataset.i; st.dayLabel=c.dataset.long; st.time=null; buildSlots()});
+
+  // demo slots: some taken, past hours closed today
+  var slots=d.getElementById('slots');
+  function buildSlots(){
+    slots.innerHTML='';
+    var seed=st.day*7+st.mst.length;
+    for(var h=10;h<22;h++){
+      for(var mm=0;mm<60;mm+=30){
+        if(h===21&&mm===30) continue;
+        var t=h+':'+(mm?'30':'00');
+        var past=st.day===0&&(h<now.getHours()+1);
+        var taken=((h*7+mm+seed*13)%5)===0;
+        var c=d.createElement('button'); c.type='button'; c.className='chip'; c.textContent=t;
+        c.disabled=past||taken; c.setAttribute('aria-pressed',st.time===t&&!c.disabled);
+        slots.appendChild(c);
+      }
+    }
+    if(st.time&&!slots.querySelector('[aria-pressed=true]')) st.time=null;
+    render();
+  }
+  single(slots,function(c){st.time=c.textContent});
+
+  function render(){
+    d.getElementById('sSvc').textContent=st.svc;
+    d.getElementById('sMst').textContent=st.mst;
+    d.getElementById('sWhen').textContent=st.time?(st.dayLabel+', '+st.time):'выберите время';
+    d.getElementById('sTotal').textContent=fmt(st.p+st.add);
+  }
+  buildSlots();
+
+  // hero: nearest free windows, click preselects the slot
+  var hs=d.getElementById('hs');
+  [].slice.call(slots.querySelectorAll('.chip:not(:disabled)'),0,3).forEach(function(c){
+    var a=d.createElement('a'); a.href='#book'; a.textContent=c.textContent;
+    a.addEventListener('click',function(){c.click()});
+    hs.appendChild(a);
+  });
+  if(!hs.children.length) hs.parentNode.style.display='none';
+  d.getElementById('hsLabel').textContent='Ближайшие окна '+(start?'завтра':'сегодня')+':';
+
+  // master buttons in cards preselect master
+  d.querySelectorAll('[data-master]').forEach(function(a){
+    a.addEventListener('click',function(){
+      var c=d.querySelector('#mst .chip[data-v="'+a.dataset.master+'"]'); if(c) c.click();
+    });
+  });
+
+  d.querySelectorAll('.soc a').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault()})});
+
+  var tel=d.getElementById('b-tel');
+  tel.addEventListener('input',function(){
+    var v=tel.value.replace(/\D/g,''); if(v[0]==='8') v='7'+v.slice(1); if(v&&v[0]!=='7') v='7'+v; v=v.slice(0,11);
+    var o=v?'+7':''; if(v.length>1) o+=' '+v.slice(1,4); if(v.length>4) o+=' '+v.slice(4,7); if(v.length>7) o+=' '+v.slice(7,9); if(v.length>9) o+=' '+v.slice(9,11);
+    tel.value=o;
+  });
+  d.getElementById('bform').addEventListener('input',function(e){var f=e.target.closest('.fld'); if(f) f.classList.remove('err')});
+
+  d.getElementById('bsend').addEventListener('click',function(){
+    var name=d.getElementById('b-name'), ok=true;
+    name.parentNode.classList.toggle('err',!name.value.trim()); if(!name.value.trim()) ok=false;
+    var t=tel.value.replace(/\D/g,''); tel.parentNode.classList.toggle('err',t.length!==11); if(t.length!==11) ok=false;
+    if(!st.time) ok=false;
+    d.getElementById('sErr').style.display=ok?'none':'block';
+    if(!ok){ if(!st.time) slots.scrollIntoView({block:'center'}); return }
+    var btn=this; btn.disabled=true; btn.textContent='Записываем…';
+    setTimeout(function(){
+      d.getElementById('okText').textContent=name.value.trim()+', ждём вас '+st.dayLabel+' в '+st.time+'. '+st.svc+', мастер: '+(st.add||st.mst==='Данияр'?st.mst:'любой свободный')+'. К оплате '+fmt(st.p+st.add)+'.';
+      d.getElementById('sumForm').style.display='none'; d.getElementById('sumOk').style.display='block';
+    },900);
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Лендинги и сайты для бизнеса: Александр (Shelmy)</title>
+  <meta name="description" content="Лендинги и сайты для бизнеса: дизайн в Figma, сборка на Tilda или в коде, адаптив, заявки в WhatsApp и Telegram, цели в Метрике.">
+  <link rel="canonical" href="https://shelmy.netlify.app/sites">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Лендинги и сайты для бизнеса: Александр (Shelmy)">
+  <meta property="og:description" content="Дизайн в Figma и сборка на Tilda или в коде. Примеры работ и контакты.">
+  <meta property="og:url" content="https://shelmy.netlify.app/sites">
+  <meta property="og:image" content="https://shelmy.netlify.app/img/og-cover.webp">
+
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22 fill=%22%2300ffa3%22>S</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500&family=Archivo+Black&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=5">
+  <link rel="stylesheet" href="css/pages.css?v=2">
+  <style>
+    /* 5 работ: три в первом ряду, две пошире во втором */
+    @media (min-width: 981px) {
+      .work-grid--five { grid-template-columns: repeat(6, 1fr); }
+      .work-grid--five > .work-card { grid-column: span 2; }
+      .work-grid--five > .work-card:nth-child(n+4) { grid-column: span 3; }
+      .work-grid--five > .work-card.work-card--wide:nth-child(n) { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); }
+      .work-card--wide .work-card__body { display: flex; flex-direction: column; justify-content: center; padding: 44px 44px 46px; border-left: 1px solid var(--border); }
+      .work-card--wide .work-card__title { font-size: 26px; margin-bottom: 14px; }
+      .work-card--wide .work-card__desc { font-size: 15px; }
+    }
+    /* 6-я работа: широкая карточка под сеткой, десктоп и телефон рядом */
+    .work-card__phone {
+      position: absolute; z-index: 1; right: 5%; top: 16%; width: 21%; aspect-ratio: 375 / 812;
+      border: 1px solid var(--border-strong); border-radius: 22px; overflow: hidden; background: #111;
+      box-shadow: 0 30px 60px -12px rgba(0,0,0,0.85);
+      transition: transform .6s cubic-bezier(.2,.8,.2,1);
+    }
+    .work-card .work-card__phone img { transform: none !important; }
+    .work-card--wide:hover .work-card__phone { transform: translateY(-14px); }
+    .work-card--wide .work-card__overlay { z-index: 2; }
+    .work-card__facts { list-style: none; margin: 26px 0 0; padding: 18px 0 0; border-top: 1px solid var(--border); display: grid; gap: 9px; }
+    .work-card__facts li { font-family: var(--font-mono); font-size: 11.5px; letter-spacing: .04em; color: var(--text-faint); }
+    .work-card__facts li::before { content: "— "; color: var(--accent); }
+    @media (max-width: 980px) {
+      .work-card__phone { width: 26%; right: 6%; top: 12%; border-radius: 16px; }
+    }
+  </style>
+
+  <!-- Yandex.Metrika counter -->
+  <script type="text/javascript">
+    (function (m, e, t, r, i, k, a) {
+      m[i] = m[i] || function () { (m[i].a = m[i].a || []).push(arguments) };
+      m[i].l = 1 * new Date();
+      for (var j = 0; j < document.scripts.length; j++) { if (document.scripts[j].src === r) { return; } }
+      k = e.createElement(t), a = e.getElementsByTagName(t)[0], k.async = 1, k.src = r, a.parentNode.insertBefore(k, a)
+    })(window, document, 'script', 'https://mc.yandex.ru/metrika/tag.js?id=113674282', 'ym');
+    ym(113674282, 'init', { ssr: true, webvisor: true, clickmap: true, referrer: document.referrer, url: location.href, accurateTrackBounce: true, trackLinks: true });
+  </script>
+  <!-- /Yandex.Metrika counter -->
+</head>
+
+<body class="page-in">
+
+  <div class="noise"></div>
+  <div class="bg-grid"></div>
+  <div class="mouse-glow" id="mouseGlow"></div>
+  <div class="cursor-orb" id="cursorOrb"></div>
+
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <a href="#top" class="logo">Shelmy<span class="logo__dot">.</span></a>
+      <nav class="nav">
+        <a href="#work">Работы</a>
+        <a href="#process">Как работаю</a>
+        <a href="#contact">Контакты</a>
+      </nav>
+      <a href="https://t.me/Shelmyr" target="_blank" rel="noopener" class="btn btn--ghost btn--sm header__cta">
+        <span class="btn__dot"></span> Связаться
+      </a>
+      <button class="burger" id="burger" aria-label="Открыть меню">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <nav class="mobile-nav" id="mobileNav">
+    <a href="#work">Работы</a>
+    <a href="#process">Как работаю</a>
+    <a href="#contact">Контакты</a>
+    <a href="https://t.me/Shelmyr" target="_blank" rel="noopener" class="btn btn--accent">Написать в Telegram</a>
+  </nav>
+
+  <main id="top">
+
+    <section class="hero">
+      <div class="container hero__inner">
+        <div class="hero__col">
+          <div class="hero__tag reveal">
+            <span class="tag-line"></span> SHELMY · ЛЕНДИНГИ И САЙТЫ
+          </div>
+          <h1 class="hero__title reveal" style="--d:0.05s">
+            Лендинг под ключ:<br>
+            <span class="accent-text">дизайн и сборка</span><br>
+            в одних руках
+          </h1>
+          <p class="hero__desc reveal" style="--d:0.1s">
+            Figma, Tilda и код. Рисую лендинг и сам собираю его: адаптив под телефон,
+            заявки в WhatsApp и Telegram, цели в Метрике. Работаю с бизнесом и агентствами.
+          </p>
+          <div class="hero__actions reveal" style="--d:0.15s">
+            <a href="https://t.me/Shelmyr" target="_blank" rel="noopener" class="btn btn--accent btn--lg btn--glitch"
+              data-text="Написать в Telegram →">Написать в Telegram →</a>
+            <a href="#work" class="btn btn--outline btn--lg btn--glitch" data-text="Смотреть работы">Смотреть работы</a>
+          </div>
+        </div>
+
+        <div class="hero__visual">
+          <div class="term" id="heroTerm">
+            <div class="term__bar">
+              <span class="term__dot"></span>
+              <span class="term__path">~/landing/build</span>
+              <span class="term__state" id="termState">build</span>
+            </div>
+            <div class="term__body" id="termBody" role="img" aria-label="Как собирается лендинг: от брифа до публикации">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section work-section" id="work">
+      <div class="container">
+        <h2 class="work-heading reveal">Работы</h2>
+        <p class="section-sub reveal">Шесть сайтов в разных нишах: от банкетного зала до грузоперевозок. У каждого описано, какую задачу решал и почему так.</p>
+
+        <div class="work-grid work-grid--five">
+
+          <a href="case-glamoure.html" class="work-card reveal">
+            <div class="work-card__media">
+              <picture>
+                <source media="(max-width:640px)" srcset="img/cases/glamoure-mobile.webp">
+                <img src="img/cases/glamoure-desktop.webp" alt="Сайт банкетного зала Гламур, превью" loading="lazy" width="1440" height="900">
+              </picture>
+              <div class="work-card__overlay"><span class="work-card__visit">Открыть кейс →</span></div>
+            </div>
+            <div class="work-card__body">
+              <div class="work-card__meta">
+                <span class="work-card__num">01</span>
+                <span class="work-card__tags">TILDA · ДИЗАЙН</span>
+              </div>
+              <h3 class="work-card__title">Банкетный зал «Гламур»</h3>
+              <p class="work-card__desc">Начинали с адаптации референса, пришли к новому дизайну. От первого экрана до публикации 2 недели.</p>
+            </div>
+          </a>
+
+          <a href="case-lawyer.html" class="work-card reveal">
+            <div class="work-card__media">
+              <picture>
+                <source media="(max-width:640px)" srcset="img/cases/lawyer-mobile.webp">
+                <img src="img/cases/lawyer-desktop.webp" alt="Сайт адвоката, превью" loading="lazy" width="1440" height="900">
+              </picture>
+              <div class="work-card__overlay"><span class="work-card__visit">Открыть кейс →</span></div>
+            </div>
+            <div class="work-card__body">
+              <div class="work-card__meta">
+                <span class="work-card__num">02</span>
+                <span class="work-card__tags">TILDA · ДИЗАЙН</span>
+              </div>
+              <h3 class="work-card__title">Сайт адвоката</h3>
+              <p class="work-card__desc">Чёткая задача и требования. Сдан за неделю с учётом правок и согласований.</p>
+            </div>
+          </a>
+
+          <a href="demo/qara/" class="work-card reveal" target="_blank" rel="noopener">
+            <div class="work-card__media">
+              <img src="img/cases/qara-desktop.webp" alt="Лендинг детейлинг-студии QARA, превью" loading="lazy" width="1440" height="900">
+              <div class="work-card__overlay"><span class="work-card__visit">Открыть сайт →</span></div>
+            </div>
+            <div class="work-card__body">
+              <div class="work-card__meta">
+                <span class="work-card__num">03</span>
+                <span class="work-card__tags">ДИЗАЙН · ВЁРСТКА · JS</span>
+              </div>
+              <h3 class="work-card__title">QARA, детейлинг в Алматы</h3>
+              <p class="work-card__desc">Оффер про фиксированную цену, прайс с пересчётом под класс машины, слайдер «до и после», запись на осмотр.</p>
+            </div>
+          </a>
+
+          <a href="demo/usta/" class="work-card reveal" target="_blank" rel="noopener">
+            <div class="work-card__media">
+              <img src="img/cases/usta-desktop.webp" alt="Лендинг барбершопа USTA, превью" loading="lazy" width="1440" height="900">
+              <div class="work-card__overlay"><span class="work-card__visit">Открыть сайт →</span></div>
+            </div>
+            <div class="work-card__body">
+              <div class="work-card__meta">
+                <span class="work-card__num">04</span>
+                <span class="work-card__tags">ДИЗАЙН · ВЁРСТКА · JS</span>
+              </div>
+              <h3 class="work-card__title">USTA, барбершоп</h3>
+              <p class="work-card__desc">Прайс как меню барбершопа, карточки мастеров и запись в четыре шага: услуга, мастер, время, телефон.</p>
+            </div>
+          </a>
+
+          <a href="demo/reis/" class="work-card reveal" target="_blank" rel="noopener">
+            <div class="work-card__media">
+              <img src="img/cases/reis-desktop.webp" alt="Лендинг TRACTA, превью" loading="lazy" width="1440" height="900">
+              <div class="work-card__overlay"><span class="work-card__visit">Открыть сайт →</span></div>
+            </div>
+            <div class="work-card__body">
+              <div class="work-card__meta">
+                <span class="work-card__num">05</span>
+                <span class="work-card__tags">ДИЗАЙН · ВЁРСТКА · JS</span>
+              </div>
+              <h3 class="work-card__title">TRACTA, грузоперевозки</h3>
+              <p class="work-card__desc">Расчёт рейса по карте Казахстана: выбираете город и тип перевозки, цена считается сразу.</p>
+            </div>
+          </a>
+
+          <a href="demo/tortuga/" class="work-card work-card--wide reveal" target="_blank" rel="noopener">
+            <div class="work-card__media">
+              <img src="img/cases/tortuga-desktop.webp" alt="Лендинг спа-клуба Тортуга, первый экран на десктопе" loading="lazy" width="1440" height="900">
+              <span class="work-card__phone"><img src="img/cases/tortuga-mobile.webp" alt="Тортуга, первый экран на телефоне" loading="lazy" width="750" height="1624"></span>
+              <div class="work-card__overlay"><span class="work-card__visit">Открыть сайт →</span></div>
+            </div>
+            <div class="work-card__body">
+              <div class="work-card__meta">
+                <span class="work-card__num">06</span>
+                <span class="work-card__tags">FIGMA → ВЁРСТКА · JS</span>
+              </div>
+              <h3 class="work-card__title">«Тортуга», спа-клуб в Москве</h3>
+              <p class="work-card__desc">Сверстал готовый макет из Figma и собрал мобильную версию, которой в макете не было. Шесть тематических залов, сценарии отдыха, бронирование с подстановкой выбранного зала.</p>
+              <ul class="work-card__facts">
+                <li>макет 1920, адаптив до 375</li>
+                <li>слайдеры акций и отзывов</li>
+                <li>форма с маской телефона</li>
+              </ul>
+            </div>
+          </a>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="section why-section" id="process">
+      <div class="container">
+        <div class="why__head">
+          <div class="why__tag reveal">
+            <span class="tag-line"></span> КАК РАБОТАЮ
+          </div>
+          <h2 class="why__title reveal" style="--d:0.05s">
+            От брифа до запуска,<br>без лишних созвонов.
+          </h2>
+        </div>
+
+        <div class="why__list">
+          <div class="why-row reveal">
+            <span class="why-row__num">01</span>
+            <div class="why-row__body">
+              <h3 class="why-row__title">Бриф</h3>
+              <p class="why-row__text">Что продаёте, кому, откуда придут люди и что они должны сделать на сайте.</p>
+            </div>
+          </div>
+          <div class="why-row reveal">
+            <span class="why-row__num">02</span>
+            <div class="why-row__body">
+              <h3 class="why-row__title">Структура</h3>
+              <p class="why-row__text">Блоки и тексты под заявку: что человек видит первым, что снимает сомнения, где он нажимает кнопку.</p>
+            </div>
+          </div>
+          <div class="why-row reveal">
+            <span class="why-row__num">03</span>
+            <div class="why-row__body">
+              <h3 class="why-row__title">Дизайн</h3>
+              <p class="why-row__text">Макет в Figma, сразу с мобильной версией: большая часть заявок приходит с телефона.</p>
+            </div>
+          </div>
+          <div class="why-row reveal">
+            <span class="why-row__num">04</span>
+            <div class="why-row__body">
+              <h3 class="why-row__title">Сборка и запуск</h3>
+              <p class="why-row__text">Tilda или код, домен, формы с заявкой в WhatsApp или Telegram, цели в Яндекс Метрике.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-section" id="contact">
+      <div class="container">
+        <div class="cta-block reveal">
+          <div class="cta-block__row">
+            <div class="cta-block__main">
+              <div class="cta-block__tag">
+                <span class="status-dot"></span> беру новые проекты
+              </div>
+              <h2 class="cta-block__title">
+                Нужен лендинг?<br>Напишите в <span class="accent-text">Telegram</span>
+              </h2>
+              <p class="cta-block__desc">Меня зовут Александр, я из Алматы, работаю удалённо. Напишите коротко: чем занимаетесь, есть ли сайт сейчас и к какому сроку нужен новый.</p>
+              <div class="cta-actions">
+                <a href="https://t.me/Shelmyr" target="_blank" rel="noopener" class="btn btn--accent btn--xl">Написать в Telegram</a>
+                <a href="https://wa.me/77474459318" target="_blank" rel="noopener" class="btn btn--outline btn--xl">WhatsApp</a>
+              </div>
+            </div>
+            <div class="cta-block__stats">
+              <div class="cta-stat">
+                <span class="cta-stat__value">1 нед.</span>
+                <span class="cta-stat__label">сайт адвоката: от старта до публикации с правками</span>
+              </div>
+              <div class="cta-stat">
+                <span class="cta-stat__value">2 нед.</span>
+                <span class="cta-stat__label">банкетный зал «Гламур»: от референса до публикации</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">Shelmy<span class="logo__dot">.</span></div>
+      <div class="footer__meta">© 2026 Александр · лендинги и сайты</div>
+      <a href="https://t.me/Shelmyr" target="_blank" rel="noopener" class="footer__tg">t.me/Shelmyr ↗</a>
+    </div>
+  </footer>
+
+  <script>
+    window.HERO_TERM_SCRIPT = [
+      { t: 'cmd',  text: 'brief --client "детейлинг-центр"' },
+      { t: 'out',  text: 'услуги, цены, откуда приходят клиенты' },
+      { t: 'cmd',  text: 'structure --goal заявка' },
+      { t: 'wait', text: 'первый экран, цены, примеры, отзывы, форма', ms: 1000 },
+      { t: 'ok',   text: 'структура согласована' },
+      { t: 'cmd',  text: 'figma --frame "Лендинг"' },
+      { t: 'out',  text: 'десктоп и мобильная версия' },
+      { t: 'ok',   text: 'макет утверждён' },
+      { t: 'cmd',  text: 'build --tilda --zero-block' },
+      { t: 'wait', text: 'сборка по макету', ms: 1000 },
+      { t: 'ok',   text: 'собрано' },
+      { t: 'cmd',  text: 'form --to whatsapp,telegram' },
+      { t: 'ok',   text: 'заявки приходят в мессенджер' },
+      { t: 'cmd',  text: 'metrika --goals form,call' },
+      { t: 'cmd',  text: 'deploy --domain' },
+      { t: 'wait', text: 'публикация', ms: 800 },
+      { t: 'done', text: 'сайт опубликован' }
+    ];
+  </script>
+  <script src="js/main.js?v=6" defer></script>
+  <script src="js/hero-term.js?v=3" defer></script>
+</body>
+
+</html>

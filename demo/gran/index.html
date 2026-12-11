@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GRAN: оклейка кузова полиуретановой плёнкой</title>
+<meta name="robots" content="noindex, follow">
+<meta name="description" content="Оклейка кузова полиуретановой плёнкой. Раскрой по лекалам под модель, срок 3-5 дней, гарантия 7 лет.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Stand: cool steel surface, drawing grid, one signal orange. Layout: 12-col drawing sheet. */
+:root{
+  --bg:#E3E7EB;
+  --panel:#F2F4F6;
+  --ink:#12161B;
+  --dim:#4A5560;
+  --faint:#7A8591;
+  --hair:rgba(18,22,27,.18);
+  --grid:rgba(18,22,27,.045);
+  --accent:#FF5A1F;
+  --cond:'Barlow Condensed','Arial Narrow',sans-serif;
+  --sans:'Barlow',system-ui,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;
+  -webkit-font-smoothing:antialiased;overflow-x:clip;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:56px 56px}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1280px;margin:0 auto;padding:0 32px}
+h1,h2,h3{font-family:var(--cond);font-weight:700;text-transform:uppercase;letter-spacing:.01em;margin:0}
+.lbl{font-family:var(--cond);font-weight:600;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint)}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.reveal.is-in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+
+/* header */
+.hdr{position:sticky;top:0;z-index:50;background:rgba(227,231,235,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--ink)}
+.hdr__in{display:flex;align-items:center;gap:32px;height:64px}
+.logo{font-family:var(--cond);font-size:26px;font-weight:700;letter-spacing:.14em;display:flex;align-items:center;gap:10px}
+.logo i{width:14px;height:14px;border:2px solid var(--ink);position:relative;display:block}
+.logo i::after{content:"";position:absolute;inset:3px;background:var(--accent)}
+.hdr nav{display:flex;gap:28px;margin-left:auto;font-size:14.5px;font-weight:500}
+.hdr nav a{color:var(--dim)}
+.hdr nav a:hover{color:var(--ink)}
+.hdr__tel{font-family:var(--cond);font-size:19px;font-weight:600;letter-spacing:.04em;border:1px solid var(--ink);padding:6px 14px}
+.hdr__tel:hover{background:var(--ink);color:var(--bg)}
+.burger{display:none;margin-left:auto;background:none;border:1px solid var(--ink);font-family:var(--cond);font-size:16px;font-weight:600;
+  text-transform:uppercase;letter-spacing:.08em;padding:6px 12px;cursor:pointer;color:var(--ink)}
+
+/* hero */
+.hero{padding:52px 0 44px}
+.hero__grid{display:grid;grid-template-columns:5fr 7fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(44px,5vw,76px);line-height:.92;margin:18px 0 22px}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero p{color:var(--dim);font-size:17px;max-width:42ch;margin:0 0 28px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{font-family:var(--cond);font-size:18px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;
+  padding:14px 26px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);transition:background .18s,color .18s,border-color .18s}
+.btn:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn--ghost{background:transparent;color:var(--ink)}
+.btn--ghost:hover{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+
+/* before/after comparator */
+.frame{position:relative;padding:14px}
+.frame>i{position:absolute;width:18px;height:18px;border:0 solid var(--ink)}
+.frame>i:nth-child(1){left:0;top:0;border-width:2px 0 0 2px}
+.frame>i:nth-child(2){right:0;top:0;border-width:2px 2px 0 0}
+.frame>i:nth-child(3){left:0;bottom:0;border-width:0 0 2px 2px}
+.frame>i:nth-child(4){right:0;bottom:0;border-width:0 2px 2px 0}
+.cmp{--p:50;position:relative;aspect-ratio:16/10;overflow:hidden;background:#111;user-select:none;touch-action:pan-y}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cmp__after{clip-path:inset(0 0 0 calc(var(--p)*1%))}
+.cmp__bar{position:absolute;top:0;bottom:0;left:calc(var(--p)*1%);width:2px;margin-left:-1px;background:var(--accent);pointer-events:none}
+.cmp__bar::after{content:"";position:absolute;top:50%;left:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;
+  background:var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' fill='none' stroke='white' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M17 15l-7 7 7 7M27 15l7 7-7 7'/%3E%3C/svg%3E") center/44px no-repeat}
+.cmp__tag{position:absolute;top:12px;padding:5px 10px;background:var(--ink);color:var(--bg);font-family:var(--cond);font-size:14px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.cmp__tag--l{left:12px}
+.cmp__tag--r{right:12px;background:var(--accent);color:#fff}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
+.cmp input:focus-visible+.cmp__bar::after{outline:3px solid var(--ink);outline-offset:3px}
+.cap{display:flex;justify-content:space-between;gap:16px;margin-top:10px;font-size:13px;color:var(--faint)}
+
+/* title block */
+.tb{border:1px solid var(--ink);display:grid;grid-template-columns:repeat(4,1fr);background:var(--panel);margin-bottom:0}
+.tb div{padding:16px 20px;border-right:1px solid var(--ink)}
+.tb div:last-child{border-right:0}
+.tb b{display:block;font-family:var(--cond);font-size:38px;font-weight:700;line-height:1;margin-top:6px}
+.tb span{font-size:13.5px;color:var(--dim)}
+
+/* sections */
+.sec{padding:84px 0;border-bottom:1px solid var(--hair)}
+.sec__hd{display:grid;grid-template-columns:5fr 7fr;gap:48px;align-items:end;margin-bottom:44px}
+.sec h2{font-size:clamp(34px,4.6vw,64px);line-height:.94}
+.sec__hd p{color:var(--dim);margin:0;max-width:56ch}
+
+/* layers drawing */
+.draw{display:grid;grid-template-columns:5fr 7fr;gap:48px;align-items:center}
+.draw__fig{position:relative;border:1px solid var(--ink);background:var(--panel);padding:28px}
+.draw__fig img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.sect{display:grid;grid-template-columns:58px 1fr;gap:0 18px;align-items:start}
+.sect__dim{border:1px solid var(--ink);border-right:0;position:relative;height:326px;width:22px;margin-left:24px}
+.sect__dim span{position:absolute;left:-36px;top:50%;transform:translateY(-50%) rotate(-90deg);font-family:var(--cond);font-weight:600;font-size:16px;letter-spacing:.1em;white-space:nowrap}
+.sect__rows{display:flex;flex-direction:column}
+.sl{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 18px;border:1px solid var(--ink);border-top:0;font-size:14.5px}
+.sl:first-child{border-top:1px solid var(--ink)}
+.sl b{font-family:var(--cond);font-size:20px;font-weight:600;letter-spacing:.04em;white-space:nowrap}
+.sl small{display:block;color:var(--dim);font-size:13px}
+.sl--1{height:26px;background:#F8D9CC;padding:0 18px}
+.sl--2{height:250px;background:var(--panel)}
+.sl--3{height:48px;background:#D5DADF}
+.sl--1 b{font-size:16px}
+.sect__note{grid-column:2;margin-top:14px;font-size:13px;color:var(--faint)}
+
+/* packages table */
+.pk{border:1px solid var(--ink);background:var(--panel);overflow-x:auto}
+.pk table{width:100%;border-collapse:collapse;min-width:680px}
+.pk th,.pk td{padding:16px 22px;text-align:left;border-bottom:1px solid var(--hair);border-right:1px solid var(--hair);vertical-align:top}
+.pk th:last-child,.pk td:last-child{border-right:0}
+.pk thead th{font-family:var(--cond);font-size:26px;font-weight:700;text-transform:uppercase;border-bottom:1px solid var(--ink);line-height:1.05}
+.pk thead th small{display:block;font-family:var(--sans);font-size:13px;font-weight:400;text-transform:none;color:var(--dim);margin-top:8px;line-height:1.45}
+.pk tbody th{font-family:var(--cond);font-size:14px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);width:150px;white-space:nowrap}
+.pk td.hot,.pk th.hot{background:#FFE8DE}
+.pk tr.price td{font-family:var(--cond);font-size:34px;font-weight:700;border-bottom:0}
+.pk tr.price td small{font-family:var(--sans);font-size:13px;font-weight:400;color:var(--faint);margin-left:6px}
+.pk tr.price th{border-bottom:0}
+
+/* process */
+.proc{display:grid;grid-template-columns:5fr 7fr;gap:48px}
+.proc__hd{position:sticky;top:96px;align-self:start}
+.proc__hd p{color:var(--dim);max-width:38ch}
+.pr{display:grid;grid-template-columns:76px 1fr auto;gap:20px;align-items:baseline;padding:22px 0;border-top:1px solid var(--ink)}
+.pr:last-child{border-bottom:1px solid var(--ink)}
+.pr__n{font-family:var(--cond);font-size:46px;font-weight:700;line-height:1;color:var(--accent)}
+.pr h3{font-size:26px;margin-bottom:6px}
+.pr p{margin:0;color:var(--dim);font-size:15px;max-width:48ch}
+.pr__t{font-family:var(--cond);font-size:18px;font-weight:600;letter-spacing:.06em;white-space:nowrap;border:1px solid var(--ink);padding:3px 10px}
+
+/* photo plate */
+.plate{position:relative;border:1px solid var(--ink);background:var(--panel);display:grid;grid-template-columns:7fr 5fr}
+.plate img{width:100%;height:100%;min-height:340px;object-fit:cover}
+.plate__txt{padding:36px 34px;display:flex;flex-direction:column;justify-content:center}
+.plate__txt h2{font-size:clamp(30px,3.6vw,48px);margin:12px 0 14px;line-height:.96}
+.plate__txt p{margin:0;color:var(--dim)}
+
+/* guarantee */
+.gt{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--ink);background:var(--panel)}
+.gt__c{padding:34px 36px}
+.gt__c:first-child{border-right:1px solid var(--ink)}
+.gt h3{font-size:30px;margin-bottom:18px}
+.gt ul{list-style:none;padding:0;margin:0}
+.gt li{display:grid;grid-template-columns:26px 1fr;gap:12px;padding:13px 0;border-top:1px solid var(--hair);color:var(--dim);font-size:15.5px}
+.gt li::before{content:"";width:18px;height:18px;margin-top:3px;border:2px solid var(--ink);
+  background:var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M4 9.5l3.2 3.2L14 5.5'/%3E%3C/svg%3E") center/14px no-repeat;border-color:var(--accent)}
+.gt__c:last-child li::before{background:var(--panel) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' fill='none' stroke='%237A8591' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M5 5l8 8M13 5l-8 8'/%3E%3C/svg%3E") center/12px no-repeat;border-color:var(--faint)}
+
+/* cta */
+.final{padding:84px 0}
+.final__box{border:1px solid var(--ink);background:var(--ink);color:var(--bg);display:grid;grid-template-columns:6fr 5fr;gap:48px;padding:52px;align-items:center}
+.final h2{font-size:clamp(34px,4.4vw,60px);line-height:.94;margin-bottom:14px}
+.final p{margin:0;color:#B4BCC5;max-width:44ch}
+.form{display:flex;flex-direction:column;gap:10px}
+.form input{font-family:var(--sans);font-size:16px;padding:15px 16px;background:transparent;border:1px solid #5A6672;color:#fff;border-radius:0}
+.form input::placeholder{color:#8C97A3}
+.form input:focus{outline:none;border-color:var(--accent)}
+.form .btn{background:var(--accent);border-color:var(--accent);color:#fff}
+.form .btn:hover{background:#fff;border-color:#fff;color:var(--ink)}
+.form .btn[disabled]{opacity:.6;cursor:default}
+.form small{color:#8C97A3;font-size:12.5px;line-height:1.5}
+.form__ok{display:none;border:1px solid var(--accent);padding:22px}
+.form__ok h3{font-size:28px;color:var(--accent);margin-bottom:8px}
+.form__ok p{color:#B4BCC5;font-size:15px}
+.is-sent .form__ok{display:block}
+.is-sent .form{display:none}
+
+.ftr{padding:30px 0 40px;display:flex;gap:26px;flex-wrap:wrap;align-items:center;font-size:14px;color:var(--dim)}
+.ftr a:hover{color:var(--accent)}
+.ftr__sp{margin-left:auto}
+
+@media (max-width:1000px){
+  .hero__grid,.sec__hd,.draw,.proc,.plate,.final__box{grid-template-columns:1fr}
+  .hero__grid{gap:32px}
+  .sec__hd{gap:16px}
+  .proc__hd{position:static}
+  .tb{grid-template-columns:repeat(2,1fr)}
+  .tb div:nth-child(2){border-right:0}
+  .tb div:nth-child(-n+2){border-bottom:1px solid var(--ink)}
+  .gt{grid-template-columns:1fr}
+  .gt__c:first-child{border-right:0;border-bottom:1px solid var(--ink)}
+  .final__box{padding:34px 26px}
+}
+@media (max-width:640px){
+  .wrap{padding:0 16px}
+  .hdr nav,.hdr__tel{display:none}
+  .burger{display:block}
+  .hero{padding:32px 0 28px}
+  .sec{padding:52px 0}
+  .pr{grid-template-columns:54px 1fr;gap:6px 14px}
+  .pr__n{font-size:38px}
+  .pr__t{grid-column:2;justify-self:start}
+  .cta .btn{width:100%;text-align:center}
+  .ftr{flex-direction:column;align-items:flex-start;gap:8px}
+  .ftr__sp{margin-left:0}
+}
+</style>
+</head>
+<body>
+
+<header class="hdr">
+  <div class="wrap hdr__in">
+    <a href="#top" class="logo"><i></i>GRAN</a>
+    <nav>
+      <a href="#structure">Структура</a>
+      <a href="#packages">Пакеты</a>
+      <a href="#process">Процесс</a>
+      <a href="#terms">Гарантия</a>
+    </nav>
+    <a href="tel:+74993502218" class="hdr__tel">+7 499 350-22-18</a>
+    <button class="burger" type="button">Заявка</button>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap hero__grid">
+      <div>
+        <span class="lbl">Оклейка кузова, Москва</span>
+        <h1>Плёнка по лекалам <em>вашей модели</em></h1>
+        <p>Не кроим по месту ножом на кузове. Выкройка берётся из базы под конкретный кузов и год, поэтому кромки уходят под уплотнители, а не обрываются на видном месте.</p>
+        <div class="cta">
+          <button class="btn" type="button">Рассчитать оклейку</button>
+          <a class="btn btn--ghost" href="#packages">Пакеты и цены</a>
+        </div>
+      </div>
+      <div>
+        <div class="frame">
+          <i></i><i></i><i></i><i></i>
+          <div class="cmp" id="cmp">
+            <img src="../../img/gran2/before.webp" alt="Лак без плёнки: мелкие риски и сколы" width="1600" height="1000" fetchpriority="high">
+            <img class="cmp__after" src="../../img/gran2/after.webp" alt="Лак после оклейки плёнкой: ровный глубокий блеск" width="1600" height="1000">
+            <span class="cmp__tag cmp__tag--l">Без плёнки</span>
+            <span class="cmp__tag cmp__tag--r">С плёнкой</span>
+            <input type="range" min="0" max="100" value="50" aria-label="Сравнение лака без плёнки и с плёнкой">
+            <div class="cmp__bar"></div>
+          </div>
+        </div>
+        <div class="cap"><span>Потяните ползунок</span><span>Иллюстрация: состояние лака до и после</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="tb">
+      <div><span>гарантия на плёнку и работу</span><b>7 лет</b></div>
+      <div><span>кузовов оклеено с 2016 года</span><b>1 800+</b></div>
+      <div><span>толщина основного состава</span><b>210 мкм</b></div>
+      <div><span>полная оклейка кузова</span><b>3-5 дней</b></div>
+    </div>
+  </div>
+
+  <section class="sec" id="structure">
+    <div class="wrap">
+      <div class="sec__hd">
+        <h2>210 микрон между камнем и лаком</h2>
+        <p>Плёнка это три слоя, и каждый отвечает за своё. Верхний возвращает гладкость после царапин, средний принимает удар камня, нижний держит плёнку и снимается без следа.</p>
+      </div>
+      <div class="draw">
+        <div class="draw__fig reveal">
+          <img src="../../img/gran2/side.webp" alt="Автомобиль в студии, профиль" width="1600" height="900" loading="lazy">
+        </div>
+        <div class="sect reveal">
+          <div class="sect__dim"><span>210 мкм</span></div>
+          <div class="sect__rows">
+            <div class="sl sl--1"><b>15 мкм</b><span>Верхний слой, самовосстановление царапин</span></div>
+            <div class="sl sl--2"><div><b>165 мкм</b><small>Полиуретан</small></div><span>Принимает удар камня</span></div>
+            <div class="sl sl--3"><b>30 мкм</b><span>Клеевой слой, снимается без следа на ЛКП</span></div>
+          </div>
+          <div class="sect__note">Толщины слоёв показаны в масштабе.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="packages">
+    <div class="wrap">
+      <div class="sec__hd">
+        <h2>Что клеим</h2>
+        <p>Цена зависит от площади и сложности кузова. Для седана и кроссовера суммы отличаются примерно на четверть.</p>
+      </div>
+      <div class="pk reveal">
+        <table>
+          <thead>
+            <tr>
+              <th></th>
+              <th>Зоны риска<small>Капот частично, передний бампер, зеркала, фары, стойки.</small></th>
+              <th class="hot">Перёд целиком<small>Капот полностью, бампер, крылья, зеркала, фары, пороги спереди.</small></th>
+              <th>Весь кузов<small>Все наружные панели, включая крышу, двери, багажник и пороги.</small></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Код</th><td>ZN-01</td><td class="hot">ZN-02</td><td>ZN-03</td></tr>
+            <tr><th scope="row">Площадь</th><td>≈ 4 м²</td><td class="hot">≈ 9 м²</td><td>≈ 22 м²</td></tr>
+            <tr><th scope="row">Работа</th><td>1 день</td><td class="hot">2-3 дня</td><td>4-5 дней</td></tr>
+            <tr><th scope="row">Гарантия</th><td>7 лет</td><td class="hot">7 лет</td><td>7 лет</td></tr>
+            <tr class="price"><th scope="row">Цена, седан</th><td>от 68 000 ₽</td><td class="hot">от 155 000 ₽</td><td>от 340 000 ₽</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="process">
+    <div class="wrap proc">
+      <div class="proc__hd">
+        <h2>Как идёт работа</h2>
+        <p style="margin-top:16px">Машина остаётся у нас на несколько дней. Больше всего времени уходит не на саму оклейку, а на подготовку кузова и разборку кромок.</p>
+      </div>
+      <div>
+        <div class="pr reveal"><span class="pr__n">01</span><div><h3>Осмотр</h3><p>Смотрим ЛКП на сколы и следы перекраса. На битую краску плёнку не кладём.</p></div><span class="pr__t">30 мин</span></div>
+        <div class="pr reveal"><span class="pr__n">02</span><div><h3>Мойка</h3><p>Двухфазная мойка, глина, обезжиривание кромок и стыков панелей.</p></div><span class="pr__t">3 ч</span></div>
+        <div class="pr reveal"><span class="pr__n">03</span><div><h3>Разборка</h3><p>Снимаем ручки, молдинги, фонари, чтобы плёнка заходила под них, а не обрывалась встык.</p></div><span class="pr__t">4 ч</span></div>
+        <div class="pr reveal"><span class="pr__n">04</span><div><h3>Оклейка</h3><p>Выкройка под модель, посадка панель за панелью, прогрев кромок.</p></div><span class="pr__t">1-3 дня</span></div>
+        <div class="pr reveal"><span class="pr__n">05</span><div><h3>Выдержка</h3><p>Клей набирает прочность. Мыть машину можно через 7 дней после выдачи.</p></div><span class="pr__t">24 ч</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="plate reveal">
+        <img src="../../img/gran2/coupe.webp" alt="Купе в боксе студии" width="1200" height="900" loading="lazy">
+        <div class="plate__txt">
+          <span class="lbl">Бокс</span>
+          <h2>Машина стоит в боксе, а не на улице</h2>
+          <p>Отапливаемый бокс без пыли и сквозняка. Плёнка садится при стабильной температуре, иначе клей ведёт себя непредсказуемо и кромка потом отходит.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="terms">
+    <div class="wrap">
+      <div class="sec__hd">
+        <h2>Что покрывает гарантия</h2>
+        <p>Гарантия письменная, с актом приёмки и фотографиями кузова до работ.</p>
+      </div>
+      <div class="gt reveal">
+        <div class="gt__c">
+          <h3>Меняем бесплатно</h3>
+          <ul>
+            <li>Пожелтение или помутнение плёнки</li>
+            <li>Отслоение по кромке и пузыри</li>
+            <li>Потеря способности затягивать мелкие царапины</li>
+            <li>Любой дефект посадки: складки, натяжения, заломы</li>
+          </ul>
+        </div>
+        <div class="gt__c">
+          <h3>Не покрывает</h3>
+          <ul>
+            <li>Сквозные порезы и удары до металла</li>
+            <li>Последствия ДТП и действия третьих лиц</li>
+            <li>Мойку абразивом и химией с pH выше 11</li>
+            <li>Мойку в первые 7 дней после выдачи</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="final" id="contact">
+    <div class="wrap">
+      <div class="final__box">
+        <div>
+          <h2>Рассчитаем вашу машину</h2>
+          <p>Назовите модель и год, скажем площадь оклейки, срок и точную сумму. Осмотр бесплатный и ни к чему не обязывает.</p>
+        </div>
+        <div class="form__wrap">
+          <form class="form" novalidate>
+            <input id="g-car" type="text" name="car" placeholder="Модель и год" required>
+            <input id="g-phone" type="tel" name="phone" placeholder="Телефон" autocomplete="tel" required>
+            <button class="btn" type="submit">Получить расчёт</button>
+            <small>Нажимая кнопку, вы соглашаетесь на обработку персональных данных.</small>
+          </form>
+          <div class="form__ok" role="status" aria-live="polite">
+            <h3>Заявка принята</h3>
+            <p>Мастер перезвонит в течение 20 минут и назовёт площадь оклейки, срок и точную сумму по вашей модели.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="wrap ftr">
+  <span>GRAN, оклейка кузова</span>
+  <a href="tel:+74993502218">+7 499 350-22-18</a>
+  <span>Москва, Рябиновая улица, 44с2</span>
+  <span class="ftr__sp">Ежедневно, 10:00-21:00</span>
+</footer>
+
+<script>
+(function(){
+  var cmp=document.getElementById('cmp');
+  if(cmp){
+    var r=cmp.querySelector('input');
+    var set=function(){ cmp.style.setProperty('--p',r.value); };
+    r.addEventListener('input',set); set();
+  }
+  var form=document.querySelector('.form');
+  if(form){
+    var wrap=form.closest('.form__wrap'), btn=form.querySelector('button[type=submit]');
+    form.addEventListener('submit',function(e){
+      e.preventDefault();
+      var empty=[].slice.call(form.querySelectorAll('[required]')).filter(function(i){return !i.value.trim()});
+      if(empty.length){ empty[0].focus(); empty[0].style.borderColor='#FF5A1F'; return; }
+      btn.disabled=true; btn.textContent='Отправляем…';
+      setTimeout(function(){ wrap.classList.add('is-sent'); },900);
+    });
+  }
+  function toContact(){ var t=document.getElementById('contact'); if(t) t.scrollIntoView({behavior:'smooth'}); }
+  [].slice.call(document.querySelectorAll('.cta .btn:not(.btn--ghost), .burger')).forEach(function(b){ b.addEventListener('click',toContact); });
+
+  var items=[].slice.call(document.querySelectorAll('.reveal'));
+  if(!items.length) return;
+  if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches){ items.forEach(function(el){el.classList.add('is-in')}); return; }
+  function check(){
+    var vh=window.innerHeight||document.documentElement.clientHeight;
+    for(var i=items.length-1;i>=0;i--){
+      var b=items[i].getBoundingClientRect();
+      if(b.top<vh*0.92 && b.bottom>0){ items[i].classList.add('is-in'); items.splice(i,1); }
+    }
+    if(!items.length){ window.removeEventListener('scroll',on); window.removeEventListener('resize',on); }
+  }
+  var t=false;
+  function on(){ if(t) return; t=true; requestAnimationFrame(function(){ check(); t=false; }); }
+  window.addEventListener('scroll',on,{passive:true});
+  window.addEventListener('resize',on);
+  check(); setTimeout(check,350);
+  setTimeout(function(){ items.forEach(function(el){el.classList.add('is-in')}); },3000);
+})();
+</script>
+</body>
+</html>

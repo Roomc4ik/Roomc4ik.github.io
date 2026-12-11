@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FIBRA: корпусная мебель на заказ</title>
+<meta name="robots" content="noindex, follow">
+<meta name="description" content="Кухни, шкафы и гардеробные на заказ. Замер, проект, смета до начала работ. Собственное производство в Подольске.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Picker: the page is a configurator. Rounded, warm, repaints itself to the chosen material. */
+:root{
+  --bg:#EFE3CF; --panel:#F8F0E2; --ink:#2A2015; --dim:#6B5C48; --faint:#9A8A74;
+  --line:rgba(42,32,21,.16); --accent:#B5651D; --on:#fff;
+  --disp:'Bricolage Grotesque',system-ui,sans-serif;
+  --sans:'Onest',system-ui,sans-serif;
+  --r:28px;
+}
+body[data-mat="enamel"]{--bg:#D9DEE1;--panel:#E9EDEF;--ink:#14191C;--dim:#4C5961;--faint:#7C8990;--line:rgba(20,25,28,.16);--accent:#2F5D62}
+body[data-mat="veneer"]{--bg:#251C17;--panel:#33271F;--ink:#F3E9DD;--dim:#C2B3A2;--faint:#8F8071;--line:rgba(243,233,221,.18);--accent:#E0A468;--on:#1B120C}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;
+  -webkit-font-smoothing:antialiased;overflow-x:clip;transition:background-color .6s ease,color .6s ease}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:var(--disp);font-weight:800;letter-spacing:-.03em;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 32px}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.reveal.is-in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}body{transition:none}}
+
+.hdr{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);transition:background-color .6s}
+.hdr__in{display:flex;align-items:center;gap:28px;height:68px}
+.logo{font-family:var(--disp);font-size:24px;font-weight:800;letter-spacing:-.02em}
+.logo i{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--accent);margin-left:3px;transition:background-color .6s}
+.hdr nav{display:flex;gap:26px;margin-left:auto;font-size:15px}
+.hdr nav a{color:var(--dim)}
+.hdr nav a:hover{color:var(--ink)}
+.pill{display:inline-block;font-family:var(--sans);font-weight:600;font-size:15px;padding:12px 22px;border-radius:999px;border:0;cursor:pointer;
+  background:var(--accent);color:var(--on);transition:transform .2s,background-color .6s}
+.pill:hover{transform:translateY(-2px)}
+.burger{display:none;margin-left:auto}
+
+/* intro */
+.intro{padding:56px 0 28px}
+.intro__k{font-weight:600;font-size:14px;color:var(--accent);transition:color .6s}
+.intro h1{font-size:clamp(38px,6vw,84px);line-height:.98;margin:12px 0 18px;max-width:15ch}
+.intro p{color:var(--dim);font-size:18px;max-width:52ch;margin:0}
+
+/* configurator */
+.cfg{display:grid;grid-template-columns:5fr 6fr;gap:28px;padding:16px 0 70px;align-items:start}
+.cfg__l{display:flex;flex-direction:column;gap:14px}
+fieldset{border:0;margin:0;padding:22px 24px;background:var(--panel);border-radius:var(--r);transition:background-color .6s}
+legend{float:left;width:100%;padding:0;margin:0 0 12px;font-family:var(--disp);font-weight:700;font-size:18px;display:flex;align-items:center;gap:10px}
+legend span{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:14px;transition:background-color .6s,color .6s}
+.opts{display:flex;gap:8px;flex-wrap:wrap;clear:both}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;inset:0;cursor:pointer;margin:0;width:100%;height:100%}
+.opt label{display:flex;align-items:center;gap:10px;padding:10px 16px;border-radius:999px;font-weight:500;font-size:15px;cursor:pointer;
+  box-shadow:inset 0 0 0 1.5px var(--line);transition:box-shadow .2s,background-color .2s}
+.opt input:checked+label{background:var(--accent);color:var(--on);box-shadow:none}
+.opt input:focus-visible+label{outline:3px solid var(--ink);outline-offset:2px}
+.opt input:disabled{cursor:not-allowed}
+.opt input:disabled+label{opacity:.4;cursor:not-allowed}
+.sw{display:inline-block;flex:0 0 auto;width:22px;height:22px;border-radius:50%;background-size:cover;background-position:center;box-shadow:0 0 0 1.5px rgba(0,0,0,.18)}
+.rng{display:flex;align-items:center;gap:16px;clear:both}
+.rng input{flex:1;accent-color:var(--accent)}
+.rng output{font-family:var(--disp);font-weight:800;font-size:26px;min-width:84px;text-align:right}
+
+.cfg__r{position:sticky;top:88px;display:flex;flex-direction:column;gap:14px}
+.view{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:4/3;background:#222}
+.view img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s ease}
+.view img.on{opacity:1}
+.view__tag{position:absolute;left:16px;bottom:16px;display:flex;align-items:center;gap:10px;padding:8px 14px 8px 8px;border-radius:999px;background:rgba(255,255,255,.92);color:#1a1a1a;font-weight:600;font-size:14px}
+.view__tag i{width:30px;height:30px;border-radius:50%;background-size:cover;background-position:center;display:block}
+.res{background:var(--ink);color:var(--bg);border-radius:var(--r);padding:24px 26px;display:grid;grid-template-columns:1fr auto;gap:6px 20px;align-items:end;transition:background-color .6s,color .6s}
+.res__k{font-size:13px;opacity:.7;grid-column:1/-1}
+.res__p{font-family:var(--disp);font-weight:800;font-size:clamp(34px,4.4vw,54px);letter-spacing:-.04em;line-height:1}
+.res__t{font-weight:600;font-size:15px;text-align:right}
+.res__sum{grid-column:1/-1;font-size:14px;opacity:.8;margin:6px 0 10px}
+.res .pill{grid-column:1/-1;justify-self:start;background:var(--accent);color:var(--on)}
+.res small{grid-column:1/-1;font-size:12.5px;opacity:.6}
+
+/* facts */
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding-bottom:70px}
+.fact{background:var(--panel);border-radius:var(--r);padding:24px 24px 26px;transition:background-color .6s}
+.fact b{font-family:var(--disp);font-weight:800;font-size:40px;letter-spacing:-.04em;line-height:1;display:block;margin-bottom:8px}
+.fact span{font-size:14px;color:var(--dim)}
+
+.sec{padding:0 0 76px}
+.sec__hd{max-width:60ch;margin-bottom:30px}
+.sec h2{font-size:clamp(30px,4.4vw,56px);line-height:1;margin-bottom:12px}
+.sec__hd p{color:var(--dim);margin:0;font-size:17px}
+
+/* directions */
+.dirs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.dir{background:var(--panel);border-radius:var(--r);padding:28px;display:flex;flex-direction:column;gap:12px;transition:background-color .6s}
+.dir h3{font-size:26px}
+.dir p{color:var(--dim);margin:0;font-size:15px}
+.dir__m{margin-top:auto;display:flex;justify-content:space-between;align-items:baseline;padding-top:16px;border-top:1px dashed var(--line)}
+.dir__m b{font-family:var(--disp);font-size:22px;font-weight:800}
+.dir__m span{font-size:14px;color:var(--dim)}
+
+/* process timeline */
+.tl{position:relative;display:grid;gap:14px;padding-left:44px}
+.tl::before{content:"";position:absolute;left:15px;top:12px;bottom:12px;width:2px;background:var(--line)}
+.tl__i{position:relative;background:var(--panel);border-radius:var(--r);padding:22px 26px;display:grid;grid-template-columns:1fr auto;gap:4px 24px;transition:background-color .6s}
+.tl__i::before{content:"";position:absolute;left:-37px;top:28px;width:14px;height:14px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 5px var(--bg);transition:background-color .6s,box-shadow .6s}
+.tl__i h3{font-size:22px}
+.tl__i p{grid-column:1;margin:0;color:var(--dim);font-size:15px;max-width:60ch}
+.tl__t{grid-row:1;grid-column:2;font-weight:600;font-size:14px;align-self:center;padding:6px 12px;border-radius:999px;box-shadow:inset 0 0 0 1.5px var(--line);white-space:nowrap}
+
+/* materials */
+.mat{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.mat__b{background:var(--panel);border-radius:var(--r);padding:28px;transition:background-color .6s}
+.mat__b h3{font-size:24px;margin-bottom:12px}
+.mat__b ul{list-style:none;margin:0;padding:0}
+.mat__b li{display:grid;grid-template-columns:34px 1fr auto;gap:14px;align-items:center;padding:12px 0;border-top:1px dashed var(--line);font-size:15.5px}
+.mat__b li b{font-weight:500;color:var(--dim);font-size:14px;text-align:right}
+.mat__b .sw{width:30px;height:30px}
+
+/* cta */
+.cta{background:var(--accent);color:var(--on);border-radius:40px;padding:56px;display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:center;margin-bottom:60px;transition:background-color .6s}
+.cta h2{font-size:clamp(30px,4vw,52px);line-height:1;margin-bottom:14px}
+.cta p{margin:0;opacity:.85;font-size:17px;max-width:44ch}
+.form{display:flex;flex-direction:column;gap:10px}
+.form input{font-family:var(--sans);font-size:16px;padding:16px 22px;border-radius:999px;border:0;background:rgba(255,255,255,.22);color:var(--on)}
+.form input::placeholder{color:currentColor;opacity:.7}
+.form input:focus{outline:2px solid var(--on);outline-offset:2px}
+.form .pill{background:var(--on);color:var(--accent);align-self:flex-start;padding:15px 30px}
+.form .pill[disabled]{opacity:.6;cursor:default}
+.form small{font-size:12.5px;opacity:.75;padding:0 8px}
+.form__ok{display:none;background:rgba(255,255,255,.2);border-radius:24px;padding:24px}
+.form__ok h3{font-size:26px;margin-bottom:8px}
+.form__ok p{font-size:15.5px}
+.is-sent .form__ok{display:block}
+.is-sent .form{display:none}
+
+.ftr{display:flex;gap:26px;flex-wrap:wrap;align-items:center;padding:0 0 44px;font-size:14.5px;color:var(--dim)}
+.ftr a:hover{color:var(--ink)}
+.ftr__sp{margin-left:auto}
+
+@media (max-width:1000px){
+  .cfg{grid-template-columns:1fr}
+  .cfg__r{position:static}
+  .facts{grid-template-columns:repeat(2,1fr)}
+  .dirs,.mat{grid-template-columns:1fr}
+  .cta{grid-template-columns:1fr;padding:38px 28px;gap:28px}
+}
+@media (max-width:640px){
+  .wrap{padding:0 16px}
+  .hdr nav,.hdr__cta{display:none}
+  .burger{display:inline-block}
+  .intro{padding-top:36px}
+  .tl{padding-left:34px}
+  .tl__i{grid-template-columns:1fr}
+  .tl__t{grid-row:auto;grid-column:1;justify-self:start;margin-top:8px}
+  .tl__i::before{left:-30px}
+  .tl::before{left:5px}
+  .cta{border-radius:28px}
+  .ftr{flex-direction:column;align-items:flex-start;gap:8px}
+  .ftr__sp{margin-left:0}
+}
+</style>
+</head>
+<body data-mat="oak">
+
+<header class="hdr">
+  <div class="wrap hdr__in">
+    <a href="#top" class="logo">FIBRA<i></i></a>
+    <nav>
+      <a href="#pick">Подбор</a>
+      <a href="#dirs">Что делаем</a>
+      <a href="#process">Как работаем</a>
+      <a href="#materials">Материалы</a>
+    </nav>
+    <button class="pill burger" type="button">Замер</button>
+    <button class="pill hdr__cta" type="button">Вызвать замерщика</button>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="intro">
+    <div class="wrap">
+      <span class="intro__k">Производство в Подольске, с 2012 года</span>
+      <h1>Мебель, которую считают до начала работ</h1>
+      <p>Замер, проект и смета до того, как вы что-то оплатите. В смете видно каждую петлю и каждый метр кромки, поэтому итоговая сумма не меняется по ходу сборки.</p>
+    </div>
+  </section>
+
+  <section id="pick">
+    <div class="wrap cfg">
+      <div class="cfg__l">
+        <fieldset id="f-type">
+          <legend><span>1</span>Что делаем</legend>
+          <div class="opts">
+            <div class="opt"><input type="radio" name="type" id="t1" value="kitchen" checked><label for="t1">Кухня</label></div>
+            <div class="opt"><input type="radio" name="type" id="t2" value="wardrobe"><label for="t2">Шкаф или гардеробная</label></div>
+            <div class="opt"><input type="radio" name="type" id="t3" value="niche"><label for="t3">Мебель под нишу</label></div>
+          </div>
+        </fieldset>
+        <fieldset id="f-size">
+          <legend><span>2</span>Длина по стене</legend>
+          <div class="rng"><input type="range" id="len" min="2" max="6" step="0.1" value="3" aria-label="Длина по стене, метры"><output id="lenOut" for="len">3,0 м</output></div>
+        </fieldset>
+        <fieldset id="f-mat">
+          <legend><span>3</span>Материал фасадов</legend>
+          <div class="opts">
+            <div class="opt"><input type="radio" name="mat" id="m1" value="oak" checked><label for="m1"><i class="sw" style="background-image:url(../../img/fibra/oak.webp)"></i>Массив дуба</label></div>
+            <div class="opt"><input type="radio" name="mat" id="m2" value="veneer"><label for="m2"><i class="sw" style="background-image:url(../../img/fibra/veneer.webp)"></i>Шпон ореха</label></div>
+            <div class="opt"><input type="radio" name="mat" id="m3" value="enamel"><label for="m3"><i class="sw" style="background-image:url(../../img/fibra/enamel.webp)"></i>Матовая эмаль</label></div>
+          </div>
+        </fieldset>
+        <fieldset id="f-top">
+          <legend><span>4</span>Столешница</legend>
+          <div class="opts">
+            <div class="opt"><input type="radio" name="top" id="p0" value="0" checked><label for="p0">Без столешницы</label></div>
+            <div class="opt"><input type="radio" name="top" id="p1" value="1"><label for="p1">Кварцевый агломерат</label></div>
+          </div>
+        </fieldset>
+      </div>
+
+      <div class="cfg__r">
+        <div class="view" id="view">
+          <img data-m="oak" class="on" src="../../img/fibra/scene-oak.webp" alt="Кухня с матовыми фасадами и дубовой столешницей" width="1600" height="1068" fetchpriority="high">
+          <img data-m="veneer" src="../../img/fibra/veneer.webp" alt="Тёмный шпон ореха, образец" width="1000" height="750">
+          <img data-m="enamel" src="../../img/fibra/scene-enamel.webp" alt="Кухня с графитовыми матовыми фасадами" width="1600" height="1067">
+          <div class="view__tag"><i id="tagSw"></i><span id="tagTxt">Массив дуба</span></div>
+        </div>
+        <div class="res">
+          <span class="res__k">Ориентировочная стоимость</span>
+          <span class="res__p" id="price">от 0 ₽</span>
+          <span class="res__t" id="term">30-45 дней</span>
+          <span class="res__sum" id="sum"></span>
+          <button class="pill" type="button" id="toForm">Заказать замер</button>
+          <small>Расчёт от цены материала за м² и базовой цены направления. Точную смету даёт замер.</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap facts">
+    <div class="fact reveal"><b>14 лет</b><span>собственное производство с 2012 года</span></div>
+    <div class="fact reveal"><b>1 900</b><span>проектов собрано и установлено</span></div>
+    <div class="fact reveal"><b>от 30 дней</b><span>срок изготовления кухни</span></div>
+    <div class="fact reveal"><b>5 лет</b><span>гарантия на корпус и фурнитуру</span></div>
+  </div>
+
+  <section class="sec" id="dirs">
+    <div class="wrap">
+      <div class="sec__hd">
+        <h2>Что мы делаем</h2>
+        <p>Три направления. В каждом проект под ваше помещение, а не подгонка готовых модулей под нестандартные стены.</p>
+      </div>
+      <div class="dirs">
+        <article class="dir reveal"><h3>Кухни</h3><p>Корпус из ЛДСП или массива, фасады на выбор. Техника встраивается по размерам производителя, без зазоров по месту.</p><div class="dir__m"><b>от 180 000 ₽</b><span>30-45 дней</span></div></article>
+        <article class="dir reveal"><h3>Шкафы и гардеробные</h3><p>Наполнение считаем под ваш гардероб: сколько длинных вещей, сколько полок, где обувь. Двери распашные или купе.</p><div class="dir__m"><b>от 95 000 ₽</b><span>25-35 дней</span></div></article>
+        <article class="dir reveal"><h3>Мебель под нишу</h3><p>Стеллажи, ТВ-зоны, рабочие места в сложных проёмах, там, где готовая мебель не встаёт по габаритам.</p><div class="dir__m"><b>от 48 000 ₽</b><span>20-30 дней</span></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="process">
+    <div class="wrap">
+      <div class="sec__hd">
+        <h2>Как проходит работа</h2>
+        <p>От звонка до установки около полутора месяцев. Первые два шага бесплатные и ни к чему не обязывают.</p>
+      </div>
+      <div class="tl">
+        <div class="tl__i reveal"><h3>1. Замер</h3><span class="tl__t">Бесплатно, 1 час</span><p>Приезжаем, снимаем размеры, проверяем геометрию стен и выводы коммуникаций.</p></div>
+        <div class="tl__i reveal"><h3>2. Проект и смета</h3><span class="tl__t">Бесплатно, 3 дня</span><p>Чертёж с размерами и смета построчно: материалы, фурнитура, работа. Правки до подписания без доплат.</p></div>
+        <div class="tl__i reveal"><h3>3. Производство</h3><span class="tl__t">20-45 дней</span><p>Раскрой, кромление, присадка. Фурнитуру ставим на производстве, а не на месте у клиента.</p></div>
+        <div class="tl__i reveal"><h3>4. Сборка</h3><span class="tl__t">1-2 дня</span><p>Монтаж, подключение техники, вывоз упаковки. Подписываем акт после проверки всех механизмов.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="materials">
+    <div class="wrap">
+      <div class="sec__hd">
+        <h2>Материалы и фурнитура</h2>
+        <p>Что именно закладываем в смету. Марки фиксируются в договоре, заменить на аналог без вашего согласия нельзя.</p>
+      </div>
+      <div class="mat">
+        <div class="mat__b reveal">
+          <h3>Корпус и фасады</h3>
+          <ul>
+            <li><i class="sw" style="background-image:url(../../img/fibra/oak.webp)"></i><span>Массив дуба</span><b>от 9 800 ₽/м²</b></li>
+            <li><i class="sw" style="background-image:url(../../img/fibra/veneer.webp)"></i><span>Шпон ореха на МДФ</span><b>от 6 400 ₽/м²</b></li>
+            <li><i class="sw" style="background-image:url(../../img/fibra/enamel.webp)"></i><span>Эмаль по МДФ, матовая</span><b>от 5 200 ₽/м²</b></li>
+            <li><i class="sw" style="background:#B8B2A6"></i><span>ЛДСП Egger, 18 мм</span><b>от 2 900 ₽/м²</b></li>
+          </ul>
+        </div>
+        <div class="mat__b reveal">
+          <h3>Что внутри</h3>
+          <ul>
+            <li><i class="sw" style="background:var(--accent)"></i><span>Петли Blum с доводчиком</span><b>гарантия 5 лет</b></li>
+            <li><i class="sw" style="background:var(--accent)"></i><span>Направляющие Hettich</span><b>гарантия 5 лет</b></li>
+            <li><i class="sw" style="background:var(--accent)"></i><span>Кромка ПВХ 2 мм по периметру</span><b>входит в цену</b></li>
+            <li><i class="sw" style="background:var(--accent)"></i><span>Столешница, кварцевый агломерат</span><b>от 24 000 ₽/м.п.</b></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap" id="contact">
+    <div class="cta">
+      <div>
+        <h2>Начнём с замера</h2>
+        <p>Замерщик приезжает бесплатно. Через три дня вы получаете чертёж и смету по каждой позиции.</p>
+      </div>
+      <div class="form__wrap">
+        <form class="form" novalidate>
+          <input id="c-name" type="text" name="name" placeholder="Имя" autocomplete="name" required>
+          <input id="c-phone" type="tel" name="phone" placeholder="Телефон" autocomplete="tel" required>
+          <button class="pill" type="submit">Вызвать замерщика</button>
+          <small>Нажимая кнопку, вы соглашаетесь на обработку персональных данных.</small>
+        </form>
+        <div class="form__ok" role="status" aria-live="polite">
+          <h3>Заявка принята</h3>
+          <p>Замерщик перезвонит в течение часа и согласует время. Замер бесплатный, занимает около часа.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<footer class="wrap ftr">
+  <span>FIBRA, мебель на заказ</span>
+  <a href="tel:+74957770188">+7 495 777-01-88</a>
+  <span>Подольск, Складочная улица, 12</span>
+  <span class="ftr__sp">Пн-сб, 09:00-19:00</span>
+</footer>
+
+<script>
+(function(){
+  var base={kitchen:{p:180000,ref:3,min:2,max:6,def:3,term:'30-45 дней',name:'кухня'},
+            wardrobe:{p:95000,ref:2,min:1,max:4,def:2,term:'25-35 дней',name:'шкаф'},
+            niche:{p:48000,ref:1.5,min:0.8,max:3,def:1.5,term:'20-30 дней',name:'мебель под нишу'}};
+  var mats={oak:{rate:9800,name:'массив дуба',label:'Массив дуба'},
+            veneer:{rate:6400,name:'шпон ореха',label:'Шпон ореха'},
+            enamel:{rate:5200,name:'матовая эмаль',label:'Матовая эмаль'}};
+  var LDSP=2900, TOP=24000;
+  function $(s){return document.querySelector(s)}
+  function val(n){return document.querySelector('input[name='+n+']:checked').value}
+  function money(n){return String(Math.round(n/1000)*1000).replace(/\B(?=(\d{3})+(?!\d))/g,' ')}
+  var len=$('#len'), out=$('#lenOut');
+  function update(){
+    var t=val('type'), m=val('mat'), tp=val('top')==='1';
+    var b=base[t];
+    var L=parseFloat(len.value);
+    var price=b.p*(L/b.ref)*(mats[m].rate/LDSP);
+    if(tp && t==='kitchen') price+=TOP*L;
+    var Ls=L.toFixed(1).replace('.',',');
+    out.textContent=Ls+' м';
+    $('#price').textContent='от '+money(price)+' ₽';
+    $('#term').textContent=b.term;
+    $('#sum').textContent=b.name.charAt(0).toUpperCase()+b.name.slice(1)+', '+Ls+' м, '+mats[m].name+(tp&&t==='kitchen'?', кварцевая столешница':'');
+    document.body.setAttribute('data-mat',m);
+    [].slice.call(document.querySelectorAll('#view img')).forEach(function(i){ i.classList.toggle('on',i.getAttribute('data-m')===m); });
+    $('#tagTxt').textContent=mats[m].label;
+    $('#tagSw').style.backgroundImage='url(../../img/fibra/'+(m==='oak'?'oak':m==='veneer'?'veneer':'enamel')+'.webp)';
+  }
+  function onType(){
+    var t=val('type'), b=base[t];
+    len.min=b.min; len.max=b.max; len.value=b.def;
+    var kitchen=t==='kitchen';
+    document.getElementById('p1').disabled=!kitchen;
+    if(!kitchen){ document.getElementById('p0').checked=true; }
+    update();
+  }
+  [].slice.call(document.querySelectorAll('input[name=type]')).forEach(function(i){i.addEventListener('change',onType)});
+  [].slice.call(document.querySelectorAll('input[name=mat],input[name=top]')).forEach(function(i){i.addEventListener('change',update)});
+  len.addEventListener('input',update);
+  onType();
+
+  function toContact(){ var t=document.getElementById('contact'); if(t) t.scrollIntoView({behavior:'smooth'}); }
+  ['#toForm','.burger','.hdr__cta'].forEach(function(s){ var e=$(s); if(e) e.addEventListener('click',toContact); });
+
+  var form=$('.form');
+  if(form){
+    var wrap=form.closest('.form__wrap'), btn=form.querySelector('button[type=submit]');
+    form.addEventListener('submit',function(e){
+      e.preventDefault();
+      var empty=[].slice.call(form.querySelectorAll('[required]')).filter(function(i){return !i.value.trim()});
+      if(empty.length){ empty[0].focus(); return; }
+      btn.disabled=true; btn.textContent='Отправляем…';
+      setTimeout(function(){ wrap.classList.add('is-sent'); },900);
+    });
+  }
+
+  var items=[].slice.call(document.querySelectorAll('.reveal'));
+  if(!items.length) return;
+  if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches){ items.forEach(function(el){el.classList.add('is-in')}); return; }
+  function check(){
+    var vh=window.innerHeight||document.documentElement.clientHeight;
+    for(var i=items.length-1;i>=0;i--){
+      var b=items[i].getBoundingClientRect();
+      if(b.top<vh*0.92 && b.bottom>0){ items[i].classList.add('is-in'); items.splice(i,1); }
+    }
+    if(!items.length){ window.removeEventListener('scroll',on); window.removeEventListener('resize',on); }
+  }
+  var tk=false;
+  function on(){ if(tk) return; tk=true; requestAnimationFrame(function(){ check(); tk=false; }); }
+  window.addEventListener('scroll',on,{passive:true});
+  window.addEventListener('resize',on);
+  check(); setTimeout(check,350);
+  setTimeout(function(){ items.forEach(function(el){el.classList.add('is-in')}); },3000);
+})();
+</script>
+</body>
+</html>

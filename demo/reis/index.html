@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TRACTA: грузоперевозки по Казахстану</title>
+<meta name="description" content="Концепт-лендинг транспортной компании: расчёт рейса по Казахстану, тарифы, заявка. Сделан для портфолио Shelmy.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600;700&family=Rubik:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0F1012; --bg2:#18191C; --bg3:#212226; --bg4:#2B2C31; --fg:#F2F0EB; --soft:#C9C7C1; --mute:#9A9893; --faint:#6B6A66;
+  --acc:#FFC531; --acc2:#FFD466; --ink:#16140F;
+  --disp:'Unbounded', system-ui, sans-serif; --sans:'Rubik', system-ui, sans-serif;
+  --r:24px; --r2:14px; --pad:clamp(20px,4vw,56px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--fg);font:400 16px/1.55 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+.wrap{max-width:1440px;margin-inline:auto;padding-inline:var(--pad)}
+.tg{font-family:var(--sans)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:56px;padding:0 28px;border:0;border-radius:999px;cursor:pointer;font:500 16px/1 var(--sans);white-space:nowrap;transition:background .2s,color .2s,transform .2s}
+.btn:active{transform:scale(.98)}
+.btn--acc{background:var(--acc);color:var(--ink)}
+.btn--acc:hover{background:var(--acc2)}
+.btn--ghost{background:rgba(242,240,235,.1);color:var(--fg);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.btn--ghost:hover{background:rgba(242,240,235,.18)}
+.btn--dark{background:var(--ink);color:var(--fg)}
+.btn--dark:hover{background:#2a2720}
+.btn--soft{background:var(--bg3);color:var(--fg)}
+.btn--soft:hover{background:var(--bg4)}
+.btn--sm{height:44px;padding:0 22px;font-size:15px}
+
+/* header */
+.hdr{position:sticky;top:0;z-index:50;background:rgba(15,16,18,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.hdr__in{display:flex;align-items:center;gap:32px;height:72px}
+.logo{display:flex;align-items:center;gap:10px;font:700 19px/1 var(--disp);letter-spacing:.02em}
+.logo i{width:22px;height:22px;border-radius:50%;background:var(--acc);display:block;box-shadow:inset 0 0 0 6px var(--bg)}
+.nav{display:flex;gap:6px;margin-left:auto;font-size:15px}
+.nav a{color:var(--soft);padding:10px 16px;border-radius:999px;transition:background .2s,color .2s}
+.nav a:hover{color:var(--fg);background:var(--bg3)}
+
+/* hero */
+.hero{position:relative;min-height:calc(100svh - 72px);display:flex;flex-direction:column;overflow:hidden}
+.hero__ph{position:absolute;inset:0}
+.hero__ph img{width:100%;height:100%;object-fit:cover;object-position:50% 70%}
+.hero__ph::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(15,16,18,.82) 0%,rgba(15,16,18,.4) 42%,rgba(15,16,18,0) 66%),linear-gradient(180deg,rgba(15,16,18,.4) 0%,rgba(15,16,18,0) 32%,rgba(15,16,18,0) 62%,rgba(15,16,18,.95) 100%)}
+.hero__in{width:100%;position:relative;z-index:1;flex:1;display:flex;flex-direction:column;padding-top:clamp(40px,6vw,96px)}
+.pill{align-self:flex-start;display:inline-flex;align-items:center;gap:10px;padding:9px 16px 9px 12px;border-radius:999px;background:rgba(242,240,235,.1);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-size:14px;color:var(--soft)}
+.pill::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--acc)}
+.hero__title{margin-top:clamp(22px,2.4vw,32px);font:600 clamp(34px,4.7vw,76px)/1.06 var(--disp);letter-spacing:-.025em;max-width:13em}
+.hero__title em{font-style:normal;color:var(--acc)}
+.hero__lead{margin-top:clamp(20px,2vw,28px);max-width:500px;font-size:clamp(16px,1.25vw,19px);color:var(--soft)}
+.hero__cta{display:flex;gap:10px;margin-top:34px;flex-wrap:wrap}
+.hero__terms{width:100%;position:relative;z-index:1;margin-top:auto;padding-block:40px clamp(28px,3vw,44px);display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.hero__terms div{padding:20px 24px;border-radius:20px;background:rgba(24,25,28,.6);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.hero__terms b{display:block;font:500 16px/1.3 var(--disp);letter-spacing:-.01em}
+.hero__terms span{display:block;margin-top:6px;font-size:14px;color:var(--mute)}
+
+/* sections */
+.sec{padding-block:clamp(72px,9vw,128px)}
+.sec__head{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:clamp(28px,3.4vw,48px)}
+.sec__title{font:600 clamp(30px,3.7vw,56px)/1.05 var(--disp);letter-spacing:-.03em}
+.sec__sub{max-width:380px;color:var(--mute);font-size:16px}
+
+/* calculator */
+.calc{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:12px;align-items:start}
+.map{position:relative;padding:clamp(16px,2vw,30px);border-radius:var(--r);background:var(--bg2);display:flex;align-items:center;min-height:100%}
+#map{display:block;width:100%;cursor:pointer}
+.panel{padding:clamp(20px,2.2vw,32px);border-radius:var(--r);background:var(--bg2);display:flex;flex-direction:column;gap:22px}
+.lbl{display:block;font-size:13px;color:var(--mute);margin-bottom:8px}
+.route{display:grid;grid-template-columns:minmax(0,1fr) 44px minmax(0,1fr);align-items:end;gap:8px}
+.sel{position:relative}
+.sel select{appearance:none;-webkit-appearance:none;width:100%;height:52px;padding:0 38px 0 16px;border:0;border-radius:var(--r2);background:var(--bg3);font:500 16px/1 var(--sans);color:var(--fg);cursor:pointer;outline:0;transition:background .15s,box-shadow .15s}
+.sel select:hover{background:var(--bg4)}
+.sel select:focus-visible{box-shadow:0 0 0 2px var(--acc)}
+.sel::after{content:"";position:absolute;right:17px;bottom:23px;width:7px;height:7px;border-right:1.5px solid var(--mute);border-bottom:1.5px solid var(--mute);transform:rotate(45deg);pointer-events:none}
+.sel option{background:var(--bg2);color:var(--fg)}
+.swap{width:44px;height:52px;border:0;border-radius:var(--r2);background:transparent;color:var(--mute);cursor:pointer;display:grid;place-items:center;transition:color .15s,background .15s}
+.swap:hover{color:var(--fg);background:var(--bg3)}
+.swap svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;border-radius:999px;background:var(--bg3)}
+.seg button{height:44px;border:0;border-radius:999px;background:transparent;cursor:pointer;font-size:14px;color:var(--soft);transition:background .2s,color .2s}
+.seg button:hover{color:var(--fg)}
+.seg button[aria-pressed=true]{background:var(--fg);color:var(--ink);font-weight:500}
+.vol{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:15px;color:var(--soft)}
+.vol[hidden]{display:none}
+.vol input{width:120px;height:48px;padding:0 16px;border:0;border-radius:var(--r2);background:var(--bg3);outline:0;color:var(--fg);text-align:right}
+.vol input:focus-visible{box-shadow:0 0 0 2px var(--acc)}
+
+/* extra options */
+.more{border-radius:18px;background:var(--bg3);overflow:hidden}
+.more__btn{width:100%;display:flex;align-items:center;gap:14px;padding:16px 18px;border:0;background:transparent;cursor:pointer;text-align:left}
+.more__btn b{font-weight:500;font-size:15px}
+.more__btn span{flex:1;min-width:0;font-size:14px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:right}
+.more__btn i{flex:none;width:30px;height:30px;border-radius:50%;background:var(--bg4);position:relative;transition:transform .3s,background .2s}
+.more__btn i::before,.more__btn i::after{content:"";position:absolute;left:50%;top:50%;width:11px;height:1.5px;background:var(--fg);transform:translate(-50%,-50%)}
+.more__btn i::after{transform:translate(-50%,-50%) rotate(90deg);transition:transform .3s}
+.more__btn[aria-expanded=true] i{background:var(--acc)}
+.more__btn[aria-expanded=true] i::before,.more__btn[aria-expanded=true] i::after{background:var(--ink)}
+.more__btn[aria-expanded=true] i::after{transform:translate(-50%,-50%) rotate(0)}
+.more__body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s cubic-bezier(.2,.7,.2,1)}
+.more.open .more__body{grid-template-rows:1fr}
+.more__in{min-height:0;overflow:hidden}
+.more__pad{padding:4px 18px 20px;display:grid;gap:18px}
+.more__pad[inert]{display:none}
+.grp[hidden]{display:none}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips label{display:inline-flex;flex-direction:column;justify-content:center;min-height:40px;padding:7px 14px;border-radius:12px;background:var(--bg4);cursor:pointer;font-size:14px;line-height:1.25;color:var(--soft);transition:background .15s,color .15s}
+.chips label small{font-size:12px;color:var(--faint)}
+.chips label:hover{color:var(--fg)}
+.chips input:checked+label{background:var(--fg);color:var(--ink)}
+.chips input:checked+label small{color:#57544C}
+.chips input:focus-visible+label{box-shadow:0 0 0 2px var(--acc)}
+.chk{display:grid;gap:8px}
+.chk label{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--soft);cursor:pointer}
+.chk input{appearance:none;-webkit-appearance:none;flex:none;width:22px;height:22px;border-radius:7px;background:var(--bg4);cursor:pointer;display:grid;place-items:center;transition:background .15s}
+.chk input::after{content:"";width:9px;height:5px;border-left:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:translateY(-1px) rotate(-45deg);opacity:0}
+.chk input:checked{background:var(--acc)}
+.chk input:checked::after{opacity:1}
+.chk input:focus-visible{box-shadow:0 0 0 2px var(--acc)}
+.chk small{margin-left:auto;color:var(--faint);font-size:13px;white-space:nowrap}
+
+.res{padding:22px;border-radius:18px;background:var(--acc);color:var(--ink)}
+.res__top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:14px}
+.res__p{margin-top:8px;font:600 clamp(32px,3vw,44px)/1 var(--disp);letter-spacing:-.03em}
+.res__m{margin-top:10px;font-size:13px;color:#5B5136}
+.res .btn{width:100%;margin-top:18px}
+
+/* tariffs */
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.plan{display:flex;flex-direction:column;padding:clamp(24px,2.4vw,34px);border-radius:var(--r);background:var(--bg2)}
+.plan h3{font:600 clamp(20px,1.7vw,26px)/1.15 var(--disp);letter-spacing:-.02em}
+.plan__fit{margin-top:12px;color:var(--soft);min-height:3.1em}
+.plan__spec{margin-top:26px;display:grid;gap:4px}
+.plan__spec div{display:flex;justify-content:space-between;gap:16px;padding:14px 16px;border-radius:12px;background:var(--bg3);font-size:15px}
+.plan__spec dt{color:var(--mute)}
+.plan__spec dd{text-align:right}
+.plan__price{margin-top:auto;padding-top:32px}
+.plan__price b{display:block;font:600 clamp(30px,2.6vw,40px)/1 var(--disp);letter-spacing:-.03em}
+.plan__price span{display:block;margin-top:8px;font-size:14px;color:var(--mute)}
+.plan .btn{margin-top:24px;width:100%}
+.plan--hl{background:var(--acc);color:var(--ink)}
+.plan--hl .plan__fit{color:#3E3726}
+.plan--hl .plan__spec div{background:rgba(22,20,15,.08)}
+.plan--hl .plan__spec dt,.plan--hl .plan__price span{color:#5B5136}
+
+/* process: road */
+.trip{--p:0}
+.road{position:relative;height:44px;border-radius:999px;background:var(--bg2);margin-bottom:12px;overflow:hidden}
+.road::before{content:"";position:absolute;left:24px;right:24px;top:50%;height:2px;margin-top:-1px;background:repeating-linear-gradient(90deg,rgba(242,240,235,.2) 0 22px,transparent 22px 40px)}
+.road__fill{position:absolute;left:0;top:0;bottom:0;width:calc(44px + (100% - 44px) * var(--p));border-radius:999px;background:linear-gradient(90deg,rgba(255,197,49,.05),rgba(255,197,49,.22))}
+.road__car{position:absolute;top:6px;left:calc((100% - 44px) * var(--p) + 6px);width:32px;height:32px;border-radius:50%;background:var(--acc);display:grid;place-items:center}
+.road__car svg{width:18px;height:18px;fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.stops{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;list-style:none}
+.stop{padding:clamp(22px,2.2vw,30px);border-radius:var(--r);background:var(--bg2);transition:background .4s}
+.stop__t{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:var(--bg3);font-size:13px;color:var(--soft);transition:background .4s,color .4s}
+.stop__t b{font:600 12px/1 var(--disp);color:var(--faint);transition:color .4s}
+.stop h3{margin-top:22px;font:500 clamp(17px,1.35vw,20px)/1.25 var(--disp);letter-spacing:-.015em}
+.stop p{margin-top:10px;color:var(--mute);font-size:15px}
+.stop.on .stop__t{background:var(--acc);color:var(--ink)}
+.stop.on .stop__t b{color:var(--ink)}
+
+/* docs */
+.docs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.docs div{padding:clamp(22px,2.2vw,30px);border-radius:var(--r);background:var(--bg2)}
+.docs svg{width:26px;height:26px;fill:none;stroke:var(--acc);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.docs b{display:block;margin-top:40px;font:500 18px/1.25 var(--disp);letter-spacing:-.015em}
+.docs span{display:block;margin-top:10px;font-size:15px;color:var(--mute)}
+
+/* booking */
+.book{position:relative;overflow:hidden;margin:0 clamp(8px,1vw,16px) clamp(8px,1vw,16px);border-radius:32px}
+.book__bg{position:absolute;inset:0;z-index:0}
+.book__bg img{width:100%;height:100%;object-fit:cover;object-position:60% 50%;opacity:.34}
+.book__bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--bg2) 22%,rgba(24,25,28,.55) 100%)}
+.book .wrap{position:relative;z-index:1;padding-inline:calc(var(--pad) - clamp(8px,1vw,16px))}
+.book__grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:clamp(32px,5vw,96px);align-items:start}
+.book__txt .sec__title{margin-bottom:24px}
+.book__txt p{color:var(--soft);max-width:440px;font-size:17px}
+.info{margin-top:32px;display:grid;gap:8px;max-width:440px}
+.info div{display:flex;justify-content:space-between;gap:16px;padding:14px 18px;border-radius:14px;background:rgba(33,34,38,.7);font-size:15px}
+.info dt{color:var(--mute)}
+.soc{display:flex;gap:8px;margin-top:20px}
+.soc a{width:48px;height:48px;display:grid;place-items:center;border-radius:14px;background:rgba(33,34,38,.7);color:var(--fg);transition:background .2s,color .2s}
+.soc a:hover{background:var(--acc);color:var(--ink)}
+.soc svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.form{background:var(--bg);border-radius:var(--r);padding:clamp(22px,2.6vw,34px);display:grid;gap:16px}
+.fld{display:grid;gap:7px}
+.fld label{font-size:13px;color:var(--mute)}
+.fld input{height:54px;padding:0 16px;border:0;border-radius:var(--r2);background:var(--bg3);outline:0;font-size:16px;color:var(--fg);transition:box-shadow .15s}
+.fld input::placeholder{color:var(--faint)}
+.fld input:focus-visible{box-shadow:0 0 0 2px var(--acc)}
+.fld.err input{box-shadow:0 0 0 2px #FF6B5A}
+.fld .msg{display:none;font-size:12px;color:#FF8E80}
+.fld.err .msg{display:block}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form small{font-size:12px;color:var(--faint)}
+.form .btn[disabled]{opacity:.6;cursor:wait}
+.ok{display:none;background:var(--acc);color:var(--ink);border-radius:var(--r);padding:clamp(22px,2.6vw,34px)}
+.ok h3{font:600 26px/1.1 var(--disp);letter-spacing:-.02em;margin-bottom:10px}
+.sent .form{display:none}
+.sent .ok{display:block}
+
+.ftr{padding-block:22px 30px;font-size:14px;color:var(--faint)}
+.ftr .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+/* reveal */
+.js .rv{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}.more__body{transition:none}}
+
+@media (max-width:1080px){
+  .nav{display:none}
+  .hdr .btn{margin-left:auto}
+  .calc{grid-template-columns:minmax(0,1fr)}
+  .plans{grid-template-columns:1fr;max-width:560px}
+  .plan__fit{min-height:0}
+  .docs{grid-template-columns:1fr 1fr}
+  .book__grid{grid-template-columns:1fr}
+  .sec__head{flex-direction:column;align-items:start}
+}
+@media (max-width:860px){
+  .trip{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px}
+  .road{height:auto;margin:0}
+  .road::before{left:50%;right:auto;top:24px;bottom:24px;width:2px;height:auto;margin:0 0 0 -1px;background:repeating-linear-gradient(180deg,rgba(242,240,235,.2) 0 22px,transparent 22px 40px)}
+  .road__fill{right:0;width:auto;height:calc(44px + (100% - 44px) * var(--p));background:linear-gradient(180deg,rgba(255,197,49,.05),rgba(255,197,49,.22))}
+  .road__car{left:6px;top:calc((100% - 44px) * var(--p) + 6px)}
+  .stops{grid-template-columns:1fr}
+}
+@media (max-width:720px){
+  .hdr__in{height:60px}
+  .hero{min-height:0}
+  .hero__ph{position:relative;order:2;height:auto;aspect-ratio:900/830;margin-top:-40px}
+  .hero__ph img{content:url(../../img/tracta/hero-m.webp);object-position:50% 100%}
+  .hero__ph::after{background:linear-gradient(180deg,var(--bg) 0%,rgba(15,16,18,0) 30%)}
+  .hero__in{padding-top:28px;padding-bottom:0}
+  .hero__title{font-size:clamp(28px,8.4vw,44px)}
+  .hero__cta .btn{flex:1;padding:0 14px}
+  .hero__terms{order:3;grid-template-columns:1fr;gap:8px;padding:0 var(--pad) 8px;margin-top:-24px}
+  .hero__terms div{background:var(--bg2);padding:16px 20px}
+  .route{grid-template-columns:minmax(0,1fr) 40px minmax(0,1fr);gap:6px}
+  .swap{width:40px}
+  .sel select{padding:0 32px 0 14px;font-size:15px}
+  .sel::after{right:14px}
+  .seg button{font-size:13px}
+  .chk label{flex-wrap:wrap}
+  .docs{grid-template-columns:1fr}
+  .docs b{margin-top:22px}
+  .row2{grid-template-columns:1fr}
+  .book{margin:0 8px 8px;border-radius:24px}
+  .book .wrap{padding-inline:calc(var(--pad) - 8px)}
+  .ftr .wrap{flex-direction:column}
+}
+</style>
+</head>
+<body>
+
+<header class="hdr">
+  <div class="wrap hdr__in">
+    <a href="#top" class="logo"><i></i>TRACTA</a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="#calc">Расчёт</a>
+      <a href="#tariffs">Тарифы</a>
+      <a href="#how">Как работаем</a>
+      <a href="#book">Контакты</a>
+    </nav>
+    <a href="#book" class="btn btn--acc btn--sm">Заявка</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <figure class="hero__ph"><img src="../../img/tracta/hero.webp" alt="Фура на трассе в сумерках" width="2200" height="1238" fetchpriority="high"></figure>
+    <div class="wrap hero__in">
+      <div class="pill rv">Грузоперевозки по Казахстану</div>
+      <h1 class="hero__title rv">Цена рейса не меняется <em>после погрузки</em></h1>
+      <p class="hero__lead rv">Считаем по весу и маршруту до выезда машины. Простой и переадресация прописаны в договоре, поэтому в счёте не появляется ничего нового.</p>
+      <div class="hero__cta rv"><a href="#calc" class="btn btn--acc">Рассчитать рейс</a><a href="#tariffs" class="btn btn--ghost">Тарифы</a></div>
+    </div>
+    <div class="wrap hero__terms rv">
+      <div><b>Машина в день заявки</b><span>если заявка пришла до 14:00</span></div>
+      <div><b>Груз застрахован</b><span>на полную стоимость по накладной</span></div>
+      <div><b>Документы в ЭДО</b><span>акт и счёт-фактура в день выгрузки</span></div>
+    </div>
+  </section>
+
+  <section class="sec" id="calc">
+    <div class="wrap">
+      <div class="sec__head"><h2 class="sec__title rv">Расчёт рейса</h2><p class="sec__sub rv">Выберите города на карте или в списке. Цена в счёте будет такой же.</p></div>
+      <div class="calc rv">
+        <div class="map"><canvas id="map" role="img" aria-label="Карта Казахстана с маршрутом рейса"></canvas></div>
+        <div class="panel">
+          <div class="route">
+            <div><label class="lbl" for="from">Откуда</label><div class="sel"><select id="from"></select></div></div>
+            <button type="button" class="swap" id="swap" aria-label="Поменять города местами"><svg viewBox="0 0 24 24"><path d="M7 7h12l-3-3M17 17H5l3 3"/></svg></button>
+            <div><label class="lbl" for="to">Куда</label><div class="sel"><select id="to"></select></div></div>
+          </div>
+          <div>
+            <span class="lbl" id="segLbl">Перевозка</span>
+            <div class="seg" id="seg" role="group" aria-labelledby="segLbl">
+              <button type="button" data-s="ltl" aria-pressed="false">Сборный</button>
+              <button type="button" data-s="ftl" aria-pressed="true">Вся машина</button>
+              <button type="button" data-s="exp" aria-pressed="false">К дате</button>
+            </div>
+          </div>
+          <div class="vol" id="vol" hidden><label for="m3">Объём груза, м³</label><input id="m3" type="number" inputmode="decimal" min="0.1" max="30" step="0.1" value="2"></div>
+
+          <div class="more" id="more">
+            <button type="button" class="more__btn" id="moreBtn" aria-expanded="false" aria-controls="moreBody"><b>Машина и груз</b><span id="moreSum"></span><i aria-hidden="true"></i></button>
+            <div class="more__body" id="moreBody"><div class="more__in"><div class="more__pad" id="morePad" inert>
+              <div class="grp" id="grpTruck"><span class="lbl">Машина</span><div class="chips" id="trucks"></div></div>
+              <div class="grp"><span class="lbl">Тип груза</span><div class="chips" id="cargo"></div></div>
+              <div class="grp"><span class="lbl">Дополнительно</span><div class="chk">
+                <label><input type="checkbox" id="ld1">Грузчики на погрузке<small>+15 000 ₸</small></label>
+                <label><input type="checkbox" id="ld2">Грузчики на выгрузке<small>+15 000 ₸</small></label>
+              </div></div>
+            </div></div></div>
+          </div>
+
+          <div class="res" aria-live="polite">
+            <div class="res__top"><span id="meta"></span><span id="days"></span></div>
+            <div class="res__p" id="price"></div>
+            <div class="res__m" id="rate"></div>
+            <a href="#book" class="btn btn--dark" id="toBook">Оставить заявку с этим расчётом</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="tariffs">
+    <div class="wrap">
+      <div class="sec__head"><h2 class="sec__title rv">Тарифы</h2><p class="sec__sub rv">Страховка груза и документы в ЭДО входят в цену на всех тарифах.</p></div>
+      <div class="plans">
+        <article class="plan rv">
+          <h3>Сборный груз</h3>
+          <p class="plan__fit">Несколько паллет, срок не горит</p>
+          <dl class="plan__spec">
+            <div><dt>Объём и вес</dt><dd>до 10 м³, до 1,5 т</dd></div>
+            <div><dt>Отправка</dt><dd>ежедневно в 18:00</dd></div>
+          </dl>
+          <div class="plan__price"><b>1 900 ₸</b><span>за м³ на 100 км</span></div>
+          <a href="#calc" class="btn btn--soft" data-plan="ltl">Рассчитать</a>
+        </article>
+        <article class="plan plan--hl rv">
+          <h3>Вся машина</h3>
+          <p class="plan__fit">Полная загрузка или хрупкий груз без перегрузов</p>
+          <dl class="plan__spec">
+            <div><dt>Машина</dt><dd>от Газели до фуры 20 т</dd></div>
+            <div><dt>Отправка</dt><dd>в день заявки</dd></div>
+          </dl>
+          <div class="plan__price"><b>от 180 ₸</b><span>за км, фура 20 т — 430 ₸</span></div>
+          <a href="#calc" class="btn btn--dark" data-plan="ftl">Рассчитать</a>
+        </article>
+        <article class="plan rv">
+          <h3>К дате</h3>
+          <p class="plan__fit">Нужно к конкретному дню и часу</p>
+          <dl class="plan__spec">
+            <div><dt>Машина</dt><dd>от Газели до фуры 20 т</dd></div>
+            <div><dt>Отправка</dt><dd>по графику, окно ±2 часа</dd></div>
+          </dl>
+          <div class="plan__price"><b>от 230 ₸</b><span>за км, за срыв даты платим штраф</span></div>
+          <a href="#calc" class="btn btn--soft" data-plan="exp">Рассчитать</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="how">
+    <div class="wrap">
+      <div class="sec__head"><h2 class="sec__title rv">Как проходит рейс</h2></div>
+      <div class="trip" id="trip">
+        <div class="road" aria-hidden="true"><div class="road__fill"></div><div class="road__car"><svg viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17" r="1.6"/><circle cx="17" cy="17" r="1.6"/></svg></div></div>
+        <ol class="stops">
+          <li class="stop rv"><span class="stop__t"><b>1</b>в течение часа</span><h3>Заявка и счёт</h3><p>Присылаете вес, объём и адреса. Счёт с фиксированной ценой приходит в течение часа.</p></li>
+          <li class="stop rv"><span class="stop__t"><b>2</b>в ваше окно</span><h3>Погрузка</h3><p>Машина приезжает в согласованное время. Водитель проверяет упаковку и подписывает накладную.</p></li>
+          <li class="stop rv"><span class="stop__t"><b>3</b>утром и вечером</span><h3>В пути</h3><p>Статус рейса приходит в WhatsApp. О задержке пишем сами, раньше, чем вы спросите.</p></li>
+          <li class="stop rv"><span class="stop__t"><b>4</b>в день выгрузки</span><h3>Выгрузка и документы</h3><p>Передаём груз получателю. Акт и счёт-фактура уходят в ЭДО в тот же день.</p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="docs">
+    <div class="wrap">
+      <div class="sec__head"><h2 class="sec__title rv">Для бухгалтерии</h2></div>
+      <div class="docs">
+        <div class="rv"><svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg><b>Договор на год</b><span>Тариф за километр фиксируется на весь срок договора.</span></div>
+        <div class="rv"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="3"/><path d="M8 10h8M8 14h5"/></svg><b>Счёт-фактура с НДС</b><span>Работаем с ТОО и ИП, оплата по счёту.</span></div>
+        <div class="rv"><svg viewBox="0 0 24 24"><path d="M4 12h11M11 7l5 5-5 5"/><path d="M19 5v14"/></svg><b>ЭДО</b><span>Акты и счета-фактуры через ЭСФ, без бумажных оригиналов.</span></div>
+        <div class="rv"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg><b>Отсрочка до 30 дней</b><span>Для клиентов, которые возят от четырёх рейсов в месяц.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec book" id="book">
+    <div class="book__bg"><img src="../../img/tracta/night.webp" alt="" loading="lazy" width="1600" height="1134"></div>
+    <div class="wrap">
+      <div class="book__grid">
+        <div class="book__txt">
+          <h2 class="sec__title rv">Заявка на рейс</h2>
+          <p class="rv">Оставьте контакты и маршрут. Перезвоним в течение 15 минут в рабочее время и пришлём счёт.</p>
+          <dl class="info rv">
+            <div><dt>Склад</dt><dd>Алматы, ул. Бекмаханова, 93</dd></div>
+            <div><dt>Время</dt><dd>Пн–сб, 8:00–20:00</dd></div>
+          </dl>
+          <div class="soc rv">
+            <a href="#" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M3.5 20.5l1.3-4.2A8.5 8.5 0 1 1 8 19.4z"/><path d="M9 8.6c0 3.6 2.8 6.4 6.4 6.4l1.1-1.6-2-1-1 1c-1.4-.6-2.3-1.5-2.9-2.9l1-1-1-2z"/></svg></a>
+            <a href="#" aria-label="Telegram"><svg viewBox="0 0 24 24"><path d="M21 4L3 11.2l6.2 2.2L19 6.5l-7.6 8.3 5.9 4.7z"/><path d="M9.2 13.4v5.1l2.9-2.7"/></svg></a>
+            <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6"/></svg></a>
+          </div>
+        </div>
+        <div class="fwrap rv" id="fwrap">
+          <form class="form" id="form" novalidate>
+            <div class="fld"><label for="f-co">Компания или ИП</label><input id="f-co" name="company" autocomplete="organization" required><span class="msg">Укажите компанию</span></div>
+            <div class="fld"><label for="f-ph">Телефон</label><input id="f-ph" name="phone" type="tel" inputmode="tel" placeholder="+7 7__ ___ __ __" autocomplete="tel" required><span class="msg">Нужен номер из 10 цифр после +7</span></div>
+            <div class="fld"><label for="f-rt">Маршрут</label><input id="f-rt" name="route" placeholder="Алматы → Астана"></div>
+            <div class="row2">
+              <div class="fld"><label for="f-w">Вес, кг</label><input id="f-w" name="weight" inputmode="numeric" placeholder="Например, 1200"></div>
+              <div class="fld"><label for="f-v">Объём, м³</label><input id="f-v" name="volume" inputmode="decimal" placeholder="Например, 6"></div>
+            </div>
+            <button class="btn btn--acc" type="submit">Отправить заявку</button>
+            <small>Нажимая кнопку, вы соглашаетесь на обработку персональных данных.</small>
+          </form>
+          <div class="ok" role="status" aria-live="polite">
+            <h3>Заявка принята</h3>
+            <p id="okText">Перезвоним в течение 15 минут в рабочее время и пришлём счёт.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="ftr">
+  <div class="wrap"><span>TRACTA, грузоперевозки по Казахстану</span><span>Алматы, ул. Бекмаханова, 93 · пн–сб 8:00–20:00</span></div>
+</footer>
+
+<script>
+(function(){
+  var d=document; d.documentElement.classList.add('js');
+  var $=function(s){return d.querySelector(s)};
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // cities; lp = label position (r, l, t, b); ala = road km from Almaty
+  var CITIES=[
+    {id:'ala',name:'Алматы',lon:76.9,lat:43.25,lp:'b',ala:0},
+    {id:'ast',name:'Астана',lon:71.45,lat:51.15,lp:'l',ala:1210},
+    {id:'shy',name:'Шымкент',lon:69.6,lat:42.3,lp:'l',ala:690},
+    {id:'tar',name:'Тараз',lon:71.4,lat:42.9,lp:'r',ala:500},
+    {id:'kar',name:'Караганда',lon:73.1,lat:49.8,lp:'r',ala:1030},
+    {id:'ukg',name:'Усть-Каменогорск',lon:82.6,lat:49.95,lp:'t',ala:1070},
+    {id:'pav',name:'Павлодар',lon:76.95,lat:52.3,lp:'r',ala:1380},
+    {id:'ptr',name:'Петропавловск',lon:69.15,lat:54.87,lp:'r',ala:1690},
+    {id:'kst',name:'Костанай',lon:63.6,lat:53.2,lp:'r',ala:1910},
+    {id:'kzo',name:'Кызылорда',lon:65.5,lat:44.85,lp:'r',ala:1150},
+    {id:'akt',name:'Актобе',lon:57.2,lat:50.3,lp:'r',ala:2030},
+    {id:'ura',name:'Уральск',lon:51.4,lat:51.2,lp:'r',ala:2490},
+    {id:'atr',name:'Атырау',lon:51.9,lat:47.1,lp:'r',ala:2650},
+    {id:'aktau',name:'Актау',lon:51.2,lat:43.65,lp:'r',ala:2990}
+  ];
+  var BY={}; CITIES.forEach(function(c){BY[c.id]=c});
+  var TRUCKS=[
+    {id:'g',name:'Газель',sub:'1,5 т · 9 м³',rate:180},
+    {id:'t5',name:'5 т',sub:'36 м³',rate:290},
+    {id:'t10',name:'10 т',sub:'50 м³',rate:360},
+    {id:'t20',name:'Фура 20 т',sub:'86 м³',rate:430},
+    {id:'ref',name:'Рефрижератор',sub:'20 т, до −20 °C',rate:520}
+  ];
+  var CARGO=[
+    {id:'std',name:'Обычный',k:1},
+    {id:'frg',name:'Хрупкий',k:1.1},
+    {id:'big',name:'Негабарит',k:1.25},
+    {id:'adr',name:'Опасный, ADR',k:1.35}
+  ];
+  var LTL=1900, EXP=1.3, LOADER=15000;
+  var KZ=[[46.5,48.5],[47.3,50.3],[48.7,50.6],[50.8,51.6],[52.3,51.8],[55.0,50.9],[56.6,51.1],[58.3,51.1],[59.7,50.6],[60.9,50.8],[61.6,51.3],[60.7,52.0],[61.0,52.9],[62.1,53.0],[61.2,53.9],[63.5,54.6],[65.2,54.6],[66.3,54.9],[68.2,55.3],[69.2,55.4],[70.8,55.3],[71.2,54.2],[72.9,54.1],[73.4,53.4],[76.2,54.3],[76.8,53.8],[78.0,52.8],[80.0,51.0],[81.0,50.8],[83.4,51.0],[84.4,50.3],[85.3,49.6],[86.6,49.8],[87.3,49.1],[86.7,48.5],[85.6,47.1],[83.0,47.2],[82.3,45.5],[80.2,45.0],[79.9,44.4],[80.8,43.2],[80.2,42.2],[79.0,42.8],[76.0,43.0],[74.3,43.2],[73.4,42.5],[71.2,42.8],[70.9,42.2],[70.3,41.5],[68.6,40.6],[68.0,41.0],[66.6,41.2],[66.0,42.9],[65.0,43.7],[62.0,43.5],[61.0,44.4],[58.5,45.6],[56.0,45.0],[56.0,41.3],[55.4,41.3],[54.0,42.3],[52.8,41.7],[52.4,42.8],[51.3,43.2],[51.2,44.5],[50.3,44.5],[51.3,45.3],[53.0,46.0],[53.2,46.7],[51.2,47.1],[49.2,46.4],[48.6,46.6],[48.0,47.7],[47.1,47.9]];
+  var LON0=45.5,LON1=88.5,LAT0=56.2,LAT1=40,CX=0.67;
+
+  var fmt=function(n){return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,' ')};
+  function hav(a,b){var R=6371,r=Math.PI/180,dl=(b.lat-a.lat)*r,dn=(b.lon-a.lon)*r,x=Math.sin(dl/2)*Math.sin(dl/2)+Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.sin(dn/2)*Math.sin(dn/2);return 2*R*Math.asin(Math.sqrt(x))}
+  function km(a,b){if(a.id==='ala')return b.ala;if(b.id==='ala')return a.ala;return Math.round(hav(a,b)*1.25/10)*10}
+
+  var org=BY.ala, dst=BY.ast, scheme='ftl', truck=TRUCKS[3], cargo=CARGO[0];
+
+  // map
+  var cv=$('#map'), ctx=cv.getContext('2d'), geo={}, dots=null, t0=performance.now(), raf=null;
+  function inside(x,y){var c=false;for(var i=0,j=KZ.length-1;i<KZ.length;j=i++){var xi=KZ[i][0],yi=KZ[i][1],xj=KZ[j][0],yj=KZ[j][1];if(((yi>y)!==(yj>y))&&(x<(xj-xi)*(y-yi)/(yj-yi)+xi))c=!c}return c}
+  function P(c){return [geo.pad+(c.lon-LON0)*CX*geo.k, geo.pad+(LAT0-c.lat)*geo.k]}
+  function layout(){
+    var dpr=Math.min(window.devicePixelRatio||1,2), W=cv.clientWidth||900, pad=Math.max(10,W*.02);
+    var k=(W-2*pad)/((LON1-LON0)*CX), H=Math.round((LAT0-LAT1)*k+2*pad);
+    cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr); cv.style.height=H+'px';
+    geo={W:W,H:H,k:k,pad:pad,dpr:dpr};
+    dots=d.createElement('canvas'); dots.width=cv.width; dots.height=cv.height;
+    var g=dots.getContext('2d'); g.scale(dpr,dpr);
+    var step=Math.max(6.5,W/90), r=Math.max(1.2,step*.2); g.fillStyle='rgba(154,152,147,.26)';
+    for(var y=pad,row=0;y<H-pad+1;y+=step,row++){for(var x=pad+(row%2?step/2:0);x<W-pad+1;x+=step){
+      if(inside((x-pad)/(CX*k)+LON0, LAT0-(y-pad)/k)){g.beginPath();g.arc(x,y,r,0,6.283);g.fill()}}}
+  }
+  function ctrl(a,b){var mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2,dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy)||1,nx=-dy/L,ny=dx/L;if(ny>0){nx=-nx;ny=-ny}return [mx+nx*L*.16,my+ny*L*.16]}
+  function bez(a,c,b,t){var u=1-t;return [u*u*a[0]+2*u*t*c[0]+t*t*b[0],u*u*a[1]+2*u*t*c[1]+t*t*b[1]]}
+  function draw(now){
+    var dpr=geo.dpr; ctx.setTransform(1,0,0,1,0,0); ctx.clearRect(0,0,cv.width,cv.height); ctx.drawImage(dots,0,0); ctx.setTransform(dpr,0,0,dpr,0,0);
+    var a=P(org), p=P(dst), cc=ctrl(a,p);
+    var pr=reduce?1:Math.min(1,(now-t0)/900);
+    ctx.lineCap='round';
+    ctx.beginPath();ctx.moveTo(a[0],a[1]);for(var i=1;i<=70;i++){var q=bez(a,cc,p,pr*i/70);ctx.lineTo(q[0],q[1])}
+    ctx.strokeStyle='rgba(255,197,49,.25)';ctx.lineWidth=9;ctx.stroke();
+    ctx.strokeStyle='#FFC531';ctx.lineWidth=3;ctx.stroke();
+    if(pr>=1&&!reduce){var t=((now-t0-900)/3000)%1,q2=bez(a,cc,p,t);ctx.beginPath();ctx.arc(q2[0],q2[1],5,0,6.283);ctx.fillStyle='#16140F';ctx.fill();ctx.lineWidth=2.5;ctx.strokeStyle='#FFC531';ctx.stroke()}
+    var fs=Math.max(11,geo.W/66); ctx.textBaseline='middle';
+    CITIES.forEach(function(c){
+      var q=P(c),isO=c===org,isD=c===dst,on=isO||isD;
+      ctx.beginPath();ctx.arc(q[0],q[1],on?7:3.6,0,6.283);ctx.fillStyle=isD?'#FFC531':(isO?'#F2F0EB':'#6B6A66');ctx.fill();
+      if(on){ctx.beginPath();ctx.arc(q[0],q[1],3,0,6.283);ctx.fillStyle='#16140F';ctx.fill()}
+      if(!on&&geo.W<560) return;
+      ctx.font=(on?'500 ':'400 ')+(on?fs*1.08:fs)+'px Rubik,system-ui,sans-serif';
+      ctx.fillStyle=on?'#F2F0EB':'rgba(201,199,193,.6)';
+      var off=on?14:10, x=q[0], y=q[1];
+      if(c.lp==='l'){ctx.textAlign='right';x-=off}
+      else if(c.lp==='t'){ctx.textAlign='center';y-=off+3}
+      else if(c.lp==='b'){ctx.textAlign='center';y+=off+5}
+      else{ctx.textAlign='left';x+=off}
+      ctx.fillText(c.name,x,y);
+    });
+  }
+  function loop(now){draw(now);raf=requestAnimationFrame(loop)}
+  function start(){if(reduce){draw(performance.now());return}if(!raf)raf=requestAnimationFrame(loop)}
+  d.addEventListener('visibilitychange',function(){if(d.hidden){if(raf){cancelAnimationFrame(raf);raf=null}}else start()});
+
+  // selects
+  var sFrom=$('#from'), sTo=$('#to');
+  CITIES.forEach(function(c){[sFrom,sTo].forEach(function(s){var o=d.createElement('option');o.value=c.id;o.textContent=c.name;s.appendChild(o)})});
+  function syncSel(){sFrom.value=org.id;sTo.value=dst.id}
+  sFrom.addEventListener('change',function(){var c=BY[sFrom.value];if(c===dst)dst=org;org=c;route()});
+  sTo.addEventListener('change',function(){var c=BY[sTo.value];if(c===org)org=dst;dst=c;route()});
+  $('#swap').addEventListener('click',function(){var x=org;org=dst;dst=x;route()});
+  function route(){syncSel();t0=performance.now();calc();if(reduce)draw(performance.now())}
+  cv.addEventListener('click',function(e){
+    var r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,best=null,bd=24;
+    CITIES.forEach(function(c){var p=P(c),dd=Math.hypot(p[0]-x,p[1]-y);if(dd<bd){bd=dd;best=c}});
+    if(best&&best!==org&&best!==dst){dst=best;route()}
+  });
+
+  // chips
+  function chips(box,list,name,cur,on){
+    list.forEach(function(it){
+      var id=name+'-'+it.id, inp=d.createElement('input'); inp.type='radio'; inp.name=name; inp.id=id; if(it===cur) inp.checked=true;
+      var lb=d.createElement('label'); lb.htmlFor=id; lb.innerHTML=it.name+(it.sub?'<small>'+it.sub+'</small>':(it.k>1?'<small>+'+Math.round((it.k-1)*100)+' %</small>':''));
+      inp.addEventListener('change',function(){on(it)});
+      box.appendChild(inp); box.appendChild(lb);
+    });
+  }
+  chips($('#trucks'),TRUCKS,'truck',truck,function(t){truck=t;calc()});
+  chips($('#cargo'),CARGO,'cargo',cargo,function(c){cargo=c;calc()});
+  $('#ld1').addEventListener('change',calc); $('#ld2').addEventListener('change',calc);
+
+  // disclosure
+  var more=$('#more'), mb=$('#moreBtn'), mp=$('#morePad');
+  mb.addEventListener('click',function(){
+    var open=mb.getAttribute('aria-expanded')!=='true';
+    mb.setAttribute('aria-expanded',open?'true':'false'); more.classList.toggle('open',open);
+    if(open) mp.removeAttribute('inert'); else mp.setAttribute('inert','');
+  });
+
+  function setScheme(s){
+    scheme=s;
+    [].forEach.call(d.querySelectorAll('#seg button'),function(x){x.setAttribute('aria-pressed',x.dataset.s===s?'true':'false')});
+    calc();
+  }
+  [].forEach.call(d.querySelectorAll('#seg button'),function(b){b.addEventListener('click',function(){setScheme(b.dataset.s)})});
+  [].forEach.call(d.querySelectorAll('[data-plan]'),function(b){b.addEventListener('click',function(){setScheme(b.dataset.plan)})});
+  $('#m3').addEventListener('input',calc);
+
+  function days(n){return n===1?'1 день':(n<5?n+' дня':n+' дней')}
+  function loaders(){return ($('#ld1').checked?1:0)+($('#ld2').checked?1:0)}
+  function calc(){
+    var dist=km(org,dst), price, rate, ltl=scheme==='ltl';
+    $('#vol').hidden=!ltl; $('#grpTruck').hidden=ltl;
+    if(ltl){var v=Math.max(.1,parseFloat(String($('#m3').value).replace(',','.'))||.1);price=LTL*dist/100*v*cargo.k;rate=fmt(LTL)+' ₸ за м³ на 100 км'}
+    else{var r=Math.round(truck.rate*(scheme==='exp'?EXP:1)/10)*10;price=r*dist*cargo.k;rate=truck.name+', '+fmt(r)+' ₸ за км'}
+    if(cargo.k>1) rate+=' · '+cargo.name.toLowerCase()+' +'+Math.round((cargo.k-1)*100)+' %';
+    var n=loaders(); if(n){price+=n*LOADER;rate+=' · грузчики '+fmt(n*LOADER)+' ₸'}
+    var dd=Math.max(1,Math.ceil(dist/450)); if(!ltl) dd=Math.max(1,dd-1);
+    $('#price').textContent=fmt(Math.round(price/100)*100)+' ₸';
+    $('#meta').textContent=org.name+' → '+dst.name+', '+fmt(dist)+' км';
+    $('#days').textContent='в пути '+days(dd);
+    $('#rate').textContent=rate;
+    var sum=[]; if(!ltl) sum.push(truck.name); sum.push(cargo.name.toLowerCase()+' груз'); if(n) sum.push('грузчики');
+    $('#moreSum').textContent=sum.join(' · ');
+  }
+  var label={ltl:'сборный груз',ftl:'вся машина',exp:'к дате'};
+  $('#toBook').addEventListener('click',function(){
+    var s=org.name+' → '+dst.name+', '+label[scheme];
+    if(scheme!=='ltl') s+=', '+truck.name.toLowerCase();
+    if(cargo.k>1) s+=', '+cargo.name.toLowerCase();
+    $('#f-rt').value=s;
+    if(scheme==='ltl') $('#f-v').value=String($('#m3').value).replace('.',',');
+  });
+  var rt; window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){layout();if(reduce)draw(performance.now())},120)});
+  syncSel(); layout(); calc(); start();
+
+  // road progress
+  var trip=$('#trip'), stops=[].slice.call(d.querySelectorAll('.stop'));
+  function roadP(){
+    var r=trip.getBoundingClientRect(), vh=innerHeight, p=(vh*.72-r.top)/(r.height+vh*.1);
+    p=Math.max(0,Math.min(1,p)); if(reduce) p=1;
+    trip.style.setProperty('--p',p.toFixed(3));
+    stops.forEach(function(s,i){s.classList.toggle('on',p>=i/4+.02)});
+  }
+  var tr=false; addEventListener('scroll',function(){if(tr)return;tr=true;requestAnimationFrame(function(){roadP();tr=false})},{passive:true});
+  addEventListener('resize',roadP); roadP();
+
+
+  [].forEach.call(d.querySelectorAll('.soc a'),function(a){a.addEventListener('click',function(e){e.preventDefault()})});
+
+  // phone mask
+  var ph=$('#f-ph');
+  function digits(v){var x=v.replace(/\D/g,'');if(x[0]==='8'||x[0]==='7')x=x.slice(1);return x.slice(0,10)}
+  ph.addEventListener('input',function(){
+    var x=digits(ph.value),o='+7';
+    if(x.length)o+=' '+x.slice(0,3);if(x.length>3)o+=' '+x.slice(3,6);if(x.length>6)o+=' '+x.slice(6,8);if(x.length>8)o+=' '+x.slice(8,10);
+    ph.value=x.length?o:'';
+  });
+  ph.addEventListener('focus',function(){if(!ph.value)ph.value='+7 '});
+  ph.addEventListener('blur',function(){if(ph.value.trim()==='+7')ph.value=''});
+
+  // form
+  var form=$('#form'), wrap=$('#fwrap');
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var ok=true;
+    var co=$('#f-co'), cf=co.closest('.fld'), pf=ph.closest('.fld');
+    cf.classList.toggle('err',!co.value.trim()); if(!co.value.trim()) ok=false;
+    var good=digits(ph.value).length===10; pf.classList.toggle('err',!good); if(!good) ok=false;
+    if(!ok){ (form.querySelector('.err input')||co).focus(); return; }
+    var b=form.querySelector('button'); b.disabled=true; b.textContent='Отправляем…';
+    setTimeout(function(){
+      var r=$('#f-rt').value.trim();
+      $('#okText').textContent=(r?'Маршрут: '+r+'. ':'')+'Перезвоним на '+ph.value+' в течение 15 минут в рабочее время и пришлём счёт.';
+      wrap.classList.add('sent');
+    },800);
+  });
+  [].forEach.call(form.querySelectorAll('input'),function(i){i.addEventListener('input',function(){i.closest('.fld').classList.remove('err')})});
+
+  // reveal
+  var items=[].slice.call(d.querySelectorAll('.rv'));
+  function show(){var vh=innerHeight;for(var i=items.length-1;i>=0;i--){var b=items[i].getBoundingClientRect();if(b.top<vh*.92){items[i].classList.add('in');items.splice(i,1)}}if(!items.length)removeEventListener('scroll',on)}
+  var tk=false; function on(){if(tk)return;tk=true;requestAnimationFrame(function(){show();tk=false})}
+  if(reduce){items.forEach(function(e){e.classList.add('in')})}else{addEventListener('scroll',on,{passive:true});show();setTimeout(function(){items.forEach(function(e){e.classList.add('in')})},4000)}
+})();
+</script>
+</body>
+</html>

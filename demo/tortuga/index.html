@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Тортуга — спа-сауна на Смоленской</title>
+<meta name="description" content="Приватный SPA/lounge-клуб с шестью тематическими залами в центре Москвы: Корабль, Дирижабль, Замок, Подводная лодка, Грот, Пещера.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bona+Nova:wght@400;700&family=Cormorant+Garamond:wght@600;700&family=Manrope:wght@400;500;700&family=Inter:wght@600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="../../img/tortuga/hero.webp">
+<style>
+:root{
+  --u:min(1px, calc(100vw / 1920));
+  --ink:#14100d; --gold:#c9a152; --sand:#d0b792; --mute:#b7b2a4; --brown:#47220f; --cream:#f5f1e6;
+  --grad:linear-gradient(17deg,#90521e 6.77%,#eacd9a 70.7%);
+  --serif:'Bona Nova', Georgia, serif;
+  --sans:'Manrope', system-ui, sans-serif;
+  --label:'Cormorant Garamond', Georgia, serif;
+  --pad:max(20px, calc(100 * var(--u)));
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--ink);color:var(--cream);font:400 16px/1.4 var(--sans);overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+.wrap{width:calc(100% - 2 * var(--pad));max-width:1720px;margin-inline:auto;position:relative}
+.sec{position:relative;isolation:isolate;overflow:hidden}
+.bg{position:absolute;inset:0;z-index:-2;background:center/cover no-repeat}
+.bg-wood{background-image:url(../../img/tortuga/bg-wood.webp)}
+.palm{position:absolute;z-index:-1;pointer-events:none;width:calc(341 * var(--u));aspect-ratio:820/1024;background:url(../../img/tortuga/palm.webp) center/contain no-repeat}
+.palm--l{transform:scaleX(-1)}
+
+/* type */
+.lbl{font:700 max(20px, calc(32 * var(--u)))/1 var(--label);color:var(--gold)}
+.h2{font:700 max(34px, calc(64 * var(--u)))/1 var(--serif);color:var(--sand);letter-spacing:-.005em}
+.lead{font:400 max(16px, calc(24 * var(--u)))/1.3 var(--serif);color:var(--mute)}
+.head{display:flex;flex-direction:column;gap:max(14px, calc(30 * var(--u)));margin-bottom:max(36px, calc(100 * var(--u)))}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;border-radius:100px;cursor:pointer;border:0;white-space:nowrap;transition:filter .2s, background-color .2s, color .2s, transform .15s}
+.btn:active{transform:translateY(1px)}
+.btn--gold{background:var(--grad);color:var(--brown)}
+.btn--gold:hover{filter:brightness(1.08)}
+.btn--line{background:transparent;color:#fff;box-shadow:inset 0 0 0 1px #fff}
+.btn--line:hover{background:rgba(255,255,255,.08)}
+.btn--dark{background:#16110b;color:#fff;border-radius:30px}
+.btn--dark:hover{background:#2a2016}
+.btn--s{font:700 max(15px, calc(24 * var(--u)))/1 var(--serif);padding:max(13px, calc(20 * var(--u))) max(18px, calc(20 * var(--u)));min-height:max(44px, calc(60 * var(--u)))}
+.btn--caps{font:600 max(14px, calc(20 * var(--u)))/1 Inter, var(--sans);text-transform:uppercase;height:max(48px, calc(60 * var(--u)));padding:0 max(18px, calc(20 * var(--u)))}
+
+/* ========== header + hero ========== */
+.hero{position:relative;isolation:isolate;min-height:max(620px, calc(920 * var(--u)));overflow:hidden}
+.hero__bg{position:absolute;inset:0;z-index:-2}
+.hero__bg img{width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+.hero__bg::after{content:"";position:absolute;inset:0;background:
+  linear-gradient(180deg,rgba(0,0,0,.41) 21.9%,rgba(0,0,0,0) 100%),
+  linear-gradient(90deg,rgba(10,7,5,.78) 0%,rgba(10,7,5,.55) 38%,rgba(10,7,5,0) 62%)}
+.hdr{position:absolute;top:calc(20 * var(--u));left:0;right:0;z-index:20}
+.hdr__in{display:flex;align-items:center;justify-content:space-between;height:calc(153 * var(--u))}
+.logo{display:block;width:calc(316 * var(--u));flex:none}
+.logo img{width:100%;height:auto}
+.menu{position:absolute;left:50%;top:0;transform:translateX(-50%);width:calc(908 * var(--u));height:calc(153 * var(--u));display:flex;align-items:center;justify-content:center;
+  background:url(../../img/tortuga/scroll.webp) center 48.7%/100.11% 198% no-repeat}
+.menu ul{list-style:none;display:flex;align-items:center;gap:calc(7 * var(--u))}
+.menu a{display:block;font:400 calc(24 * var(--u))/1 var(--serif);color:#46210f;padding:calc(7 * var(--u)) calc(12 * var(--u));border-radius:calc(24 * var(--u));transition:background-color .25s}
+.menu a:hover{background:rgba(255,229,186,.55)}
+.menu a.on{background:#ffe5ba}
+.soc{display:flex;gap:calc(15 * var(--u));align-items:center}
+.soc a{display:block;width:calc(30 * var(--u));height:calc(30 * var(--u));transition:transform .2s, filter .2s}
+.soc a:hover{transform:translateY(-2px);filter:brightness(1.15)}
+.soc svg{width:100%;height:100%;display:block}
+.soc .max{background:#e8c78b;-webkit-mask:url(../../img/tortuga/max.webp) center/contain no-repeat;mask:url(../../img/tortuga/max.webp) center/contain no-repeat}
+.burger{display:none}
+.mnav{display:none}
+
+.hero__body{position:relative;padding-top:calc(348 * var(--u))}
+.hero__title{font:700 calc(64 * var(--u))/1.22 var(--serif);color:var(--sand);white-space:nowrap;margin-top:calc(-20 * var(--u))}
+.hero__title span{font-size:calc(80 * var(--u))}
+.hero__text{font:400 calc(24 * var(--u))/1.3 var(--serif);color:#fff;max-width:calc(706 * var(--u));margin-top:calc(36 * var(--u))}
+.hero__cta{display:flex;gap:calc(20 * var(--u));margin-top:calc(40 * var(--u))}
+.badge{position:absolute;right:calc(43 * var(--u));top:calc(454 * var(--u));width:calc(138.4 * var(--u))}
+.badge img{width:100%;height:auto}
+.hero__palm{position:absolute;right:calc(-55 * var(--u));top:calc(826 * var(--u));width:calc(432 * var(--u));height:calc(540 * var(--u));background:url(../../img/tortuga/palm.webp) center/contain no-repeat;pointer-events:none}
+.call{position:fixed;right:calc(162 * var(--u));bottom:calc(108 * var(--u));z-index:40;width:max(58px, calc(100 * var(--u)));height:max(58px, calc(100 * var(--u)));border-radius:50%;transition:transform .2s, opacity .3s}
+.call:hover{transform:scale(1.05)}
+.call svg{width:100%;height:100%;display:block;filter:drop-shadow(0 10px 24px rgba(0,0,0,.45))}
+
+/* ========== gift ========== */
+.gift{min-height:max(520px, calc(735 * var(--u)))}
+.gift .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 0%,var(--ink) 100%)}
+.plank{position:absolute;left:0;right:0;top:calc(-38 * var(--u));height:max(80px, calc(150 * var(--u)));background:url(../../img/tortuga/plank.webp) center 44%/100.8% 219.6% no-repeat;z-index:3;pointer-events:none}
+.gift__in{display:grid;grid-template-columns:minmax(0,1fr) calc(676 * var(--u));gap:calc(60 * var(--u));align-items:center;padding-block:calc(143 * var(--u)) calc(165 * var(--u))}
+.gift__copy .h2{max-width:calc(897 * var(--u));margin-top:calc(46 * var(--u))}
+.gift__copy .lead{max-width:calc(676 * var(--u));margin-top:calc(36 * var(--u))}
+.gift__copy .btn{margin-top:calc(86 * var(--u))}
+.gift .btn--caps{font-weight:700}
+.cert{--k:var(--u);position:relative;width:calc(676 * var(--k));height:calc(377 * var(--k));justify-self:end;margin-right:calc(30 * var(--u))}
+.cert__card{position:absolute;left:0;right:0;top:calc(11 * var(--k));height:calc(354 * var(--k));border-radius:calc(30 * var(--k));border:2px solid #242525;
+  background:radial-gradient(calc(240 * var(--k)) calc(190 * var(--k)) at 93% 8%,rgba(170,117,65,.88),rgba(85,59,33,.44) 50%,rgba(0,0,0,0) 100%),#242424;
+  box-shadow:0 30px 60px -20px rgba(0,0,0,.7)}
+.cert__ribbon{position:absolute;left:calc(34 * var(--k));top:0;width:calc(251 * var(--k));height:calc(377 * var(--k));object-fit:cover}
+.cert__brand{position:absolute;left:calc(34 * var(--k));top:calc(40 * var(--k));font:700 calc(24 * var(--k))/1 var(--serif);color:#c3b59b;z-index:1}
+.cert__title{position:absolute;left:calc(215 * var(--k));top:calc(109 * var(--k));font:400 calc(64.5 * var(--k))/1 var(--serif);color:#c3b59b;white-space:nowrap}
+.cert__sub{position:absolute;right:calc(31 * var(--k));top:calc(315 * var(--k));font:400 calc(24 * var(--k))/1 var(--serif);color:#78746a}
+
+/* ========== services ========== */
+.services{background:var(--ink);padding-block:calc(77 * var(--u)) calc(92 * var(--u))}
+.services .h2{white-space:normal;max-width:calc(700 * var(--u))}
+.services .lead{max-width:calc(720 * var(--u));margin-top:calc(12 * var(--u))}
+.svc{display:grid;grid-template-columns:1fr 1fr;gap:calc(30 * var(--u))}
+.svc__card{position:relative;height:calc(494 * var(--u));border-radius:20px;overflow:hidden;display:flex;align-items:flex-start;padding:calc(205 * var(--u)) calc(30 * var(--u)) calc(30 * var(--u))}
+.svc__card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.svc__card:hover img{transform:scale(1.04)}
+.svc__card::before{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(180deg,rgba(10,12,13,.16) 0%,rgba(10,12,13,.78) 55%,rgba(8,10,11,.92) 100%)}
+.svc__card{isolation:isolate}
+.svc__body{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:calc(30 * var(--u));max-width:calc(676 * var(--u))}
+.svc__body h3{font:700 max(24px, calc(40 * var(--u)))/1 var(--serif);color:#f3ede3}
+.svc__body p{font:400 max(15px, calc(24 * var(--u)))/1.3 var(--serif);color:var(--mute)}
+
+/* ========== reasons ========== */
+.reasons{min-height:calc(1238 * var(--u))}
+.reasons .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.69) 0%,rgba(0,0,0,0) 100%)}
+.parch{position:relative;width:calc(1677 * var(--u));height:calc(1118 * var(--u));margin:calc(60 * var(--u)) auto 0;left:calc(-1 * var(--u));background:url(../../img/tortuga/parchment.webp) center/100% 100% no-repeat}
+.parch__orn{position:absolute;left:calc(735 * var(--u));top:calc(88 * var(--u));width:calc(275 * var(--u));height:auto}
+.parch__title{position:absolute;left:0;right:0;top:calc(184 * var(--u));text-align:center;font:700 calc(61.66 * var(--u))/1 var(--serif);color:#070707}
+.why{position:absolute;left:calc(197 * var(--u));top:calc(300 * var(--u));display:grid;grid-template-columns:calc(723 * var(--u)) calc(620 * var(--u));grid-template-rows:repeat(3,auto);grid-auto-flow:column;row-gap:calc(70 * var(--u))}
+.why li{list-style:none;display:grid;grid-template-columns:calc(110 * var(--u)) 2px 1fr;column-gap:calc(16 * var(--u));align-items:start;min-height:calc(150 * var(--u))}
+.why b{font:700 calc(170 * var(--u))/.8 var(--serif);text-align:right;color:#47220f;margin-top:calc(4 * var(--u));
+  background:radial-gradient(60% 45% at 74% 25%,rgba(134,71,39,.65),rgba(0,0,0,0)),#47220f;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.why i{display:block;width:2px;height:calc(94 * var(--u));background:#47220f;margin-top:calc(12 * var(--u))}
+.why h3{font:700 calc(40.5 * var(--u))/1 var(--serif);color:#47220f;margin-top:calc(10 * var(--u))}
+.why p{font:400 calc(30 * var(--u))/1 var(--serif);color:#7b4b32;margin-top:calc(12 * var(--u));max-width:calc(429 * var(--u))}
+.reasons .palm--tr{right:calc(-37 * var(--u));top:calc(-23 * var(--u));width:calc(432 * var(--u))}
+.reasons .palm--bl{left:calc(-25 * var(--u));top:calc(873 * var(--u));width:calc(406 * var(--u))}
+
+/* ========== halls ========== */
+.halls{padding-block:calc(96 * var(--u)) calc(157 * var(--u));background:#0f0f0f}
+.halls .bg{background-image:url(../../img/tortuga/bg-halls.webp)}
+.halls .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#000 0%,rgba(0,0,0,0) 100%)}
+.halls .head{margin-bottom:calc(128 * var(--u))}
+.halls .palm{right:calc(-32 * var(--u));top:calc(18 * var(--u))}
+.hgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(20 * var(--u))}
+.hall{position:relative;isolation:isolate;border-radius:20px;overflow:hidden;height:calc(712 * var(--u));padding:calc(20 * var(--u));display:flex;flex-direction:column;justify-content:space-between}
+.hall>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.hall:hover>img{transform:scale(1.04)}
+.hall::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(0,0,0,0) 0%,rgba(0,0,0,0) 35%,#000 100%)}
+.price{align-self:flex-end;display:flex;align-items:center;justify-content:center;width:max(150px, calc(184 * var(--u)));padding:max(10px, calc(15 * var(--u)));border-radius:73px;background:var(--grad);font:700 max(14px, calc(20 * var(--u)))/1 var(--sans);color:var(--brown);white-space:nowrap}
+.hall__body{display:flex;flex-direction:column;gap:calc(30 * var(--u))}
+.hall h3{font:700 max(22px, calc(32 * var(--u)))/1 var(--sans);color:var(--cream)}
+.hall p{font:400 max(14px, calc(20 * var(--u)))/1.3 var(--serif);color:var(--mute);margin-top:calc(20 * var(--u))}
+.hall__btns{display:flex;gap:calc(20 * var(--u))}
+.hall__btns .btn{flex:1 1 0;min-width:0;height:max(46px, calc(60 * var(--u)));padding:0 calc(14 * var(--u))}
+
+/* ========== scenarios ========== */
+.scen{padding-block:calc(34 * var(--u)) calc(94 * var(--u))}
+.scen .bg{background-image:url(../../img/tortuga/bg-scen.webp)}
+.scen .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.54) 0%,rgba(0,0,0,0) 100%)}
+.scen .palm{right:calc(-111 * var(--u));top:calc(9 * var(--u));width:calc(441 * var(--u))}
+.scen .h2{text-align:center;line-height:1.2;margin-bottom:calc(83 * var(--u))}
+.sgrid{display:grid;grid-template-columns:repeat(4,calc(407 * var(--u)));justify-content:space-between}
+.sc{--k:var(--u);position:relative;width:calc(407 * var(--k));height:calc(635 * var(--k))}
+.sc__ph{position:absolute;left:calc(2 * var(--k));top:0;width:calc(400 * var(--k));height:calc(378 * var(--k));border:2px solid #5f361b;border-radius:calc(29 * var(--k));overflow:hidden}
+.sc__ph img{width:100%;height:100%;object-fit:cover}
+.sc__paper{position:absolute;left:0;top:calc(281 * var(--k));width:100%;height:calc(354 * var(--k));background:url(../../img/tortuga/paper.webp) 45% 35%/104.7% 109% no-repeat}
+.pill{position:absolute;display:flex;align-items:center;height:calc(35 * var(--k));padding:0 calc(10.5 * var(--k));border-radius:51px;background:var(--grad);font:700 calc(14 * var(--k))/1 var(--sans);color:var(--brown);white-space:nowrap}
+.pill--t{left:calc(32 * var(--k));top:calc(19 * var(--k));min-width:calc(80 * var(--k));justify-content:flex-end;padding-left:calc(42 * var(--k))}
+.pill--t::before{content:"";position:absolute;left:calc(-1 * var(--k));top:50%;width:calc(38 * var(--k));height:calc(38 * var(--k));transform:translateY(-50%);background:url(../../img/tortuga/clock.webp) center/contain no-repeat}
+.pill--p{right:calc(26 * var(--k));top:calc(20 * var(--k));min-width:calc(103 * var(--k));justify-content:center}
+.sc h3{position:absolute;left:calc(32 * var(--k));top:calc(323 * var(--k));font:700 calc(24 * var(--k))/1 var(--serif);color:var(--brown);white-space:nowrap}
+.sc p{position:absolute;left:calc(32 * var(--k));top:calc(367 * var(--k));width:calc(344 * var(--k));font:400 calc(24 * var(--k))/1.08 var(--serif);color:var(--brown)}
+.sc__div{position:absolute;left:calc(13 * var(--k));top:calc(459 * var(--k));width:calc(378 * var(--k));height:auto;opacity:.95}
+.sc .btn{position:absolute;left:calc(32 * var(--k));top:calc(524 * var(--k));width:calc(332 * var(--k));height:calc(59 * var(--k));font:400 calc(24 * var(--k))/1 var(--serif)}
+
+/* ========== sliders (offers, reviews) ========== */
+.offers{padding-block:calc(64 * var(--u)) calc(86 * var(--u))}
+.offers .head,.reviews .head{margin-bottom:calc(102 * var(--u))}
+.slider{position:relative}
+.track{display:flex;gap:calc(30 * var(--u));overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;margin-right:calc(-1 * var(--pad));padding-right:var(--pad);scroll-padding-left:0}
+.track::-webkit-scrollbar{display:none}
+.track>*{scroll-snap-align:start;flex:none}
+.arrows{display:flex;justify-content:flex-end;gap:calc(10 * var(--u));margin-top:calc(44 * var(--u))}
+.arrows button{width:max(44px, calc(50 * var(--u)));height:max(44px, calc(50 * var(--u)));border-radius:50%;border:1px solid rgba(245,241,230,.3);background:rgba(0,0,0,.65);cursor:pointer;display:grid;place-items:center;transition:background-color .2s, opacity .2s}
+.arrows button:hover{background:#000}
+.arrows button:disabled{opacity:.35;cursor:default}
+.arrows svg{width:48%;height:auto}
+.arrows .prev svg{transform:scaleX(-1)}
+.offer{position:relative;isolation:isolate;width:max(300px, calc(849 * var(--u)));min-height:calc(351 * var(--u));border:1px solid rgba(245,241,230,.2);border-radius:20px;overflow:hidden;padding:calc(20 * var(--u));display:flex;flex-direction:column;justify-content:space-between;gap:calc(40 * var(--u))}
+.offer>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.offer::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(0,0,0,.7) 0%,rgba(0,0,0,.45) 30%,rgba(0,0,0,.82) 62%,rgba(0,0,0,.97) 100%)}
+.offer__tag{font:400 max(14px, calc(20 * var(--u)))/1 var(--sans);color:var(--gold)}
+.offer__body{display:flex;flex-direction:column;align-items:flex-start;gap:calc(30 * var(--u))}
+.offer h3{font:700 max(21px, calc(32 * var(--u)))/1.05 var(--sans);color:#fff}
+.offer p{font:400 max(15px, calc(24 * var(--u)))/1.3 var(--serif);color:var(--mute);margin-top:calc(-6 * var(--u))}
+
+.reviews{padding-block:calc(78 * var(--u)) calc(78 * var(--u))}
+.reviews .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 0%,var(--ink) 100%)}
+.rv-card{flex:1 0 max(290px, calc(400 * var(--u)));scroll-snap-align:start;min-height:max(250px, calc(274 * var(--u)));border:1px solid rgba(245,241,230,.1);border-radius:10px;background:linear-gradient(180deg,#231b15 0%,#1a1410 100%);padding:max(22px, calc(31 * var(--u))) max(22px, calc(30 * var(--u))) max(22px, calc(29 * var(--u)));display:flex;flex-direction:column}
+.rv-card .stars{font:400 13px/1.6 var(--sans);letter-spacing:2px;color:var(--gold)}
+.rv-card blockquote{font:400 max(14px, calc(17 * var(--u)))/1.7 var(--serif);color:var(--mute);margin-top:calc(24 * var(--u));flex:1}
+.rv-card footer{display:flex;align-items:center;gap:10px;border-top:1px solid #2d2d2a;padding-top:calc(10 * var(--u));margin-top:calc(20 * var(--u))}
+.ava{width:38px;height:38px;border-radius:50%;background:#8c6f48;display:grid;place-items:center;font:700 14px/1 Inter, sans-serif;color:var(--cream)}
+.rv-card cite{font:700 13.5px/1.6 var(--sans);font-style:normal;color:var(--cream)}
+
+/* ========== faq ========== */
+.faq{background:var(--ink);padding-block:calc(57 * var(--u)) calc(87 * var(--u))}
+.faq .head{margin-bottom:calc(102 * var(--u))}
+.acc{border-bottom:1px solid rgba(208,183,146,.55)}
+.acc:last-child{border-bottom:0}
+.acc+.acc{margin-top:calc(30 * var(--u))}
+.acc>button{width:100%;display:flex;align-items:center;justify-content:space-between;gap:24px;background:none;border:0;cursor:pointer;text-align:left;padding-bottom:calc(30 * var(--u))}
+.acc>button span{font:700 max(17px, calc(24 * var(--u)))/1.15 var(--serif);color:var(--sand)}
+.acc .ic{flex:none;width:max(40px, calc(50 * var(--u)));height:max(40px, calc(50 * var(--u)));border-radius:50%;border:1px solid rgba(245,241,230,.3);background:rgba(0,0,0,.65);position:relative;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.acc .ic::before,.acc .ic::after{content:"";position:absolute;left:50%;top:50%;width:32%;height:1.6px;background:var(--sand);transform:translate(-50%,-50%)}
+.acc .ic::after{transform:translate(-50%,-50%) rotate(90deg)}
+.acc.open .ic{transform:rotate(45deg)}
+.acc__a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s cubic-bezier(.2,.7,.2,1)}
+.acc.open .acc__a{grid-template-rows:1fr}
+.acc__a>div{overflow:hidden}
+.acc__a p{font:400 max(15px, calc(24 * var(--u)))/1.3 var(--serif);color:#fff;max-width:calc(1372 * var(--u));padding-bottom:calc(30 * var(--u))}
+
+/* ========== contacts ========== */
+.contacts{background:var(--ink);padding-block:calc(169 * var(--u)) calc(170 * var(--u))}
+.cgrid{display:grid;grid-template-columns:calc(676 * var(--u)) minmax(0,1fr);gap:calc(20 * var(--u));align-items:stretch}
+.ccard{border:1px solid var(--gold);border-radius:20px;padding:calc(30 * var(--u));background:linear-gradient(40deg,#000 19.8%,#624c20 111%);display:flex;flex-direction:column;gap:calc(50 * var(--u));min-height:calc(713 * var(--u))}
+.ccard .head{margin-bottom:0}
+.ccard .lead{max-width:calc(393 * var(--u))}
+.clist{list-style:none;display:flex;flex-direction:column;gap:calc(30 * var(--u))}
+.clist small{display:flex;align-items:center;gap:10px;font:400 max(14px, calc(20 * var(--u)))/1 var(--sans);color:#78746a}
+.clist small svg{width:max(16px, calc(20 * var(--u)));height:max(16px, calc(20 * var(--u)));flex:none}
+.clist a,.clist span{display:inline-block;margin-top:calc(10 * var(--u));font:400 max(17px, calc(24 * var(--u)))/1.2 var(--sans);color:#978a67}
+.clist a:hover{color:var(--sand)}
+.cbtns{display:flex;gap:calc(20 * var(--u));margin-top:auto}
+.cbtns .btn{flex:1 1 0;min-width:0;height:max(48px, calc(60 * var(--u)));padding:0 10px}
+.map{position:relative;border-radius:20px;overflow:hidden;min-height:calc(713 * var(--u));background:#e9e4da url(../../img/tortuga/map.webp) center/cover no-repeat}
+.map iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+
+/* ========== booking form ========== */
+.book{padding-block:calc(88 * var(--u)) calc(112 * var(--u));background:#140f0b}
+.book .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--ink) 0%,rgba(0,0,0,0) 100%),rgba(13,13,13,.57)}
+.book .palm--tr{right:0;top:calc(175 * var(--u))}
+.book .palm--bl{left:calc(-9 * var(--u));top:calc(635 * var(--u));width:calc(312 * var(--u))}
+.book__in{width:calc(1159 * var(--u));margin-inline:auto;position:relative;left:calc(6 * var(--u))}
+.book__lbl{font:600 max(20px, calc(32 * var(--u)))/.67 var(--label);letter-spacing:.065em;color:#a8895e;margin-left:calc(4 * var(--u))}
+.book .h2{line-height:.91;letter-spacing:-.008em;margin-top:calc(36 * var(--u))}
+.book__lead{font:400 max(15px, calc(24 * var(--u)))/1.2 var(--sans);color:#a79c8c;max-width:calc(877 * var(--u));margin-top:calc(22 * var(--u))}
+.ticket{position:relative;margin-top:calc(75 * var(--u));height:calc(564 * var(--u));width:calc(1150 * var(--u));border-radius:calc(30 * var(--u));box-shadow:0 calc(34 * var(--u)) calc(80 * var(--u)) calc(-26 * var(--u)) rgba(0,0,0,.92)}
+.ticket__img{position:absolute;left:0;top:0;width:calc(240 * var(--u));height:100%;border-radius:calc(36 * var(--u)) 0 0 calc(36 * var(--u));overflow:hidden}
+.ticket__img img{width:100%;height:100%;object-fit:cover;object-position:30% 50%}
+.ticket__img::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.25),rgba(0,0,0,0) 60%)}
+.ticket__word{position:absolute;left:calc(27 * var(--u));bottom:calc(22 * var(--u));writing-mode:vertical-rl;font:700 calc(46 * var(--u))/1.65 var(--serif);letter-spacing:.2em;color:rgba(232,212,176,.9)}
+.ticket__panel{position:absolute;left:calc(194 * var(--u));top:0;right:0;bottom:0;background:var(--sand);padding:calc(53 * var(--u)) calc(75 * var(--u)) calc(40 * var(--u)) calc(85 * var(--u))}
+.ticket__panel h3{font:700 calc(34 * var(--u))/1.24 var(--serif);letter-spacing:-.01em;color:#2c1d08}
+.fgrid{display:grid;grid-template-columns:calc(386 * var(--u)) calc(370 * var(--u));column-gap:calc(34 * var(--u));row-gap:calc(28 * var(--u));margin-top:calc(54 * var(--u))}
+.fld{position:relative;display:block;border-bottom:2px solid #8d703d}
+.fld--wide{grid-column:1/-1}
+.fld input,.fld select,.fld textarea{display:block;width:100%;background:transparent;border:0;outline:0;font:500 max(14px, calc(15 * var(--u)))/1.65 var(--sans);color:#2c1d08;padding:calc(4 * var(--u)) 0 calc(12 * var(--u));appearance:none;-webkit-appearance:none;border-radius:0}
+.fld textarea{resize:none;height:calc(max(14px, calc(15 * var(--u))) * 1.65 + calc(16 * var(--u)))}
+.fld input::placeholder,.fld textarea::placeholder{color:rgba(44,29,8,.55)}
+.fld select{cursor:pointer;color:rgba(44,29,8,.55)}
+.fld select.set{color:#2c1d08}
+.fld--sel::after{content:"";position:absolute;right:calc(10 * var(--u));top:calc(4 * var(--u));width:calc(14.6 * var(--u));height:calc(14.9 * var(--u));border:solid #8d703d;border-width:0 2px 2px 0;transform:rotate(45deg);pointer-events:none}
+.fld input[type=date]{color:rgba(44,29,8,.55)}
+.fld input[type=date].set{color:#2c1d08}
+.fld input[type=date]::-webkit-calendar-picker-indicator{opacity:.55;cursor:pointer}
+.fld.err{border-bottom-color:#a33a1c}
+.ticket .btn--dark{width:100%;height:calc(59 * var(--u));margin-top:calc(51 * var(--u));font:400 calc(24 * var(--u))/1 var(--serif)}
+.ticket__ok{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:inherit;background:var(--sand);opacity:0;visibility:hidden;transition:opacity .4s}
+.ticket.sent .ticket__ok{opacity:1;visibility:visible}
+.ticket__ok b{font:700 calc(40 * var(--u))/1.1 var(--serif);color:#2c1d08}
+.ticket__ok p{font:400 calc(22 * var(--u))/1.35 var(--sans);color:rgba(44,29,8,.75);margin-top:calc(16 * var(--u));max-width:calc(560 * var(--u))}
+.ticket__ok button{margin-top:calc(30 * var(--u));align-self:flex-start;background:none;border:0;border-bottom:1px solid #8d703d;color:#2c1d08;cursor:pointer;font:500 calc(17 * var(--u))/1.4 var(--sans)}
+
+/* ========== footer ========== */
+.ftr{background:var(--ink);padding:calc(50 * var(--u)) 0}
+.ftr__top{display:grid;grid-template-columns:calc(212 * var(--u)) 1fr;column-gap:calc(120 * var(--u));align-items:start}
+.ftr__logo{width:max(150px, calc(212 * var(--u)))}
+.ftr__cols{display:flex;justify-content:space-between;align-items:flex-start}
+.ftr__nav{display:flex;gap:calc(50 * var(--u))}
+.ftr h4{font:700 max(16px, calc(24 * var(--u)))/1 var(--sans);color:var(--gold);margin-bottom:calc(30 * var(--u))}
+.ftr ul{list-style:none;display:flex;flex-direction:column;gap:calc(20 * var(--u))}
+.ftr li,.ftr p,.ftr__cols a{font:400 max(15px, calc(24 * var(--u)))/1 var(--sans);color:var(--mute)}
+.ftr a:hover{color:var(--sand)}
+.ftr__col2{display:flex;flex-direction:column;gap:calc(54 * var(--u))}
+.ftr__ct{display:flex;flex-direction:column;gap:calc(30 * var(--u))}
+.ftr__ct a{display:flex;align-items:center;gap:10px}
+.ftr__ct svg{width:max(16px, calc(20 * var(--u)));height:max(16px, calc(20 * var(--u)));flex:none}
+.ftr__line{height:1px;background:rgba(183,178,164,.5);margin:calc(50 * var(--u)) 0}
+.ftr__bot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font:400 max(12px, calc(16 * var(--u)))/1.4 var(--sans);color:var(--mute)}
+.ftr__bot a{color:var(--sand);border-bottom:1px solid rgba(208,183,146,.35)}
+.ftr__bot a:hover{border-bottom-color:var(--sand)}
+
+/* reveal */
+.js .rv{opacity:0;transform:translateY(22px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none} html{scroll-behavior:auto}}
+
+/* ========== tablet ========== */
+@media (max-width:1100px){
+  .hgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hall{height:520px}
+  .sgrid{grid-template-columns:repeat(2,max-content);justify-content:center;gap:28px}
+  .sc{--k:min(0.82px, calc((100vw - 2 * var(--pad) - 28px) / 2 / 407))}
+}
+
+/* ========== mobile ========== */
+@media (max-width:760px){
+  :root{--pad:20px}
+  .hdr{top:0;position:absolute}
+  .hdr__in{height:72px}
+  .logo{width:150px}
+  .menu,.hdr .soc{display:none}
+  .burger{display:block;position:relative;width:44px;height:44px;margin-right:-8px;background:none;border:0;cursor:pointer}
+  .burger span{position:absolute;left:10px;right:10px;height:2px;background:var(--sand);transition:transform .25s}
+  .burger span:nth-child(1){top:17px}.burger span:nth-child(2){top:25px}
+  .burger[aria-expanded=true] span:nth-child(1){transform:translateY(4px) rotate(45deg)}
+  .burger[aria-expanded=true] span:nth-child(2){transform:translateY(-4px) rotate(-45deg)}
+  .mnav{display:flex;position:fixed;inset:0;z-index:15;flex-direction:column;justify-content:center;gap:28px;padding:100px 28px 40px;background:rgba(20,16,13,.97);opacity:0;visibility:hidden;transition:opacity .3s}
+  .mnav.open{opacity:1;visibility:visible}
+  .mnav ul{list-style:none;display:flex;flex-direction:column;gap:18px}
+  .mnav a{font:700 30px/1.1 var(--serif);color:var(--sand)}
+  .mnav .soc{gap:18px}
+  .mnav .soc a{width:30px;height:30px}
+  .hdr.fixed .burger{position:fixed;right:12px;top:14px}
+
+  .hero{min-height:0}
+  .hero__bg img{object-position:62% 50%}
+  .hero__bg::after{background:linear-gradient(180deg,rgba(10,7,5,.55) 0%,rgba(10,7,5,.2) 22%,rgba(10,7,5,.78) 48%,rgba(10,7,5,.9) 72%,var(--ink) 100%)}
+  .hero__body{padding:150px 0 44px;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end}
+  .hero__title{font-size:30px;white-space:normal;margin-top:0;line-height:1.12}
+  .hero__title span{font-size:42px;display:block}
+  .hero__text{font-size:16px;max-width:none;margin-top:18px}
+  .hero__cta{flex-direction:column;gap:12px;margin-top:26px}
+  .hero__cta .btn{width:100%}
+  .badge{right:0;top:96px;width:84px}
+  .hero__palm{display:none}
+  .call{right:16px;bottom:16px;opacity:0;pointer-events:none;transform:scale(.8)}
+  .call.show{opacity:1;pointer-events:auto;transform:none}
+
+  .gift__in{grid-template-columns:1fr;gap:56px;padding-block:88px 72px}
+  .gift__copy .h2,.gift__copy .lead{max-width:none}
+  .gift__copy .h2{margin-top:16px}
+  .gift__copy .lead{margin-top:18px}
+  .gift__copy .btn{margin-top:28px}
+  .cert{--k:calc((100vw - 40px) / 676);justify-self:start;margin-right:0}
+  .cert__card{border-radius:18px}
+
+  .services{padding-block:64px}
+  .services .h2,.services .lead{max-width:none}
+  .svc{grid-template-columns:1fr;gap:14px}
+  .svc__card{height:auto;min-height:400px;padding:22px;align-items:flex-end}
+  .svc__body{gap:16px;max-width:none}
+
+  .reasons{min-height:0;padding:52px 0 40px}
+  .parch{width:calc(100% - 24px);height:auto;left:0;margin:0 auto;padding:78px 40px 72px 26px}
+  .parch__orn{left:50%;top:38px;width:150px;transform:translateX(-50%)}
+  .parch__title{position:static;font-size:27px;line-height:1.1;padding:0 6px}
+  .why{position:static;grid-template-columns:1fr;grid-template-rows:none;grid-auto-flow:row;row-gap:26px;margin-top:30px}
+  .why li{grid-template-columns:58px 2px 1fr;column-gap:12px;min-height:0}
+  .why b{font-size:84px}
+  .why i{height:62px;margin-top:6px}
+  .why h3{font-size:20px;margin-top:4px}
+  .why p{font-size:16px;line-height:1.15;margin-top:8px;max-width:none}
+  .reasons .palm--tr{width:180px;right:-40px;top:-20px}
+  .reasons .palm--bl{width:160px;top:auto;bottom:-30px}
+
+  .halls{padding-block:64px}
+  .halls .head{margin-bottom:36px}
+  .halls .h2{white-space:normal}
+  .halls .palm{width:150px;right:-40px;top:-10px}
+  .hgrid{grid-template-columns:1fr;gap:14px}
+  .hall{height:480px;padding:16px}
+  .hall__body{gap:20px}
+  .hall p{margin-top:10px}
+  .hall__btns{gap:10px}
+
+  .scen{padding-block:56px 64px}
+  .scen .h2{margin-bottom:34px}
+  .scen .palm{display:none}
+  .sgrid{grid-template-columns:1fr;gap:26px;justify-items:center}
+  .sc{--k:calc(min(100vw - 40px, 407px) / 407)}
+
+  .offers,.reviews{padding-block:64px}
+  .offers .head,.reviews .head{margin-bottom:34px}
+  .track{gap:12px}
+  .offer{width:86vw;min-height:400px;padding:20px;gap:24px}
+  .offer__body{gap:16px}
+  .rv-card{width:82vw}
+  .arrows{margin-top:22px}
+
+  .faq{padding-block:64px}
+  .faq .head{margin-bottom:36px}
+  .acc>button{padding-bottom:18px;gap:16px}
+  .acc+.acc{margin-top:18px}
+  .acc__a p{padding-bottom:18px}
+
+  .contacts{padding-block:64px}
+  .cgrid{grid-template-columns:1fr;gap:14px}
+  .ccard{min-height:0;padding:24px 20px;gap:30px}
+  .ccard .lead{max-width:none}
+  .clist{gap:20px}
+  .clist a,.clist span{margin-top:6px}
+  .cbtns{flex-direction:column;gap:10px}
+  .map{min-height:360px}
+
+  .book{padding-block:64px 72px}
+  .book__in{width:100%;left:0}
+  .book .h2{margin-top:16px;line-height:1.05}
+  .book__lead{max-width:none;margin-top:14px}
+  .book .palm{display:none}
+  .ticket{height:auto;width:100%;margin-top:30px;border-radius:22px;overflow:hidden;box-shadow:0 24px 50px -20px rgba(0,0,0,.9)}
+  .ticket__img{position:relative;width:100%;height:120px;border-radius:0}
+  .ticket__img img{object-position:50% 60%}
+  .ticket__word{writing-mode:horizontal-tb;left:20px;bottom:14px;font-size:26px;line-height:1}
+  .ticket__panel{position:relative;left:0;padding:28px 20px 24px}
+  .ticket__panel h3{font-size:24px}
+  .fgrid{grid-template-columns:1fr;row-gap:20px;margin-top:22px}
+  .fld input,.fld select,.fld textarea{font-size:16px;padding:6px 0 10px}
+  .fld textarea{height:58px}
+  .fld--sel::after{right:6px;top:8px;width:10px;height:10px}
+  .ticket .btn--dark{height:54px;margin-top:28px;font-size:18px}
+  .ticket__ok{padding:28px 20px}
+  .ticket__ok b{font-size:28px}
+  .ticket__ok p{font-size:16px;max-width:none;margin-top:10px}
+  .ticket__ok button{margin-top:20px;font-size:15px}
+
+  .ftr{padding:48px 0 32px}
+  .ftr__top{grid-template-columns:1fr;row-gap:36px}
+  .ftr__cols{flex-direction:column;gap:32px}
+  .ftr__nav{flex-direction:column;gap:32px}
+  .ftr h4{margin-bottom:16px}
+  .ftr ul{gap:12px}
+  .ftr__col2{gap:32px}
+  .ftr__ct{gap:16px}
+  .ftr__line{margin:32px 0 20px}
+  .ftr__bot{flex-direction:column;gap:8px}
+}
+</style>
+</head>
+<body id="top">
+
+<!-- ===== HERO ===== -->
+<header class="hero">
+  <div class="hero__bg"><img src="../../img/tortuga/hero.webp" alt="Бассейн в зале «Пещера»: каменные стены, голубая подсветка воды" fetchpriority="high"></div>
+  <div class="hdr" id="hdr">
+    <div class="wrap hdr__in">
+      <a class="logo" href="#top" aria-label="Спа-сауна Тортуга"><img src="../../img/tortuga/logo.webp" alt="Спа-сауна Тортуга" width="316" height="90"></a>
+      <nav class="menu" aria-label="Разделы">
+        <ul>
+          <li><a href="#top" class="on">Главная</a></li>
+          <li><a href="#gift">Сертификаты</a></li>
+          <li><a href="#halls">Залы</a></li>
+          <li><a href="#services">Услуги</a></li>
+          <li><a href="#offers">Акции</a></li>
+          <li><a href="#contacts">Контакты</a></li>
+        </ul>
+      </nav>
+      <div class="soc"><a class="max" href="#" data-dead aria-label="MAX"></a><a href="#" data-dead aria-label="Telegram"><svg viewBox="0 0 30 30" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" fill="#E9CB95" d="M28.89 5.62c.4-1.94-1.5-3.55-3.35-2.84L2.93 11.52c-2.06.8-2.15 3.68-.15 4.6l4.93 2.27 2.34 8.2c.12.43.46.76.89.87.43.11.88-.01 1.2-.33l3.6-3.6 5.06 3.79c1.47 1.1 3.58.3 3.95-1.5l4.14-20.2ZM3.83 13.85l22.61-8.74-4.14 20.2-5.92-4.44c-.5-.37-1.2-.32-1.64.12l-1.54 1.54.46-2.55 9.1-9.1c.44-.44.49-1.14.11-1.64-.38-.5-1.07-.64-1.61-.33L8.69 16.1l-4.86-2.25Zm6.39 4.25.76 2.65.29-1.6c.05-.25.17-.48.35-.66l2.77-2.77-4.17 2.38Z"/></svg></a><a href="#" data-dead aria-label="WhatsApp"><svg viewBox="0 0 30 30" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" fill="#E8C990" d="M15 28.99c-1.67 0-2.59-.17-4.09-.66l-2.87 1.39c-1.81.88-3.95-.4-3.95-2.36v-2.98C1.15 21.73 0 18.68 0 14.5 0 6.49 6.72 0 15 0s15 6.49 15 14.5-6.72 14.49-15 14.49Zm-8.18-5.76-.87-.78c-2.28-2.06-3.22-4.35-3.22-7.96 0-6.55 5.49-11.86 12.27-11.86S27.27 7.95 27.27 14.5 21.78 26.35 15 26.35c-1.34 0-1.97-.12-3.22-.52l-1.08-.35-3.88 1.88v-4.13Z"/><path fill="#EACA94" d="M7.02 9.35c.14-1.06 1.61-2.5 2.77-2.34 1.14.2 2.03 2.03 2.54 2.85.36.6.13 1.2-.21 1.45-.45.34-1.16.81-1.01 1.28.26.84 3.39 3.76 4.93 4.6.58.31 1-.52 1.36-.94.26-.33.91-.52 1.54-.2.95.52 1.84 1.12 2.67 1.8.41.32.51.8.22 1.3-.5.89-1.96 2.06-3.02 1.82-1.85-.41-9.32-3.12-11.72-10.97-.13-.37-.1-.51-.08-.65Z"/></svg></a></div>
+      <button class="burger" id="burger" aria-label="Меню" aria-expanded="false" aria-controls="mnav"><span></span><span></span></button>
+    </div>
+  </div>
+  <nav class="mnav" id="mnav" aria-label="Разделы">
+    <ul>
+      <li><a href="#top">Главная</a></li>
+      <li><a href="#gift">Сертификаты</a></li>
+      <li><a href="#halls">Залы</a></li>
+      <li><a href="#services">Услуги</a></li>
+      <li><a href="#offers">Акции</a></li>
+      <li><a href="#contacts">Контакты</a></li>
+    </ul>
+    <div class="soc"><a class="max" href="#" data-dead aria-label="MAX"></a><a href="#" data-dead aria-label="Telegram"><svg viewBox="0 0 30 30" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" fill="#E9CB95" d="M28.89 5.62c.4-1.94-1.5-3.55-3.35-2.84L2.93 11.52c-2.06.8-2.15 3.68-.15 4.6l4.93 2.27 2.34 8.2c.12.43.46.76.89.87.43.11.88-.01 1.2-.33l3.6-3.6 5.06 3.79c1.47 1.1 3.58.3 3.95-1.5l4.14-20.2ZM3.83 13.85l22.61-8.74-4.14 20.2-5.92-4.44c-.5-.37-1.2-.32-1.64.12l-1.54 1.54.46-2.55 9.1-9.1c.44-.44.49-1.14.11-1.64-.38-.5-1.07-.64-1.61-.33L8.69 16.1l-4.86-2.25Zm6.39 4.25.76 2.65.29-1.6c.05-.25.17-.48.35-.66l2.77-2.77-4.17 2.38Z"/></svg></a><a href="#" data-dead aria-label="WhatsApp"><svg viewBox="0 0 30 30" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" fill="#E8C990" d="M15 28.99c-1.67 0-2.59-.17-4.09-.66l-2.87 1.39c-1.81.88-3.95-.4-3.95-2.36v-2.98C1.15 21.73 0 18.68 0 14.5 0 6.49 6.72 0 15 0s15 6.49 15 14.5-6.72 14.49-15 14.49Zm-8.18-5.76-.87-.78c-2.28-2.06-3.22-4.35-3.22-7.96 0-6.55 5.49-11.86 12.27-11.86S27.27 7.95 27.27 14.5 21.78 26.35 15 26.35c-1.34 0-1.97-.12-3.22-.52l-1.08-.35-3.88 1.88v-4.13Z"/><path fill="#EACA94" d="M7.02 9.35c.14-1.06 1.61-2.5 2.77-2.34 1.14.2 2.03 2.03 2.54 2.85.36.6.13 1.2-.21 1.45-.45.34-1.16.81-1.01 1.28.26.84 3.39 3.76 4.93 4.6.58.31 1-.52 1.36-.94.26-.33.91-.52 1.54-.2.95.52 1.84 1.12 2.67 1.8.41.32.51.8.22 1.3-.5.89-1.96 2.06-3.02 1.82-1.85-.41-9.32-3.12-11.72-10.97-.13-.37-.1-.51-.08-.65Z"/></svg></a></div>
+  </nav>
+
+  <div class="wrap hero__body">
+    <h1 class="hero__title rv"><span>Отдых</span> без лишних деталей</h1>
+    <p class="hero__text rv">Приватный SPA/lounge-клуб с шестью тематическими залами, продуманной атмосферой и отдыхом, где вы сами выбираете сценарий вечера. Подходит для свидания, встречи с друзьями, дня рождения или восстановления после недели — зал полностью в вашем распоряжении, без посторонних гостей.</p>
+    <div class="hero__cta rv">
+      <a class="btn btn--gold btn--caps" href="#book">Забронировать зал</a>
+      <a class="btn btn--line btn--caps" href="#halls">Выбрать зал</a>
+    </div>
+    <a class="badge rv" href="https://yandex.ru/maps/org/tortuga/142906456091/" target="_blank" rel="noopener" aria-label="Яндекс Карты: Хорошее место 2026"><img src="../../img/tortuga/badge.webp" alt="Яндекс Карты: Хорошее место 2026" width="138" height="172"></a>
+  </div>
+  <div class="hero__palm" aria-hidden="true"></div>
+</header>
+
+<a class="call" href="tel:+79852202525" aria-label="Позвонить: +7 985 220-25-25">
+  <svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="cg" x1="38.4" y1="133.3" x2="108.9" y2="77.7" gradientUnits="userSpaceOnUse"><stop stop-color="#90521E"/><stop offset="1" stop-color="#EACD9A"/></linearGradient></defs><rect width="100" height="100" rx="50" fill="url(#cg)"/><path d="M27.05 36.04c.44-3.17 4.94-7.48 8.52-7 3.47.6 6.22 6.08 7.77 8.54 1.1 1.79.39 3.6-.64 4.36-1.38 1.02-3.55 2.43-3.1 3.84.81 2.52 10.4 11.29 15.11 13.78 1.79.95 3.08-1.54 4.18-2.82.8-.98 2.79-1.57 4.73-.6 2.91 1.55 5.65 3.35 8.19 5.38 1.26.97 1.56 2.4.69 3.91-1.55 2.67-6.02 6.18-9.26 5.46-5.67-1.24-28.57-9.37-35.93-32.93-.42-1.11-.31-1.53-.26-1.94Z" fill="#fff"/></svg>
+</a>
+
+<main>
+<!-- ===== GIFT ===== -->
+<section class="sec gift" id="gift">
+  <div class="bg bg-wood"></div>
+  <div class="plank" aria-hidden="true"></div>
+  <div class="wrap gift__in">
+    <div class="gift__copy">
+      <p class="lbl rv">Подарок</p>
+      <h2 class="h2 rv">Подарите не вещь, а впечатление и удовольствие</h2>
+      <p class="lead rv">Электронный сертификат приходит в мессенджер за минуту. Получатель сам выбирает зал и дату визита.</p>
+      <a class="btn btn--gold btn--caps rv" href="https://tortuga.moscow/gifts/" target="_blank" rel="noopener">Купить сертификат</a>
+    </div>
+    <div class="cert rv" aria-label="Подарочный сертификат спа-сауны Тортуга">
+      <div class="cert__card"></div>
+      <img class="cert__ribbon" src="../../img/tortuga/ribbon.webp" alt="" loading="lazy">
+      <span class="cert__brand">Тортуга</span>
+      <span class="cert__title">Подарочный<br>сертификат</span>
+      <span class="cert__sub">спа-сауна Тортуга</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SERVICES ===== -->
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="head">
+      <p class="lbl rv">Что мы предлагаем</p>
+      <h2 class="h2 rv">Услуги для полного погружения в отдых</h2>
+      <p class="lead rv">От тематических СПА-программ до профессионального массажа — каждая деталь продумана для вашего расслабления.</p>
+    </div>
+    <div class="svc">
+      <article class="svc__card rv">
+        <img src="../../img/tortuga/svc-spa.webp" alt="Бассейн под звёздным куполом в зале «Дирижабль»" loading="lazy">
+        <div class="svc__body">
+          <h3>СПА-программы</h3>
+          <p>Комплексные программы в тематических залах: хаммам, купели, бассейны и джакузи — в атмосфере, которую невозможно повторить.</p>
+          <a class="btn btn--line btn--s" href="#scenarios">Подробнее</a>
+        </div>
+      </article>
+      <article class="svc__card rv">
+        <img src="../../img/tortuga/svc-massage.webp" alt="Зона отдыха в зале «Пещера» с каменными стенами" loading="lazy">
+        <div class="svc__body">
+          <h3>Массаж</h3>
+          <p>Классический, релакс, тайский и авторские техники — подбираем программу под ваше состояние и настроение.</p>
+          <a class="btn btn--line btn--s" href="#scenarios">Подробнее</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== REASONS ===== -->
+<section class="sec reasons" aria-labelledby="why-t">
+  <div class="bg bg-wood"></div>
+  <div class="palm palm--tr" aria-hidden="true"></div>
+  <div class="palm palm--l palm--bl" aria-hidden="true"></div>
+  <div class="parch rv">
+    <img class="parch__orn" src="../../img/tortuga/compass.webp" alt="" width="275" height="103">
+    <h2 class="parch__title" id="why-t">Шесть причин выбрать нас</h2>
+    <ol class="why">
+      <li><b>1</b><i></i><div><h3>Тематическая атмосфера</h3><p>Шесть залов — шесть законченных декораций со своим характером.</p></div></li>
+      <li><b>2</b><i></i><div><h3>Удобное бронирование</h3><p>Заявка за минуту: зал, дата, время — администратор подтвердит.</p></div></li>
+      <li><b>3</b><i></i><div><h3>Подарочные сертификаты</h3><p>Впечатление в подарок — с гибким номиналом и форматом.</p></div></li>
+      <li><b>4</b><i></i><div><h3>SPA - Программы</h3><p>Готовые сценарии — от короткого сета до полного вечера.</p></div></li>
+      <li><b>5</b><i></i><div><h3>Связь без ожидания</h3><p>WhatsApp, Telegram или звонок — отвечаем быстро.</p></div></li>
+      <li><b>6</b><i></i><div><h3>Тематическая атмосфера</h3><p>Шесть залов — шесть законченных декораций со своим характером.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ===== HALLS ===== -->
+<section class="sec halls" id="halls">
+  <div class="bg"></div>
+  <div class="palm" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="head">
+      <p class="lbl rv">Залы</p>
+      <h2 class="h2 rv">Шесть миров под одной крышей</h2>
+    </div>
+    <div class="hgrid">
+      <article class="hall rv"><img src="../../img/tortuga/hall-ship.webp" alt="Зал «Корабль»" loading="lazy" style="object-position:50% 50%"><span class="price">от 5 500 ₽/ час</span><div class="hall__body"><div><h3>Корабль</h3><p>«Queen Anne's Revenge» — бассейн и джакузи в трюме пиратского фрегата.</p></div><div class="hall__btns"><a class="btn btn--gold btn--s" href="#book" data-hall="Корабль" style="color:var(--brown)">Забронировать</a><a class="btn btn--line btn--s" href="https://tortuga.moscow/корабль/" target="_blank" rel="noopener">Подробнее</a></div></div></article>
+      <article class="hall rv"><img src="../../img/tortuga/hall-airship.webp" alt="Зал «Дирижабль»" loading="lazy" style="object-position:64% 50%"><span class="price">от 5 000 ₽/ час</span><div class="hall__body"><div><h3>Дирижабль</h3><p>Панорама космоса над бассейном — путешествие без границ и времени.</p></div><div class="hall__btns"><a class="btn btn--gold btn--s" href="#book" data-hall="Дирижабль" style="color:var(--brown)">Забронировать</a><a class="btn btn--line btn--s" href="https://tortuga.moscow/дирижабль/" target="_blank" rel="noopener">Подробнее</a></div></div></article>
+      <article class="hall rv"><img src="../../img/tortuga/hall-castle.webp" alt="Зал «Замок»" loading="lazy" style="object-position:42% 50%"><span class="price">от 5 000 ₽/ час</span><div class="hall__body"><div><h3>Замок</h3><p>Средневековые своды, кованые люстры и купель в духе рыцарских легенд.</p></div><div class="hall__btns"><a class="btn btn--gold btn--s" href="#book" data-hall="Замок" style="color:var(--brown)">Забронировать</a><a class="btn btn--line btn--s" href="https://tortuga.moscow/замок/" target="_blank" rel="noopener">Подробнее</a></div></div></article>
+      <article class="hall rv"><img src="../../img/tortuga/hall-sub.webp" alt="Зал «Подводная лодка»" loading="lazy" style="object-position:36% 50%"><span class="price">от 5 000 ₽/ час</span><div class="hall__body"><div><h3>Подводная лодка</h3><p>Клёпаный металл, иллюминаторы с рифами и бассейн в стиле ретро-субмарины.</p></div><div class="hall__btns"><a class="btn btn--gold btn--s" href="#book" data-hall="Подводная лодка" style="color:var(--brown)">Забронировать</a><a class="btn btn--line btn--s" href="https://tortuga.moscow/подводная-лодка/" target="_blank" rel="noopener">Подробнее</a></div></div></article>
+      <article class="hall rv"><img src="../../img/tortuga/hall-grotto.webp" alt="Зал «Грот»" loading="lazy" style="object-position:40% 50%"><span class="price">от 4 500 ₽/ час</span><div class="hall__body"><div><h3>Грот</h3><p>Каменный свод, звёздный потолок и хаммам, укрытый в толще скалы.</p></div><div class="hall__btns"><a class="btn btn--gold btn--s" href="#book" data-hall="Грот" style="color:var(--brown)">Забронировать</a><a class="btn btn--line btn--s" href="https://tortuga.moscow/грот/" target="_blank" rel="noopener">Подробнее</a></div></div></article>
+      <article class="hall rv"><img src="../../img/tortuga/hall-cave.webp" alt="Зал «Пещера»" loading="lazy" style="object-position:30% 50%"><span class="price">от 4 000 ₽/ час</span><div class="hall__body"><div><h3>Пещера</h3><p>Аутентичная деревянная купель среди дикого камня и тотемных резных панно.</p></div><div class="hall__btns"><a class="btn btn--gold btn--s" href="#book" data-hall="Пещера" style="color:var(--brown)">Забронировать</a><a class="btn btn--line btn--s" href="https://tortuga.moscow/пещера/" target="_blank" rel="noopener">Подробнее</a></div></div></article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SCENARIOS ===== -->
+<section class="sec scen" id="scenarios">
+  <div class="bg"></div>
+  <div class="palm" aria-hidden="true"></div>
+  <div class="wrap">
+    <h2 class="h2 rv">Готовые сценарии отдыха</h2>
+    <div class="sgrid">
+      <article class="sc rv"><div class="sc__ph"><img src="../../img/tortuga/sc-couple.webp" alt="Бассейн с подсветкой в зале «Корабль»" loading="lazy"></div><span class="pill pill--t">2 ч</span><span class="pill pill--p">от 12 900 ₽</span><div class="sc__paper"></div><h3>Вечер для двоих</h3><p>Парная SPA-программа с ужином в зоне отдыха — для романтического вечера.</p><img class="sc__div" src="../../img/tortuga/divider.webp" alt="" loading="lazy"><a class="btn btn--dark" href="#book" data-scen="Вечер для двоих">Записаться</a></article>
+      <article class="sc rv"><div class="sc__ph"><img src="../../img/tortuga/sc-detox.webp" alt="Скрабы, масла и свечи на деревянном подносе" loading="lazy"></div><span class="pill pill--t">2 ч</span><span class="pill pill--p">от 7 200 ₽</span><div class="sc__paper"></div><h3>Детокс ритуал</h3><p>Сауна, скраб, ароматерапия и чайная церемония для полной перезагрузки.</p><img class="sc__div" src="../../img/tortuga/divider.webp" alt="" loading="lazy"><a class="btn btn--dark" href="#book" data-scen="Детокс ритуал">Записаться</a></article>
+      <article class="sc rv"><div class="sc__ph"><img src="../../img/tortuga/sc-birthday.webp" alt="Зона отдыха с бильярдом в зале «Дирижабль»" loading="lazy"></div><span class="pill pill--t">от 3 ч</span><span class="pill pill--p">от 18 000 ₽</span><div class="sc__paper"></div><h3>День рождения в Тортуге</h3><p>Праздничная программа с угощением для компании до 8 человек.</p><img class="sc__div" src="../../img/tortuga/divider.webp" alt="" loading="lazy"><a class="btn btn--dark" href="#book" data-scen="День рождения в Тортуге">Записаться</a></article>
+      <article class="sc rv"><div class="sc__ph"><img src="../../img/tortuga/sc-massage.webp" alt="Мастер делает массаж спины" loading="lazy"></div><span class="pill pill--t">1 ч</span><span class="pill pill--p">от 3 500 ₽</span><div class="sc__paper"></div><h3>Классический массаж</h3><p>Проработка мышц всего тела для снятия напряжения и усталости.</p><img class="sc__div" src="../../img/tortuga/divider.webp" alt="" loading="lazy"><a class="btn btn--dark" href="#book" data-scen="Классический массаж">Записаться</a></article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== OFFERS ===== -->
+<section class="sec offers" id="offers">
+  <div class="bg bg-wood"></div>
+  <div class="wrap">
+    <div class="head">
+      <p class="lbl rv">Акции</p>
+      <h2 class="h2 rv">Спецпредложения этого сезона</h2>
+    </div>
+    <div class="slider rv" data-slider>
+      <div class="track">
+        <article class="offer"><img src="../../img/tortuga/of-romance.webp" alt="Зона отдыха в зале «Грот»" loading="lazy"><p class="offer__tag">-20% · До 30 сентября 2026</p><div class="offer__body"><h3>Романтический вечер</h3><p>Скидка 20% на бронирование залов «Грот» и «Корабль» по будням с 15:00 до 19:00.</p><a class="btn btn--line btn--s" href="#book" data-hall="Грот">Забронировать по акции</a></div></article>
+        <article class="offer"><img src="../../img/tortuga/of-birthday.webp" alt="Зал «Замок» с рыцарскими доспехами" loading="lazy"><p class="offer__tag">Именинникам · Бессрочно</p><div class="offer__body"><h3>День особенный — забота двойная</h3><p>Именинник и до 3 гостей получают дополнительный час в зале в подарок при бронировании в свой день рождения.</p><a class="btn btn--line btn--s" href="#book">Забронировать по акции</a></div></article>
+        <article class="offer"><img src="../../img/tortuga/of-barrel.webp" alt="Бассейн в зале «Подводная лодка»" loading="lazy"><p class="offer__tag">Зал «Подводная лодка»</p><div class="offer__body"><h3>Двойная кедровая бочка в подарок</h3><p>При бронировании зала «Подводная лодка». Акции и скидки не суммируются.</p><a class="btn btn--line btn--s" href="#book" data-hall="Подводная лодка">Забронировать по акции</a></div></article>
+        <article class="offer"><img src="../../img/tortuga/of-massage.webp" alt="Массажное меню Тортуги и масла на подносе" loading="lazy"><p class="offer__tag">При бронировании зала</p><div class="offer__body"><h3>Массаж со скидкой</h3><p>30 минут — 2 500 ₽, 60 минут — 3 500 ₽. Подробности у администратора.</p><a class="btn btn--line btn--s" href="#book">Забронировать по акции</a></div></article>
+      </div>
+      <div class="arrows"><button class="prev" type="button" aria-label="Назад"><svg viewBox="0 0 24 17" aria-hidden="true"><path fill="#D0B792" d="M24 8.5 16.1 17l-2.06-2.25 4.12-4.43H0V6.64h18.12L14.04 2.25 16.1 0 24 8.5Z"/></svg></button><button class="next" type="button" aria-label="Вперёд"><svg viewBox="0 0 24 17" aria-hidden="true"><path fill="#D0B792" d="M24 8.5 16.1 17l-2.06-2.25 4.12-4.43H0V6.64h18.12L14.04 2.25 16.1 0 24 8.5Z"/></svg></button></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== REVIEWS ===== -->
+<section class="sec reviews" id="reviews">
+  <div class="bg bg-wood"></div>
+  <div class="wrap">
+    <div class="head">
+      <p class="lbl rv">Отзывы</p>
+      <h2 class="h2 rv">Нам доверяют гости</h2>
+    </div>
+    <div class="slider rv" data-slider>
+      <div class="track">
+        <article class="rv-card"><span class="stars" aria-label="5 из 5">★★★★★</span><blockquote>«Брали «Корабль» большой компанией на день рождения — атмосфера потрясающая, никто не хотел уезжать. Однозначно вернёмся ещё не раз.»</blockquote><footer><span class="ava" aria-hidden="true">М</span><cite>Марина</cite></footer></article>
+        <article class="rv-card"><span class="stars" aria-label="5 из 5">★★★★★</span><blockquote>«Подарили сертификат на годовщину — муж был в восторге. Зал «Пещера» оказался именно тем, что нужно для тихого вечера вдвоём.»</blockquote><footer><span class="ava" aria-hidden="true">Е</span><cite>Екатерина</cite></footer></article>
+        <article class="rv-card"><span class="stars" aria-label="5 из 5">★★★★★</span><blockquote>«Записались на программу восстановления после тяжёлой недели — вышли будто заново родились. Отдельное спасибо администратору за заботу.»</blockquote><footer><span class="ava" aria-hidden="true">Д</span><cite>Дмитрий</cite></footer></article>
+      </div>
+      <div class="arrows"><button class="prev" type="button" aria-label="Назад"><svg viewBox="0 0 24 17" aria-hidden="true"><path fill="#D0B792" d="M24 8.5 16.1 17l-2.06-2.25 4.12-4.43H0V6.64h18.12L14.04 2.25 16.1 0 24 8.5Z"/></svg></button><button class="next" type="button" aria-label="Вперёд"><svg viewBox="0 0 24 17" aria-hidden="true"><path fill="#D0B792" d="M24 8.5 16.1 17l-2.06-2.25 4.12-4.43H0V6.64h18.12L14.04 2.25 16.1 0 24 8.5Z"/></svg></button></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<section class="faq" id="faq">
+  <div class="wrap">
+    <div class="head">
+      <p class="lbl rv">Вопросы</p>
+      <h2 class="h2 rv">Частые вопросы</h2>
+    </div>
+    <div class="accs">
+      <div class="acc open"><button type="button" aria-expanded="true" aria-controls="qa0"><span>Как забронировать зал?</span><i class="ic" aria-hidden="true"></i></button><div class="acc__a" id="qa0"><div><p>Выберите зал на сайте, укажите желаемую дату, время и количество гостей в форме бронирования. Администратор свяжется с вами в течение 15–30 минут для подтверждения.</p></div></div></div>
+      <div class="acc"><button type="button" aria-expanded="false" aria-controls="qa1"><span>Нужна ли предоплата?</span><i class="ic" aria-hidden="true"></i></button><div class="acc__a" id="qa1"><div><p>Да. Бронирование зала осуществляется при внесении предоплаты за первый час аренды.</p></div></div></div>
+      <div class="acc"><button type="button" aria-expanded="false" aria-controls="qa2"><span>Можно ли перенести или отменить бронирование?</span><i class="ic" aria-hidden="true"></i></button><div class="acc__a" id="qa2"><div><p>Подробности у администратора: <a href="tel:+79852202525" style="color:var(--sand)">+7 985 220-25-25</a>.</p></div></div></div>
+      <div class="acc"><button type="button" aria-expanded="false" aria-controls="qa3"><span>Сколько гостей может быть в зале?</span><i class="ic" aria-hidden="true"></i></button><div class="acc__a" id="qa3"><div><p>Стоимость указана для 4 человек, за каждого дополнительного гостя — доплата 1 000 ₽ в час.</p></div></div></div>
+      <div class="acc"><button type="button" aria-expanded="false" aria-controls="qa4"><span>Что делать, если мы опаздываем?</span><i class="ic" aria-hidden="true"></i></button><div class="acc__a" id="qa4"><div><p>Подробности у администратора: <a href="tel:+79852202525" style="color:var(--sand)">+7 985 220-25-25</a>.</p></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACTS ===== -->
+<section class="contacts" id="contacts">
+  <div class="wrap cgrid">
+    <div class="ccard rv">
+      <div class="head">
+        <p class="lbl">Контакты</p>
+        <h2 class="h2">Как нас найти</h2>
+        <p class="lead">Забронируйте зал заранее — мы позаботимся обо всём остальном.</p>
+      </div>
+      <ul class="clist">
+        <li><small><svg viewBox="0 0 20 20" fill="none" stroke="#D0B792" stroke-width="1.2" aria-hidden="true"><path d="M10 17.5s5.83-6 5.83-10a5.83 5.83 0 1 0-11.66 0c0 4 5.83 10 5.83 10Z"/><circle cx="10" cy="7.5" r="2"/></svg> Адрес</small><span>Москва, ул. Смоленская, 8</span></li>
+        <li><small><svg viewBox="0 0 20 20" fill="none" stroke="#D0B792" stroke-width="1.2" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M10 5.83V10l2.92 1.67"/></svg> Режим работы</small><span>Круглосуточно</span></li>
+        <li><small><svg viewBox="0 0 20 20" fill="none" stroke="#D0B792" stroke-width="1.2" aria-hidden="true"><path d="M4.44 2.22h2.23l1.66 6.11-2.08 1.25a8.33 8.33 0 0 0 4.17 4.17l1.25-2.08 4.16 1.66v3.34c0 .92-.74 1.66-1.66 1.66C8.17 18.33 1.67 11.83 1.67 4.17c0-.92.86-1.67.86-1.67l1.91-.28Z"/></svg> Телефон</small><a href="tel:+79852202525">+7 985 220-25-25</a></li>
+        <li><small><svg viewBox="0 0 20 20" fill="none" stroke="#D0B792" stroke-width="1.2" aria-hidden="true"><rect x="2.5" y="4.17" width="15" height="11.67" rx="1.67"/><path d="m3.33 5 6.67 5 6.67-5"/></svg> Email</small><a href="mailto:info@tortuga.moscow">info@tortuga.moscow</a></li>
+      </ul>
+      <div class="cbtns">
+        <a class="btn btn--gold btn--s" href="tel:+79852202525">Позвонить</a>
+        <a class="btn btn--line btn--s" href="#" data-dead>Написать</a>
+        <a class="btn btn--line btn--s" href="https://yandex.ru/maps/?rtext=~55.746428%2C37.580610&amp;rtt=auto" target="_blank" rel="noopener">Маршрут</a>
+      </div>
+    </div>
+    <div class="map rv">
+      <iframe src="https://yandex.ru/map-widget/v1/?ll=37.580610%2C55.746428&amp;z=16&amp;pt=37.580610%2C55.746428%2Cpm2brm&amp;scroll=false" title="Тортуга на карте: Москва, Смоленская улица, 8" loading="lazy" allowfullscreen></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- ===== BOOKING ===== -->
+<section class="sec book" id="book">
+  <div class="bg bg-wood"></div>
+  <div class="palm palm--tr" aria-hidden="true"></div>
+  <div class="palm palm--l palm--bl" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="book__in">
+      <p class="book__lbl rv">Бронирование</p>
+      <h2 class="h2 rv">Займите свой зал</h2>
+      <p class="book__lead rv">Оставьте заявку — администратор свяжется с вами в течение 15–30 минут и подтвердит время.</p>
+      <div class="ticket rv" id="ticket">
+        <div class="ticket__img"><img src="../../img/tortuga/form.webp" alt="" loading="lazy"><span class="ticket__word" aria-hidden="true">ТОРТУГА</span></div>
+        <form class="ticket__panel" id="form" novalidate onsubmit="return false">
+          <h3>Заявка на вечер<br>по твоему сценарию</h3>
+          <div class="fgrid">
+            <label class="fld"><input type="text" name="name" id="f-name" placeholder="Введи имя и фамилию" autocomplete="name" required aria-label="Имя и фамилия"></label>
+            <label class="fld fld--sel"><select name="hall" id="f-hall" aria-label="Зал">
+              <option value="" selected>Выбери зал</option>
+              <option>Корабль</option><option>Дирижабль</option><option>Замок</option><option>Подводная лодка</option><option>Грот</option><option>Пещера</option>
+            </select></label>
+            <label class="fld"><input type="tel" name="tel" id="f-tel" placeholder="Введи номер телефона" autocomplete="tel" inputmode="tel" required aria-label="Телефон"></label>
+            <label class="fld"><input type="text" name="date" id="f-date" placeholder="Выбери дату визита" aria-label="Дата визита" onfocus="this.type='date'" onblur="if(!this.value)this.type='text'"></label>
+            <label class="fld fld--wide"><textarea name="comment" id="f-com" placeholder="Комментарий" rows="1" aria-label="Комментарий"></textarea></label>
+          </div>
+          <button class="btn btn--dark" type="submit">Записаться</button>
+          <div class="ticket__ok" aria-live="polite">
+            <b>Заявка принята</b>
+            <p>Администратор свяжется с вами в течение 15–30 минут и подтвердит время.</p>
+            <button type="button" id="again">Отправить ещё одну</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ===== FOOTER ===== -->
+<footer class="ftr">
+  <div class="wrap">
+    <div class="ftr__top">
+      <img class="ftr__logo" src="../../img/tortuga/logo.webp" alt="Спа-сауна Тортуга" width="212" height="60" loading="lazy">
+      <div class="ftr__cols">
+        <div class="ftr__nav">
+          <div>
+            <h4>Информация</h4>
+            <ul><li><a href="#halls">Залы</a></li><li><a href="#services">Услуги</a></li><li><a href="#offers">Акции</a></li><li><a href="#contacts">Контакты</a></li></ul>
+          </div>
+          <div class="ftr__col2">
+            <div><h4>Наш адрес</h4><p>Москва, ул. Смоленская, 8</p></div>
+            <div><h4>Режим работы</h4><p>Круглосуточно</p></div>
+          </div>
+          <div>
+            <h4>Дополнительно</h4>
+            <ul><li><a href="#gift">Подарочные сертификаты</a></li><li><a href="https://tortuga.moscow/policy-2026/" target="_blank" rel="noopener">Политика конфиденциальности</a></li></ul>
+          </div>
+        </div>
+        <div class="ftr__ct">
+          <a href="tel:+79852202525"><svg viewBox="0 0 20 20" fill="none" stroke="#D0B792" stroke-width="1.2" aria-hidden="true"><path d="M4.44 2.22h2.23l1.66 6.11-2.08 1.25a8.33 8.33 0 0 0 4.17 4.17l1.25-2.08 4.16 1.66v3.34c0 .92-.74 1.66-1.66 1.66C8.17 18.33 1.67 11.83 1.67 4.17c0-.92.86-1.67.86-1.67l1.91-.28Z"/></svg>+7 985 220-25-25</a>
+          <a href="mailto:info@tortuga.moscow"><svg viewBox="0 0 20 20" fill="none" stroke="#D0B792" stroke-width="1.2" aria-hidden="true"><rect x="2.5" y="4.17" width="15" height="11.67" rx="1.67"/><path d="m3.33 5 6.67 5 6.67-5"/></svg> info@tortuga.moscow</a>
+        </div>
+      </div>
+    </div>
+    <div class="ftr__line"></div>
+    <div class="ftr__bot">
+      <span>© 2026 Все права защищены.</span>
+      <span>Вопросы по сайту — студия Shelmy: <a href="https://t.me/Shelmyr" target="_blank" rel="noopener">t.me/Shelmyr</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var d=document, w=window; d.documentElement.classList.add('js');
+
+  // reveal on scroll (works in background tabs too)
+  var rv=[].slice.call(d.querySelectorAll('.rv'));
+  function check(){
+    var h=w.innerHeight;
+    rv=rv.filter(function(el){
+      if(el.getBoundingClientRect().top<h*0.92){el.classList.add('in');return false}
+      return true;
+    });
+  }
+  check(); w.addEventListener('scroll',check,{passive:true}); w.addEventListener('resize',check);
+  setTimeout(function(){rv.forEach(function(e){e.classList.add('in')});rv=[]},4000);
+
+  // active menu item follows the section on screen
+  var links=[].slice.call(d.querySelectorAll('.menu a'));
+  var secs=links.map(function(a){return d.querySelector(a.getAttribute('href'))});
+  function spy(){
+    var y=w.innerHeight*0.35, cur=0;
+    secs.forEach(function(s,i){ if(s && s.getBoundingClientRect().top<y) cur=i });
+    links.forEach(function(a,i){a.classList.toggle('on',i===cur)});
+  }
+  spy(); w.addEventListener('scroll',spy,{passive:true});
+
+  // call button: on phones it appears after the first screen
+  var call=d.querySelector('.call'), hero=d.querySelector('.hero');
+  function callVis(){call.classList.toggle('show',hero.getBoundingClientRect().bottom<w.innerHeight*0.5)}
+  callVis(); w.addEventListener('scroll',callVis,{passive:true});
+
+  // demo: messenger links lead nowhere
+  d.addEventListener('click',function(e){if(e.target.closest('[data-dead]'))e.preventDefault()});
+
+  // mobile menu
+  var b=d.getElementById('burger'), m=d.getElementById('mnav');
+  b.addEventListener('click',function(){var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o);d.body.style.overflow=o?'hidden':''});
+  m.addEventListener('click',function(e){if(e.target.closest('a')){m.classList.remove('open');b.setAttribute('aria-expanded',false);d.body.style.overflow=''}});
+
+  // sliders
+  d.querySelectorAll('[data-slider]').forEach(function(sl){
+    var t=sl.querySelector('.track'), p=sl.querySelector('.prev'), n=sl.querySelector('.next');
+    function step(){var c=t.children[0]; return c ? c.getBoundingClientRect().width+parseFloat(getComputedStyle(t).columnGap||0) : t.clientWidth}
+    function upd(){
+      var max=t.scrollWidth-t.clientWidth-2;
+      p.disabled=t.scrollLeft<=2; n.disabled=t.scrollLeft>=max;
+      sl.querySelector('.arrows').style.visibility = max<=0 ? 'hidden' : '';
+    }
+    // smooth scroll, with a jump if the browser did not animate it
+    function go(dir){var from=t.scrollLeft,to=from+dir*step();t.scrollTo({left:to,behavior:'smooth'});
+      setTimeout(function(){if(Math.abs(t.scrollLeft-from)<2)t.scrollTo({left:to})},350)}
+    p.addEventListener('click',function(){go(-1)});
+    n.addEventListener('click',function(){go(1)});
+    t.addEventListener('scroll',upd,{passive:true}); w.addEventListener('resize',upd); upd();
+    // drag with mouse
+    var down=false,sx=0,sl0=0,moved=false;
+    t.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse')return;down=true;moved=false;sx=e.clientX;sl0=t.scrollLeft;t.style.scrollSnapType='none'});
+    w.addEventListener('pointermove',function(e){if(!down)return;var dx=e.clientX-sx;if(Math.abs(dx)>4)moved=true;t.scrollLeft=sl0-dx});
+    w.addEventListener('pointerup',function(){if(!down)return;down=false;t.style.scrollSnapType='';});
+    t.addEventListener('click',function(e){if(moved){e.preventDefault();moved=false}},true);
+  });
+
+  // accordion: one open at a time
+  var accs=[].slice.call(d.querySelectorAll('.acc'));
+  accs.forEach(function(a){
+    a.querySelector('button').addEventListener('click',function(){
+      var open=!a.classList.contains('open');
+      accs.forEach(function(x){x.classList.remove('open');x.querySelector('button').setAttribute('aria-expanded','false')});
+      if(open){a.classList.add('open');this.setAttribute('aria-expanded','true')}
+    });
+  });
+
+  // booking: hall / scenario buttons prefill the form
+  var hall=d.getElementById('f-hall'), com=d.getElementById('f-com');
+  function markSel(){hall.classList.toggle('set',!!hall.value)}
+  hall.addEventListener('change',markSel);
+  d.querySelectorAll('[data-hall],[data-scen]').forEach(function(el){
+    el.addEventListener('click',function(){
+      if(el.dataset.hall){hall.value=el.dataset.hall; markSel()}
+      if(el.dataset.scen){com.value='Сценарий: '+el.dataset.scen}
+    });
+  });
+  var date=d.getElementById('f-date');
+  date.addEventListener('change',function(){date.classList.toggle('set',!!date.value)});
+
+  // phone mask
+  var tel=d.getElementById('f-tel');
+  tel.addEventListener('input',function(){
+    var v=tel.value.replace(/\D/g,''); if(v[0]==='8') v='7'+v.slice(1); if(v&&v[0]!=='7') v='7'+v; v=v.slice(0,11);
+    var o=v?'+7':''; if(v.length>1) o+=' '+v.slice(1,4); if(v.length>4) o+=' '+v.slice(4,7); if(v.length>7) o+='-'+v.slice(7,9); if(v.length>9) o+='-'+v.slice(9,11);
+    tel.value=o;
+  });
+
+  // form (demo: no backend)
+  var form=d.getElementById('form'), ticket=d.getElementById('ticket'), name=d.getElementById('f-name');
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var ok=true;
+    [[name,name.value.trim().length>1],[tel,tel.value.replace(/\D/g,'').length===11]].forEach(function(p){
+      p[0].parentNode.classList.toggle('err',!p[1]); if(!p[1]) ok=false;
+    });
+    if(!ok){(name.value.trim().length>1?tel:name).focus();return}
+    ticket.classList.add('sent');
+  });
+  [name,tel].forEach(function(i){i.addEventListener('input',function(){i.parentNode.classList.remove('err')})});
+  d.getElementById('again').addEventListener('click',function(){form.reset();markSel();date.type='text';date.classList.remove('set');ticket.classList.remove('sent')});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+
+Disallow: /demo/
+
+Sitemap: https://shelmy.netlify.app/sitemap.xml

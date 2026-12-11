@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LUMEN: керамические покрытия кузова</title>
+<meta name="robots" content="noindex, follow">
+<meta name="description" content="Керамические и полиуретановые покрытия кузова. Замер толщины ЛКП, протокол нанесения, гарантия с проверкой.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Report: a measurement protocol on white paper. Layout: contents column + numbered clauses. */
+:root{
+  --desk:#E8ECEF;
+  --paper:#FFFFFF;
+  --ink:#0E1B2B;
+  --dim:#4B5968;
+  --faint:#7D8896;
+  --rule:#CBD3DB;
+  --rule-2:#0E1B2B;
+  --teal:#0A8A9E;
+  --teal-bg:#E3F4F7;
+  --sans:'IBM Plex Sans',system-ui,sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--desk);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-weight:600;letter-spacing:-.015em;margin:0}
+.sheet{max-width:1200px;margin:28px auto 0;background:var(--paper);border:1px solid var(--rule)}
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s ease}
+.reveal.is-in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+
+/* top bar */
+.bar{display:flex;align-items:center;gap:24px;padding:16px 40px;border-bottom:2px solid var(--rule-2)}
+.logo{font-family:var(--mono);font-size:17px;font-weight:500;letter-spacing:.3em}
+.logo i{display:inline-block;width:9px;height:9px;background:var(--teal);margin-left:6px}
+.bar nav{display:flex;gap:24px;margin-left:auto;font-size:14px}
+.bar nav a{color:var(--dim)}
+.bar nav a:hover{color:var(--teal)}
+.bar__tel{font-family:var(--mono);font-size:14px;border:1px solid var(--rule-2);padding:7px 12px}
+.bar__tel:hover{background:var(--ink);color:#fff}
+.burger{display:none;margin-left:auto;background:none;border:1px solid var(--rule-2);font-family:var(--mono);font-size:13px;padding:7px 12px;cursor:pointer;color:var(--ink)}
+
+/* title block */
+.title{padding:44px 40px 0}
+.title__k{font-family:var(--mono);font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--teal)}
+.title h1{font-size:clamp(34px,5vw,62px);line-height:1.04;margin:14px 0 18px;max-width:20ch}
+.title p{color:var(--dim);font-size:18px;max-width:58ch;margin:0 0 30px}
+.fields{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--rule-2);margin-bottom:0}
+.fields div{padding:12px 16px;border-right:1px solid var(--rule);font-size:14px}
+.fields div:last-child{border-right:0}
+.fields span{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin-bottom:3px}
+.kpi{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--rule-2);border-top:0}
+.kpi div{padding:20px 16px;border-right:1px solid var(--rule)}
+.kpi div:last-child{border-right:0}
+.kpi b{display:block;font-family:var(--mono);font-size:30px;font-weight:500;letter-spacing:-.03em;line-height:1}
+.kpi span{display:block;margin-top:8px;font-size:13.5px;color:var(--dim)}
+
+/* doc layout */
+.doc{display:grid;grid-template-columns:230px 1fr;gap:0;margin-top:44px;border-top:1px solid var(--rule)}
+.toc{border-right:1px solid var(--rule);padding:28px 24px 28px 40px}
+.toc__in{position:sticky;top:24px}
+.toc b{font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);font-weight:500;display:block;margin-bottom:12px}
+.toc a{display:block;padding:7px 0;font-size:14.5px;color:var(--dim);border-bottom:1px solid var(--rule)}
+.toc a:hover{color:var(--teal)}
+.toc a span{font-family:var(--mono);color:var(--faint);margin-right:8px}
+.body{padding:0 40px 20px;min-width:0}
+.cl{padding:40px 0 14px;border-bottom:1px solid var(--rule)}
+.cl:last-child{border-bottom:0}
+.cl__h{display:flex;align-items:baseline;gap:14px;margin-bottom:8px}
+.cl__h span{font-family:var(--mono);color:var(--teal);font-size:15px}
+.cl h2{font-size:clamp(24px,2.6vw,34px)}
+.cl__p{color:var(--dim);max-width:64ch;margin:0 0 24px}
+
+/* table */
+.tbl{width:100%;border-collapse:collapse;font-size:15.5px;margin-bottom:24px}
+.tbl th,.tbl td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--rule);vertical-align:top}
+.tbl thead th{font-family:var(--mono);font-size:11.5px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);border-bottom:2px solid var(--rule-2)}
+.tbl td.v{font-family:var(--mono);font-weight:500;white-space:nowrap}
+.tbl td.v em{font-style:normal;color:var(--teal)}
+.tbl tr.hot td{background:var(--teal-bg)}
+.tbl .sub{display:block;font-size:14px;color:var(--dim);margin-top:4px;max-width:46ch}
+.tblw{overflow-x:auto}
+.tblw .tbl{min-width:640px}
+.note{font-size:13px;color:var(--faint);margin:-8px 0 24px}
+
+/* figures */
+.fig{margin:0 0 24px}
+.fig img{width:100%;border:1px solid var(--rule)}
+.fig figcaption{font-size:13px;color:var(--dim);margin-top:8px}
+.fig figcaption b{font-family:var(--mono);font-weight:500;color:var(--ink)}
+.figs{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.res{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+
+/* contact angle drawing */
+.angle{border:1px solid var(--rule);background:#FAFBFC;padding:20px 20px 10px;margin-bottom:24px}
+.angle svg{width:100%;height:auto;display:block}
+.angle figcaption{font-size:13px;color:var(--dim);margin-top:4px;padding-bottom:8px}
+
+/* process with dotted leaders */
+.steps{margin:0 0 24px}
+.st{display:grid;grid-template-columns:54px 1fr;gap:0 10px;padding:14px 0;border-bottom:1px solid var(--rule)}
+.st__n{font-family:var(--mono);color:var(--teal);font-size:15px;padding-top:2px}
+.st__t{display:flex;align-items:baseline;gap:8px;font-weight:600;font-size:17px}
+.st__t::after{content:"";order:1;flex:1;border-bottom:1px dotted var(--faint);transform:translateY(-4px)}
+.st__t em{order:2;font-style:normal;font-family:var(--mono);font-weight:500;font-size:14.5px;color:var(--dim);white-space:nowrap}
+.st p{grid-column:2;margin:4px 0 0;color:var(--dim);font-size:15px;max-width:62ch}
+
+/* guarantee */
+.two{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--rule-2);margin-bottom:24px}
+.two>div{padding:24px 26px}
+.two>div:first-child{border-right:1px solid var(--rule-2)}
+.two h3{font-size:19px;margin-bottom:12px}
+.two ul{list-style:none;padding:0;margin:0}
+.two li{display:grid;grid-template-columns:22px 1fr;gap:8px;padding:9px 0;border-top:1px solid var(--rule);font-size:15px;color:var(--dim)}
+.two li::before{content:"+";font-family:var(--mono);font-weight:500;color:var(--teal)}
+.two>div:last-child li::before{content:"\2212";color:var(--faint)}
+
+/* form sheet */
+.formsheet{border:1px solid var(--rule-2);padding:30px 32px;margin-bottom:34px;background:#FAFBFC}
+.formsheet h2{font-size:clamp(26px,3vw,36px);margin-bottom:8px}
+.formsheet p{color:var(--dim);margin:0 0 22px;max-width:58ch}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:18px 24px;align-items:end}
+.fld label{display:block;font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin-bottom:2px}
+.fld input{width:100%;font-family:var(--sans);font-size:17px;padding:8px 0;border:0;border-bottom:2px solid var(--rule-2);background:transparent;color:var(--ink);border-radius:0}
+.fld input:focus{outline:none;border-bottom-color:var(--teal)}
+.btn{font-family:var(--mono);font-size:14px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;padding:14px 24px;border:1px solid var(--ink);background:var(--ink);color:#fff;cursor:pointer;transition:background .15s,border-color .15s}
+.btn:hover{background:var(--teal);border-color:var(--teal)}
+.btn[disabled]{opacity:.6;cursor:default}
+.form small{grid-column:1/-1;color:var(--faint);font-size:12.5px}
+.form__ok{display:none;border-left:4px solid var(--teal);padding:6px 0 6px 20px}
+.form__ok h3{font-size:22px;margin-bottom:6px}
+.form__ok p{margin:0}
+.is-sent .form__ok{display:block}
+.is-sent .form{display:none}
+
+.ftr{display:flex;gap:24px;flex-wrap:wrap;padding:20px 40px;border-top:2px solid var(--rule-2);font-size:13.5px;color:var(--dim)}
+.ftr a:hover{color:var(--teal)}
+.ftr__sp{margin-left:auto}
+.foot-gap{height:28px}
+
+@media (max-width:1000px){
+  .doc{grid-template-columns:minmax(0,1fr)}
+  .toc{border-right:0;border-bottom:1px solid var(--rule);padding:18px 40px}
+  .toc__in{position:static;display:flex;flex-wrap:wrap;gap:4px 18px}
+  .toc b{width:100%}
+  .toc a{border-bottom:0;padding:3px 0}
+  .res,.figs{grid-template-columns:1fr}
+  .fields,.kpi{grid-template-columns:repeat(2,1fr)}
+  .fields div:nth-child(2),.kpi div:nth-child(2){border-right:0}
+  .fields div:nth-child(-n+2),.kpi div:nth-child(-n+2){border-bottom:1px solid var(--rule)}
+}
+@media (max-width:640px){
+  .sheet{margin:0;border-left:0;border-right:0}
+  .bar,.title,.body,.ftr{padding-left:18px;padding-right:18px}
+  .toc{padding-left:18px;padding-right:18px}
+  .bar nav,.bar__tel{display:none}
+  .burger{display:block}
+  .two{grid-template-columns:1fr}
+  .two>div:first-child{border-right:0;border-bottom:1px solid var(--rule-2)}
+  .form{grid-template-columns:1fr}
+  .formsheet{padding:22px 18px}
+  .ftr{flex-direction:column;gap:6px}
+  .ftr__sp{margin-left:0}
+}
+</style>
+</head>
+<body>
+<div class="sheet" id="top">
+
+  <div class="bar">
+    <a href="#top" class="logo">LUMEN<i></i></a>
+    <nav>
+      <a href="#c1">Результаты</a>
+      <a href="#c3">Составы</a>
+      <a href="#c4">Процесс</a>
+      <a href="#c6">Гарантия</a>
+    </nav>
+    <a href="tel:+74952128540" class="bar__tel">+7 495 212-85-40</a>
+    <button class="burger" type="button">Запись</button>
+  </div>
+
+  <header class="title">
+    <span class="title__k">Детейлинг-центр, Москва</span>
+    <h1>Покрытие, которое можно проверить прибором</h1>
+    <p>Замеряем толщину лака до и после, фиксируем в протоколе и отдаём вместе с машиной. Гарантия привязана к результату замера, а не к обещанию на словах.</p>
+    <div class="fields">
+      <div><span>Объект</span>Кузов автомобиля</div>
+      <div><span>Покрытие</span>Керамика 9H, SiO₂</div>
+      <div><span>Метод</span>Толщиномер, 40 точек</div>
+      <div><span>Условия</span>Влажность 40-60 %</div>
+    </div>
+    <div class="kpi">
+      <div><b>9 лет</b><span>центр работает с 2017 года</span></div>
+      <div><b>2 400+</b><span>кузовов обработано</span></div>
+      <div><b>40-60 %</b><span>влажность в камере</span></div>
+      <div><b>5 лет</b><span>гарантия на состав 9H</span></div>
+    </div>
+  </header>
+
+  <div class="doc">
+    <aside class="toc">
+      <div class="toc__in">
+        <b>Содержание</b>
+        <a href="#c1"><span>1</span>Результаты</a>
+        <a href="#c2"><span>2</span>Угол смачивания</a>
+        <a href="#c3"><span>3</span>Составы</a>
+        <a href="#c4"><span>4</span>Как проходит работа</a>
+        <a href="#c5"><span>5</span>Приложение</a>
+        <a href="#c6"><span>6</span>Гарантия</a>
+        <a href="#c7"><span>7</span>Запись на замер</a>
+      </div>
+    </aside>
+
+    <div class="body">
+
+      <section class="cl" id="c1">
+        <div class="cl__h"><span>1</span><h2>Результаты нанесения</h2></div>
+        <p class="cl__p">Параметры указаны для состава 9H при нанесении в камере с влажностью 40-60 %. Итоговые значения заносим в протокол по вашей машине.</p>
+        <div class="res">
+          <table class="tbl">
+            <thead><tr><th>Параметр</th><th>Значение</th></tr></thead>
+            <tbody>
+              <tr><td>Толщина слоя</td><td class="v">2 мкм</td></tr>
+              <tr><td>Твёрдость по карандашу</td><td class="v">9H</td></tr>
+              <tr><td>Угол смачивания</td><td class="v">108°</td></tr>
+              <tr><td>Срок службы</td><td class="v"><em>5 лет</em></td></tr>
+              <tr><td>Полимеризация</td><td class="v">24 ч</td></tr>
+            </tbody>
+          </table>
+          <figure class="fig reveal">
+            <img src="../../img/lumen2/fig1.webp" alt="Капли воды на чёрном лаке, макросъёмка" width="1600" height="1000" fetchpriority="high">
+            <figcaption><b>Рис. 1.</b> Вода собирается в капли и скатывается, не оставляя разводов.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="cl" id="c2">
+        <div class="cl__h"><span>2</span><h2>Угол смачивания</h2></div>
+        <p class="cl__p">Гидрофобность это не фокус, а измеримая величина. У свежего лака угол около 70 градусов, у рабочей керамики больше 105. Замеряем до и после, цифры идут в протокол.</p>
+        <figure class="angle reveal">
+          <svg viewBox="0 0 640 190" role="img" aria-label="Профили капли на лаке, угол около 70 градусов, и на керамике, 108 градусов">
+            <g stroke="#0E1B2B" stroke-width="1.5" fill="none">
+              <line x1="30" y1="150" x2="290" y2="150"/>
+              <line x1="350" y1="150" x2="610" y2="150"/>
+              <path d="M 70 150 A 95.8 95.8 0 0 1 250 150 Z" fill="#E3F4F7"/>
+              <path d="M 390 150 A 94.7 94.7 0 1 1 570 150 Z" fill="#E3F4F7"/>
+            </g>
+            <g font-family="IBM Plex Mono, monospace" font-size="14" fill="#0E1B2B">
+              <text x="160" y="140" text-anchor="middle" font-size="20" font-weight="500">≈ 70°</text>
+              <text x="480" y="140" text-anchor="middle" font-size="20" font-weight="500" fill="#0A8A9E">108°</text>
+              <text x="160" y="176" text-anchor="middle" fill="#4B5968">Свежий лак</text>
+              <text x="480" y="176" text-anchor="middle" fill="#4B5968">Керамика 9H</text>
+            </g>
+          </svg>
+          <figcaption>Схема профиля капли. Чем больше угол, тем меньше площадь контакта воды с кузовом.</figcaption>
+        </figure>
+      </section>
+
+      <section class="cl" id="c3">
+        <div class="cl__h"><span>3</span><h2>Составы</h2></div>
+        <p class="cl__p">Три варианта защиты. Разница в толщине слоя, сроке службы и том, что покрытие прощает при эксплуатации.</p>
+        <div class="tblw reveal">
+          <table class="tbl">
+            <thead><tr><th>Состав</th><th>Слой</th><th>Срок</th><th>Работа</th><th>Цена от</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><b>Керамика 9H</b> <span class="sub">Базовая защита от химии, реагентов и выгорания. Держит мойку щёткой без потери блеска.</span></td>
+                <td class="v">2 мкм</td><td class="v">5 лет</td><td class="v">3 дня</td><td class="v">48 000 ₽</td>
+              </tr>
+              <tr class="hot">
+                <td><b>Кварц + керамика</b> <span class="sub">Двухслойная схема: кварцевая база под керамику. Глубже цвет, выше стойкость к мелким царапинам.</span></td>
+                <td class="v">4 мкм</td><td class="v">7 лет</td><td class="v">4 дня</td><td class="v">76 000 ₽</td>
+              </tr>
+              <tr>
+                <td><b>Полиуретан</b> <span class="sub">Плёнка 210 мкм на ударные зоны. Затягивает мелкие сколы при нагреве, снимается без следа.</span></td>
+                <td class="v">210 мкм</td><td class="v">10 лет</td><td class="v">5 дней</td><td class="v">190 000 ₽</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">Цены для седана, полиуретан указан на перёд.</p>
+      </section>
+
+      <section class="cl" id="c4">
+        <div class="cl__h"><span>4</span><h2>Как проходит работа</h2></div>
+        <p class="cl__p">Машина стоит у нас три-пять дней. Большую часть времени занимает не нанесение, а подготовка кузова и полимеризация.</p>
+        <div class="steps">
+          <div class="st reveal"><span class="st__n">4.1</span><div class="st__t">Замер<em>40 минут</em></div><p>Толщиномер по 40 точкам кузова. Видим, где уже красили и где лак тонкий.</p></div>
+          <div class="st reveal"><span class="st__n">4.2</span><div class="st__t">Мойка и обезжиривание<em>4 часа</em></div><p>Двухфазная мойка, глина, обработка кромок и стыков.</p></div>
+          <div class="st reveal"><span class="st__n">4.3</span><div class="st__t">Полировка<em>8-16 часов</em></div><p>Снимаем риски и паутинку. Без этого керамика зафиксирует дефекты под собой.</p></div>
+          <div class="st reveal"><span class="st__n">4.4</span><div class="st__t">Нанесение<em>5 часов</em></div><p>Состав кладётся в камере с контролем влажности, панель за панелью.</p></div>
+          <div class="st reveal"><span class="st__n">4.5</span><div class="st__t">Полимеризация<em>24 часа</em></div><p>Сушка под ИК-лампами. Машину нельзя мочить ещё 7 дней после выдачи.</p></div>
+        </div>
+      </section>
+
+      <section class="cl" id="c5">
+        <div class="cl__h"><span>5</span><h2>Приложение: капли на покрытии</h2></div>
+        <p class="cl__p">Так выглядит покрытие после мойки: вода не растекается, а собирается в шарики.</p>
+        <div class="figs">
+          <figure class="fig reveal">
+            <img src="../../img/lumen2/fig2.webp" alt="Мелкие капли воды на тёмном кузове с оранжевым отражением" width="1200" height="900" loading="lazy">
+            <figcaption><b>Рис. 2.</b> Мелкие капли на вертикальной панели.</figcaption>
+          </figure>
+          <figure class="fig reveal">
+            <img src="../../img/lumen2/fig3.webp" alt="Крупные капли воды на глянцевой поверхности" width="1200" height="900" loading="lazy">
+            <figcaption><b>Рис. 3.</b> Крупные капли на горизонтальной панели.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="cl" id="c6">
+        <div class="cl__h"><span>6</span><h2>Что входит в гарантию</h2></div>
+        <p class="cl__p">Гарантия письменная, с протоколом замеров. Ниже, что она покрывает, а что нет.</p>
+        <div class="two reveal">
+          <div>
+            <h3>Покрываем</h3>
+            <ul>
+              <li>Потеря гидрофобности раньше срока: наносим заново бесплатно</li>
+              <li>Отслоение состава на любой панели</li>
+              <li>Помутнение и желтизна покрытия</li>
+              <li>Дефекты нанесения: подтёки, непрокрасы, границы</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Не покрываем</h3>
+            <ul>
+              <li>Механические повреждения: сколы от камней, ДТП, вандализм</li>
+              <li>Мойку абразивными составами и жёсткими щётками</li>
+              <li>Химию с pH выше 11, развал покрытия идёт за одну мойку</li>
+              <li>Эксплуатацию в первые 7 дней после выдачи</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="cl" id="c7">
+        <div class="formsheet">
+          <div class="cl__h"><span>7</span><h2>Запишитесь на замер</h2></div>
+          <p>Замер бесплатный и ни к чему не обязывает. По его результатам скажем, нужна ли полировка и в какую сумму выйдет работа по вашей машине.</p>
+          <div class="form__wrap">
+            <form class="form" novalidate>
+              <div class="fld"><label for="l-name">Имя</label><input id="l-name" type="text" name="name" autocomplete="name" required></div>
+              <div class="fld"><label for="l-phone">Телефон</label><input id="l-phone" type="tel" name="phone" autocomplete="tel" required></div>
+              <button class="btn" type="submit">Записаться</button>
+              <small>Нажимая кнопку, вы соглашаетесь на обработку персональных данных.</small>
+            </form>
+            <div class="form__ok" role="status" aria-live="polite">
+              <h3>Вы записаны</h3>
+              <p>Мастер перезвонит в течение 20 минут и согласует время замера. Процедура занимает 40 минут, машину оставлять не нужно.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <footer class="ftr">
+    <span>LUMEN, детейлинг-центр</span>
+    <a href="tel:+74952128540">+7 495 212-85-40</a>
+    <span>Москва, Электродная улица, 2с14</span>
+    <span class="ftr__sp">Ежедневно, 09:00-21:00</span>
+  </footer>
+</div>
+<div class="foot-gap"></div>
+
+<script>
+(function(){
+  var form=document.querySelector('.form');
+  if(form){
+    var wrap=form.closest('.form__wrap'), btn=form.querySelector('button[type=submit]');
+    form.addEventListener('submit',function(e){
+      e.preventDefault();
+      var empty=[].slice.call(form.querySelectorAll('[required]')).filter(function(i){return !i.value.trim()});
+      if(empty.length){ empty[0].focus(); empty[0].style.borderBottomColor='#0A8A9E'; return; }
+      btn.disabled=true; btn.textContent='Отправляем…';
+      setTimeout(function(){ wrap.classList.add('is-sent'); },900);
+    });
+  }
+  var burger=document.querySelector('.burger');
+  if(burger) burger.addEventListener('click',function(){ var t=document.getElementById('c7'); if(t) t.scrollIntoView({behavior:'smooth'}); });
+
+  var items=[].slice.call(document.querySelectorAll('.reveal'));
+  if(!items.length) return;
+  if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches){ items.forEach(function(el){el.classList.add('is-in')}); return; }
+  function check(){
+    var vh=window.innerHeight||document.documentElement.clientHeight;
+    for(var i=items.length-1;i>=0;i--){
+      var b=items[i].getBoundingClientRect();
+      if(b.top<vh*0.92 && b.bottom>0){ items[i].classList.add('is-in'); items.splice(i,1); }
+    }
+    if(!items.length){ window.removeEventListener('scroll',on); window.removeEventListener('resize',on); }
+  }
+  var t=false;
+  function on(){ if(t) return; t=true; requestAnimationFrame(function(){ check(); t=false; }); }
+  window.addEventListener('scroll',on,{passive:true});
+  window.addEventListener('resize',on);
+  check(); setTimeout(check,350);
+  setTimeout(function(){ items.forEach(function(el){el.classList.add('is-in')}); },3000);
+})();
+</script>
+</body>
+</html>

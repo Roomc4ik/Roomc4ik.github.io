@@ -1,0 +1,50 @@
+/* ============ CASE PAGE ============ */
+.case-hero{ padding: 160px 0 60px; position:relative; z-index:2; }
+.case-hero__tag{
+  display:inline-flex; align-items:center; gap:10px;
+  font-family: var(--font-mono); font-size: 12px; letter-spacing:.08em; text-transform:uppercase;
+  color: var(--text-dim); margin-bottom: 24px;
+}
+.case-hero__title{
+  font-family: var(--font-display); font-weight:700;
+  font-size: clamp(2.2rem, 5.5vw, 4.2rem); line-height:1.05; letter-spacing:-0.02em;
+  margin: 0 0 24px; max-width: 18ch;
+}
+.case-hero__desc{ font-size: 1.15rem; color: var(--text-dim); max-width: 62ch; margin: 0 0 48px; }
+
+.case-meta{
+  display:grid; grid-template-columns: repeat(4, 1fr); gap: 24px;
+  border-top: 1px solid var(--border); padding-top: 28px;
+}
+.case-meta__item{ display:flex; flex-direction:column; gap:8px; }
+.case-meta__label{ font-family: var(--font-mono); font-size: 11px; letter-spacing:.1em; color: var(--text-faint); }
+.case-meta__value{ font-family: var(--font-display); font-size: 16px; font-weight:600; }
+
+.case-gallery{ padding: 40px 0 100px; position:relative; z-index:2; }
+.case-shot{ border: 1px solid var(--border); overflow:hidden; margin-bottom: 24px; background:#111; }
+.case-shot img{ width:100%; height:auto; display:block; }
+.case-shot-row{ display:grid; grid-template-columns: 1fr 1.4fr; gap: 24px; }
+.case-shot--half{ margin-bottom:0; }
+.case-shot-row .case-shot--half:first-child img{ height:100%; object-fit:cover; }
+
+.case-cta{ padding-bottom: 140px; position:relative; z-index:2; }
+.cta-block__row--single{ grid-template-columns: 1fr; text-align:center; }
+.cta-block__row--single .cta-block__main{ display:flex; flex-direction:column; align-items:center; }
+.cta-block__row--single .cta-block__desc{ max-width: 44ch; }
+/* the two buttons sit in a row that wraps to a stack on narrow screens */
+.case-cta__actions{
+  display:flex; flex-wrap:wrap; justify-content:center; gap:16px;
+  width:100%;
+}
+
+@media (max-width: 900px){
+  .case-meta{ grid-template-columns: repeat(2, 1fr); }
+  .case-shot-row{ grid-template-columns: 1fr; }
+}
+
+@media (max-width: 640px){
+  .case-hero{ padding: 120px 0 40px; }
+  .case-meta{ grid-template-columns: 1fr 1fr; gap: 20px; }
+  .case-cta__actions{ flex-direction:column; }
+  .case-cta__actions .btn{ width:100%; }
+}
