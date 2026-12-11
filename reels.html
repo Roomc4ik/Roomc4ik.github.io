@@ -70,7 +70,11 @@ img,video{display:block;max-width:100%}
 .tl__name{font-size:15px;font-weight:600}
 .tl__name span{color:var(--mute);font-weight:400;margin-left:10px}
 .tl__ctl{margin-left:auto;display:flex;gap:6px}
-.tl__ctl button{height:36px;padding:0 14px;box-shadow:inset 0 0 0 1px var(--line2);font-size:13px;color:var(--soft);transition:color .2s,box-shadow .2s}
+.tl__ctl{align-self:center}
+.tl__ctl button{width:42px;height:42px;display:grid;place-items:center;border-radius:50%;box-shadow:inset 0 0 0 1px var(--line2);color:var(--soft);transition:color .2s,box-shadow .2s,background .2s}
+.tl__ctl button svg{width:18px;height:18px;fill:currentColor}
+.tl__ctl button.is-main{background:var(--acc);color:var(--ink);box-shadow:none}
+.tl__ctl button.is-main:hover{background:var(--fg);color:var(--ink);box-shadow:none}
 .tl__ctl button:hover{box-shadow:inset 0 0 0 1px var(--fg);color:var(--fg)}
 .tl__area{position:relative;margin-top:14px;cursor:pointer;touch-action:pan-y}
 .ruler{position:relative;height:22px;background:repeating-linear-gradient(90deg,var(--line2) 0 1px,transparent 1px var(--tick,40px)) bottom/100% 7px no-repeat}
@@ -198,7 +202,7 @@ img,video{display:block;max-width:100%}
           <div class="hero__cta rv"><a href="https://t.me/Shelmyr" target="_blank" rel="noopener" class="btn btn--acc">Написать в Telegram</a><a href="#work" class="btn btn--line">Все работы</a></div>
         </div>
         <div class="mon rv">
-          <video id="mon" muted playsinline preload="auto" poster="video/raremod.jpg" aria-label="Ролики из портфолио по очереди"></video>
+          <video id="mon" muted loop playsinline preload="auto" poster="video/raremod.jpg" aria-label="RARE MOD, имиджевый ролик"></video>
           <button type="button" class="mon__snd" id="monSnd" aria-pressed="false">Включить звук</button>
         </div>
       </div>
@@ -208,12 +212,12 @@ img,video{display:block;max-width:100%}
           <div class="tc tn" id="tc">00:00:00<small id="tcTotal"></small></div>
           <div class="tl__name" id="tlName"></div>
           <div class="tl__ctl">
-            <button type="button" id="prev" aria-label="Предыдущий ролик">Назад</button>
-            <button type="button" id="play">Пауза</button>
-            <button type="button" id="next" aria-label="Следующий ролик">Дальше</button>
+            <button type="button" id="prev" aria-label="Назад на 5 секунд"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 6v12L2.5 12zM21 6v12l-8.5-6z"/></svg></button>
+            <button type="button" id="play" class="is-main" aria-label="Пауза"></button>
+            <button type="button" id="next" aria-label="Вперёд на 5 секунд"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 6v12l8.5-6zM3 6v12l8.5-6z"/></svg></button>
           </div>
         </div>
-        <div class="tl__area" id="area" role="slider" tabindex="0" aria-label="Таймлайн роликов" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div class="tl__area" id="area" role="slider" tabindex="0" aria-label="Таймлайн ролика" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
           <div class="ruler" id="ruler"></div>
           <div class="track" id="track"></div>
           <div class="ph" id="ph"></div>
@@ -302,36 +306,36 @@ img,video{display:block;max-width:100%}
     cards.forEach(function(c){io.observe(c)});
   }
 
-  // monitor + timeline
+  // monitor + timeline: only RARE MOD
+  var TL=CLIPS.slice(0,1);
   var mon=$('#mon'), cur=0, playing=!reduce, seen=true;
   var track=$('#track'), ruler=$('#ruler'), ph=$('#ph'), area=$('#area');
-  CLIPS.forEach(function(c,i){
+  TL.forEach(function(c,i){
     var b=d.createElement('div'); b.className='clip'; b.style.backgroundImage='url('+c.poster+')';
     b.innerHTML='<b>'+c.name+'</b>'; track.appendChild(b); c.el=b;
   });
-  function total(){var t=0;CLIPS.forEach(function(c){t+=c.dur||20});return t}
-  function startOf(i){var t=0;for(var k=0;k<i;k++)t+=CLIPS[k].dur||20;return t}
+  function total(){var t=0;TL.forEach(function(c){t+=c.dur||20});return t}
+  function startOf(i){var t=0;for(var k=0;k<i;k++)t+=TL[k].dur||20;return t}
   function tc(s){s=Math.max(0,s);var m=Math.floor(s/60),x=Math.floor(s%60),f=Math.floor((s%1)*25);return pad(m)+':'+pad(x)+':'+pad(f)}
   function pad(n){return n<10?'0'+n:''+n}
   function buildTL(){
     var T=total();
-    CLIPS.forEach(function(c){c.el.style.flexGrow=c.dur||20});
-    var W=area.clientWidth||1000, step=[10,20,30,60,120].filter(function(x){return W*x/T>=52})[0]||120;
+    TL.forEach(function(c){c.el.style.flexGrow=c.dur||20});
+    var W=area.clientWidth||1000, step=[1,2,5,10,20,30,60,120].filter(function(x){return W*x/T>=52})[0]||120;
     ruler.style.setProperty('--tick',(W*(step/4)/T)+'px');
     ruler.innerHTML='';
     for(var s=0;s<T-step*.4;s+=step){var sp=d.createElement('span');sp.className='tn';sp.style.left=(s/T*100)+'%';sp.textContent=pad(Math.floor(s/60))+':'+pad(s%60);ruler.appendChild(sp)}
     $('#tcTotal').textContent='/ '+tc(T).slice(0,5);
   }
   function load(i,at){
-    cur=(i+CLIPS.length)%CLIPS.length;
-    var c=CLIPS[cur];
+    cur=(i+TL.length)%TL.length;
+    var c=TL[cur];
     mon.src=c.src; mon.poster=c.poster;
     mon.addEventListener('loadedmetadata',function h(){mon.removeEventListener('loadedmetadata',h);if(at)mon.currentTime=Math.min(at,(mon.duration||at)-.1);if(!c.dur&&isFinite(mon.duration)){c.dur=mon.duration;buildTL()}});
     if(playing&&seen){var p=mon.play();if(p&&p.catch)p.catch(function(){})}
-    CLIPS.forEach(function(x,k){x.el.classList.toggle('on',k===cur)});
+    TL.forEach(function(x,k){x.el.classList.toggle('on',k===cur)});
     $('#tlName').innerHTML=c.name+'<span>'+c.type+'</span>';
   }
-  mon.addEventListener('ended',function(){load(cur+1)});
   function frame(){
     var T=total(), g=startOf(cur)+(mon.currentTime||0), p=Math.min(1,g/T);
     ph.style.transform='translateX('+(p*area.clientWidth)+'px)';
@@ -341,17 +345,20 @@ img,video{display:block;max-width:100%}
   }
   function seekX(x){
     var r=area.getBoundingClientRect(), p=Math.max(0,Math.min(.999,(x-r.left)/r.width)), g=p*total();
-    for(var i=0;i<CLIPS.length;i++){var s=startOf(i),dd=CLIPS[i].dur||20;if(g<s+dd){if(i===cur){mon.currentTime=g-s}else load(i,g-s);return}}
+    for(var i=0;i<TL.length;i++){var s=startOf(i),dd=TL[i].dur||20;if(g<s+dd){if(i===cur){mon.currentTime=g-s}else load(i,g-s);return}}
   }
   var drag=false;
   area.addEventListener('pointerdown',function(e){drag=true;seekX(e.clientX)});
   addEventListener('pointermove',function(e){if(drag)seekX(e.clientX)});
   addEventListener('pointerup',function(){drag=false});
   area.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){e.preventDefault();mon.currentTime=Math.min((mon.duration||0)-.1,mon.currentTime+5)}else if(e.key==='ArrowLeft'){e.preventDefault();mon.currentTime=Math.max(0,mon.currentTime-5)}});
-  $('#prev').addEventListener('click',function(){load(cur-1)});
-  $('#next').addEventListener('click',function(){load(cur+1)});
+  function nudge(d){var D=mon.duration||0;if(!D)return;mon.currentTime=(mon.currentTime+d+D)%D}
+  $('#prev').addEventListener('click',function(){nudge(-5)});
+  $('#next').addEventListener('click',function(){nudge(5)});
+  var IPLAY='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15L19.5 12z"/></svg>', IPAUSE='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.5h4.5v15H6zM13.5 4.5H18v15h-4.5z"/></svg>';
+  function drawPlay(){pb.innerHTML=playing?IPAUSE:IPLAY;pb.setAttribute('aria-label',playing?'Пауза':'Смотреть')}
   var pb=$('#play');
-  function setPlay(on){playing=on;pb.textContent=on?'Пауза':'Смотреть';if(on&&seen){var p=mon.play();if(p&&p.catch)p.catch(function(){})}else mon.pause()}
+  function setPlay(on){playing=on;drawPlay();if(on&&seen){var p=mon.play();if(p&&p.catch)p.catch(function(){})}else mon.pause()}
   pb.addEventListener('click',function(){setPlay(!playing)});
   var ms=$('#monSnd');
   function setMonSound(on){mon.muted=!on;ms.setAttribute('aria-pressed',on?'true':'false');ms.textContent=on?'Выключить звук':'Включить звук'}
@@ -360,7 +367,7 @@ img,video{display:block;max-width:100%}
     new IntersectionObserver(function(es){seen=es[0].isIntersecting;if(seen&&playing){var p=mon.play();if(p&&p.catch)p.catch(function(){})}else mon.pause()},{threshold:.2}).observe($('.mon'));
   }
   addEventListener('resize',buildTL);
-  pb.textContent=playing?'Пауза':'Смотреть';
+  drawPlay();
   buildTL(); load(0); requestAnimationFrame(frame);
 
   // reveal
