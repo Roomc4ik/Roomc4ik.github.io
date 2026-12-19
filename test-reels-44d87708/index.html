@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Тестовое задание. Александр (Shelmy)</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="description" content="Тестовое задание на монтаж Reels и Shorts: три ролика, три варианта хука, десять идей.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Тестовое задание. Монтаж Reels и Shorts">
+<meta property="og:description" content="Монтаж Reels и Shorts. Александр (Shelmy), Telegram @shelmyr">
+<meta property="og:image" content="https://roomc4ik.github.io/test-reels-44d87708/r2.jpg">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%23FF4F2E%22/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@800;900&family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0A0A0A; --bg2:#141414; --bg3:#1C1C1C; --fg:#EDEDE8; --soft:#B4B4AE; --mute:#8A8A85; --line:#262626; --line2:#383838;
+  --acc:#FF4F2E; --ink:#0A0A0A; --pad:clamp(20px,4vw,56px);
+  --disp:'Sofia Sans Extra Condensed','Arial Narrow',sans-serif; --f:'Golos Text',system-ui,sans-serif; --mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--fg);font:400 16px/1.55 var(--f);overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+img,video{display:block;max-width:100%}
+.wrap{max-width:1440px;margin-inline:auto;padding-inline:var(--pad)}
+.tn{font-family:var(--mono);font-variant-numeric:tabular-nums}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;height:54px;padding:0 26px;font:600 15px/1 var(--f);white-space:nowrap;transition:background .2s,color .2s,box-shadow .2s}
+.btn--acc{background:var(--acc);color:var(--ink)}
+.btn--acc:hover{background:#FF7255}
+.btn--line{box-shadow:inset 0 0 0 1px var(--line2);color:var(--fg)}
+.btn--line:hover{box-shadow:inset 0 0 0 1px var(--fg)}
+.btn--sm{height:42px;padding:0 18px;font-size:14px}
+
+/* header */
+.hdr{position:sticky;top:0;z-index:40;background:rgba(10,10,10,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hdr__in{height:64px;display:flex;align-items:center;gap:28px}
+.logo{font:900 30px/1 var(--disp);letter-spacing:.04em;text-transform:uppercase;display:flex;align-items:baseline;gap:3px}
+.logo i{width:7px;height:7px;background:var(--acc);display:block}
+.hdr__tag{font:500 12px/1 var(--mono);color:var(--mute);text-transform:uppercase;letter-spacing:.06em}
+.nav{display:flex;gap:24px;margin-left:auto;font-size:14px}
+.nav a{color:var(--mute);transition:color .2s}
+.nav a:hover{color:var(--fg)}
+
+/* hero */
+.hero{padding-block:clamp(28px,4vw,56px) clamp(48px,6vw,88px);border-bottom:1px solid var(--line)}
+.hero__grid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(32px,5vw,80px);align-items:end}
+.who{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:var(--mute)}
+.who span+span::before{content:"/";margin-right:18px;color:var(--line2)}
+.hero__title{margin-top:clamp(14px,1.6vw,24px);font:900 clamp(64px,9.4vw,160px)/.84 var(--disp);text-transform:uppercase;letter-spacing:-.005em}
+.hero__title em{font-style:normal;color:var(--acc)}
+.hero__lead{margin-top:clamp(24px,2.6vw,40px);max-width:560px;font-size:clamp(16px,1.2vw,18px);color:var(--soft)}
+.hero__cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(36px,4vw,56px);border-top:1px solid var(--line2)}
+.stats div{padding:18px 16px 0 0}
+.stats div+div{padding-left:16px;border-left:1px solid var(--line)}
+.stats b{display:block;font:900 clamp(44px,4.6vw,72px)/.9 var(--disp);color:var(--fg)}
+.stats b em{font-style:normal;color:var(--acc)}
+.stats span{display:block;margin-top:8px;font-size:14px;color:var(--mute);line-height:1.35}
+.mon{position:relative;width:clamp(240px,21vw,320px);aspect-ratio:9/16;background:var(--bg2);overflow:hidden;cursor:pointer}
+.mon video{width:100%;height:100%;object-fit:cover}
+.mon__rec{position:absolute;left:12px;top:12px;display:flex;align-items:center;gap:8px;font:500 12px/1 var(--mono);color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+.mon__rec::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--acc);animation:blink 1.6s steps(2,end) infinite}
+@keyframes blink{50%{opacity:0}}
+
+/* sections */
+.sec{padding-block:clamp(64px,8vw,112px);border-bottom:1px solid var(--line)}
+.sec__head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 48px;align-items:end;margin-bottom:clamp(32px,4.4vw,60px)}
+.sec__no{display:block;font:500 13px/1 var(--mono);color:var(--acc);margin-bottom:14px;letter-spacing:.04em}
+.sec__title{font:800 clamp(52px,6.6vw,104px)/.88 var(--disp);text-transform:uppercase}
+.sec__title em{font-style:normal;color:var(--acc)}
+.sec__lead{color:var(--soft);font-size:clamp(16px,1.2vw,18px);max-width:560px}
+
+/* task */
+.task{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.2vw,16px)}
+.task a{position:relative;display:block;padding:28px 26px 30px;background:var(--bg2);transition:background .25s}
+.task a:hover{background:var(--bg3)}
+.task__k{font:500 12px/1 var(--mono);color:var(--mute);text-transform:uppercase;letter-spacing:.06em}
+.task h3{margin-top:18px;font:800 clamp(34px,3vw,48px)/.92 var(--disp);text-transform:uppercase}
+.task p{margin-top:14px;color:var(--soft);font-size:15px}
+.task__ok{position:absolute;right:22px;top:22px;width:30px;height:30px;border-radius:50%;background:var(--acc);display:grid;place-items:center}
+.task__ok svg{width:14px;height:14px;fill:none;stroke:var(--ink);stroke-width:3}
+
+/* players */
+.pl{position:relative;aspect-ratio:9/16;background:var(--bg2);overflow:hidden;cursor:pointer}
+.pl video{width:100%;height:100%;object-fit:cover}
+.pl__snd{position:absolute;left:12px;bottom:12px;height:34px;padding:0 13px;display:flex;align-items:center;gap:8px;background:rgba(10,10,10,.72);color:#fff;font-size:13px;font-weight:600;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:background .2s,color .2s}
+.pl__snd::before{content:"";width:0;height:0;border-left:8px solid currentColor;border-top:5px solid transparent;border-bottom:5px solid transparent}
+.pl.is-sound .pl__snd::before{width:8px;height:10px;border:0;border-left:3px solid currentColor;border-right:3px solid currentColor}
+.pl:hover .pl__snd,.pl.is-sound .pl__snd{background:var(--acc);color:var(--ink)}
+.pl__bar{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.12)}
+.pl__bar i{display:block;height:100%;width:0;background:var(--acc)}
+.pl:focus-visible{outline:2px solid var(--acc);outline-offset:4px}
+.pl__tag{position:absolute;left:12px;top:12px;padding:6px 9px;background:rgba(10,10,10,.72);font:500 11px/1 var(--mono);color:#fff;text-transform:uppercase;letter-spacing:.05em;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.pl__tag--acc{background:var(--acc);color:var(--ink)}
+
+/* before / after */
+.ba{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.3fr);gap:clamp(10px,1.2vw,16px);align-items:start}
+.ba__txt{padding-left:clamp(0px,2vw,24px)}
+.ba__txt ul{list-style:none;border-top:1px solid var(--line2)}
+.ba__txt li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;padding:16px 0;border-bottom:1px solid var(--line);color:var(--soft);font-size:15px}
+.ba__txt li b{font:500 13px/1.7 var(--mono);color:var(--acc)}
+.ba__txt li strong{color:var(--fg);font-weight:600}
+.ba__num{display:flex;gap:28px;margin-bottom:24px}
+.ba__num div b{display:block;font:900 clamp(48px,5vw,80px)/.9 var(--disp)}
+.ba__num div b em{font-style:normal;color:var(--acc)}
+.ba__num div span{font-size:13px;color:var(--mute)}
+.ba__arr{font:900 clamp(48px,5vw,80px)/.9 var(--disp);color:var(--line2)}
+
+/* reels */
+.reel{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(24px,4vw,72px);padding-block:clamp(28px,3vw,44px);border-top:1px solid var(--line)}
+.reel:first-child{border-top:0;padding-top:0}
+.reel__meta{display:flex;gap:12px;flex-wrap:wrap;font:500 12px/1 var(--mono);color:var(--mute);text-transform:uppercase;letter-spacing:.06em}
+.reel__meta span{padding:7px 10px;box-shadow:inset 0 0 0 1px var(--line2)}
+.reel__meta span.acc{background:var(--acc);color:var(--ink);box-shadow:none}
+.reel h3{margin-top:18px;font:900 clamp(48px,5.4vw,88px)/.86 var(--disp);text-transform:uppercase}
+.reel__hook{margin-top:18px;display:inline-flex;flex-direction:column;gap:2px;padding:14px 18px;background:var(--bg2);border-left:3px solid var(--acc)}
+.reel__hook small{font:500 11px/1.4 var(--mono);color:var(--mute);text-transform:uppercase;letter-spacing:.06em}
+.reel__hook b{font:800 26px/1.05 var(--disp);text-transform:uppercase}
+.reel__hook b i{font-style:normal;color:var(--soft);font:500 16px/1.3 var(--f);text-transform:none;display:block;margin-top:2px}
+.reel__p{margin-top:20px;max-width:620px;color:var(--soft);font-size:17px}
+.reel__goal{margin-top:14px;font-size:15px;color:var(--fg)}
+.reel__goal b{color:var(--acc);font-weight:600}
+.beats{list-style:none;margin-top:28px;border-top:1px solid var(--line2);max-width:680px}
+.beats li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;padding:13px 0;border-bottom:1px solid var(--line);font-size:15px;color:var(--soft);cursor:pointer;transition:color .2s,padding .25s}
+.beats li:hover{color:var(--fg);padding-left:6px}
+.beats li b{font:500 14px/1.6 var(--mono);color:var(--fg)}
+.beats li:hover b{color:var(--acc)}
+
+/* hooks */
+.hooks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,2.6vw,40px) clamp(10px,1.2vw,16px)}
+.hk__cap{margin-top:18px}
+.hk__type{font:500 12px/1 var(--mono);color:var(--acc);text-transform:uppercase;letter-spacing:.06em}
+.hk__cap h3{margin-top:10px;font:900 clamp(32px,2.8vw,44px)/.9 var(--disp);text-transform:uppercase}
+.hk__cap h3 i{display:block;font:500 16px/1.3 var(--f);text-transform:none;color:var(--soft);margin-top:6px;font-style:normal}
+.hk__cap p{margin-top:14px;color:var(--soft);font-size:15px}
+.flow{margin-top:clamp(32px,3.4vw,48px);display:grid;grid-template-columns:auto minmax(0,1fr);gap:0;border:1px solid var(--line2)}
+.flow__k{padding:18px 22px;border-right:1px solid var(--line2);font:500 12px/1.5 var(--mono);color:var(--mute);text-transform:uppercase;letter-spacing:.06em;display:flex;align-items:center}
+.flow__row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.flow__row div{padding:18px 20px;font-size:15px;color:var(--soft)}
+.flow__row div+div{border-left:1px solid var(--line)}
+.flow__row div b{display:block;font:800 22px/1 var(--disp);text-transform:uppercase;color:var(--fg);margin-bottom:6px}
+.flow__row div.acc{background:var(--acc);color:var(--ink)}
+.flow__row div.acc b{color:var(--ink)}
+.test{margin-top:18px;color:var(--mute);font-size:15px;max-width:760px}
+.test b{color:var(--fg);font-weight:600}
+
+/* how */
+.how{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line2);border-left:1px solid var(--line)}
+.how li{list-style:none;padding:26px 24px 30px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);transition:background .25s}
+.how li:hover{background:var(--bg2)}
+.how li b{font:500 12px/1 var(--mono);color:var(--acc)}
+.how h3{margin-top:16px;font:800 clamp(26px,2.2vw,34px)/.95 var(--disp);text-transform:uppercase}
+.how p{margin-top:12px;font-size:15px;color:var(--soft)}
+
+/* ideas */
+.ideas{list-style:none;border-top:1px solid var(--line)}
+.ideas li{display:grid;grid-template-columns:56px minmax(0,1.1fr) minmax(0,1.2fr) minmax(0,1fr);gap:8px 32px;align-items:baseline;padding:24px 0;border-bottom:1px solid var(--line);transition:padding .3s}
+.ideas li:hover{padding-left:10px}
+.ideas .n{font:500 14px/1 var(--mono);color:var(--mute)}
+.ideas h3{font:800 clamp(28px,2.6vw,40px)/.95 var(--disp);text-transform:uppercase;transition:color .25s}
+.ideas h3 small{display:block;margin-top:6px;font:500 12px/1.3 var(--mono);color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
+.ideas li:hover h3{color:var(--acc)}
+.ideas .hk{color:var(--fg);font-size:15px}
+.ideas .hk span{display:block;font:500 11px/1.6 var(--mono);color:var(--mute);text-transform:uppercase;letter-spacing:.06em}
+.ideas .why{color:var(--soft);font-size:15px}
+.ideas li.top .n{color:var(--acc)}
+.first{margin-top:clamp(28px,3vw,44px);display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px 32px;align-items:baseline;padding:24px 26px;background:var(--bg2)}
+.first b{font:800 26px/1 var(--disp);text-transform:uppercase;color:var(--acc)}
+.first p{color:var(--soft);font-size:15px}
+
+/* time */
+.time{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(32px,5vw,80px);align-items:start}
+.time__big{font:900 clamp(120px,16vw,260px)/.8 var(--disp);letter-spacing:-.01em}
+.time__big em{font-style:normal;color:var(--acc);font-size:.45em;margin-left:.1em}
+.time__bar{display:flex;height:14px;margin-top:28px;gap:3px}
+.time__bar i{display:block;background:var(--line2)}
+.time__bar i.acc{background:var(--acc)}
+.time__legend{display:flex;gap:20px;flex-wrap:wrap;margin-top:12px;font-size:13px;color:var(--mute)}
+.time__legend span::before{content:"";display:inline-block;width:10px;height:10px;margin-right:8px;background:var(--line2);vertical-align:-1px}
+.time__legend span.acc::before{background:var(--acc)}
+.time ul{list-style:none;border-top:1px solid var(--line2)}
+.time li{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid var(--line);font-size:15px;color:var(--soft)}
+.time li b{font:500 14px/1.6 var(--mono);color:var(--fg)}
+.note{margin-top:24px;padding:18px 22px;box-shadow:inset 0 0 0 1px var(--line2);color:var(--soft);font-size:15px}
+.note b{color:var(--fg);font-weight:600}
+
+/* contact */
+.cta{padding-block:clamp(72px,9vw,136px)}
+.cta__st{display:inline-flex;align-items:center;gap:10px;font-size:14px;color:var(--mute)}
+.cta__st::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--acc)}
+.cta__title{margin-top:20px;font:900 clamp(72px,11vw,184px)/.82 var(--disp);text-transform:uppercase}
+.cta__title em{font-style:normal;color:var(--acc)}
+.cta__row{margin-top:clamp(32px,4vw,52px);padding-top:24px;border-top:1px solid var(--line2);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:center}
+.cta__row p{max-width:600px;color:var(--soft);font-size:clamp(16px,1.2vw,18px)}
+.cta__btns{display:flex;gap:12px;flex-wrap:wrap}
+.src{margin-top:40px;font-size:12px;line-height:1.7;color:var(--mute);overflow-wrap:anywhere}
+.src summary{cursor:pointer}
+.src a{text-decoration:underline}
+.ftr{color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+.ftr .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-block:24px}
+.ftr a:hover{color:var(--fg)}
+
+.js .rv{opacity:0;transform:translateY(24px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}.mon__rec::before{animation:none}}
+
+@media (max-width:1100px){
+  .nav{display:none}
+  .hdr .btn{margin-left:auto}
+  .how{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ba{grid-template-columns:repeat(2,minmax(0,320px))}
+  .ba__txt{grid-column:1/-1;padding-left:0;margin-top:16px}
+  .ideas li{grid-template-columns:44px minmax(0,1fr) minmax(0,1fr)}
+  .ideas .why{grid-column:2/-1}
+}
+@media (max-width:860px){
+  .sec__head{grid-template-columns:1fr}
+  .task{grid-template-columns:1fr}
+  .reel{grid-template-columns:minmax(0,1fr)}
+  .reel .pl{max-width:380px}
+  .hooks{grid-template-columns:1fr 1fr}
+  .flow{grid-template-columns:1fr}
+  .flow__k{border-right:0;border-bottom:1px solid var(--line2)}
+  .flow__row{grid-template-columns:1fr 1fr}
+  .flow__row div:nth-child(3){border-left:0}
+  .flow__row div:nth-child(n+3){border-top:1px solid var(--line)}
+  .time{grid-template-columns:1fr}
+  .cta__row{grid-template-columns:1fr}
+}
+@media (max-width:720px){
+  .hdr__in{height:58px;gap:14px}
+  .hdr__tag{display:none}
+  .hero__grid{grid-template-columns:1fr;align-items:start}
+  .hero__title{font-size:clamp(56px,17vw,100px)}
+  .hero__cta .btn{flex:1 1 auto;padding:0 16px}
+  .mon{width:100%;max-width:420px}
+  .stats{grid-template-columns:1fr 1fr}
+  .stats div:nth-child(3){padding-left:0;border-left:0}
+  .stats div:nth-child(n+3){border-top:1px solid var(--line);margin-top:18px}
+  .hooks{grid-template-columns:1fr}
+  .hooks .pl{max-width:380px}
+  .how{grid-template-columns:1fr}
+  .ideas li{grid-template-columns:36px minmax(0,1fr)}
+  .ideas .hk,.ideas .why{grid-column:2/-1}
+  .first{grid-template-columns:1fr}
+  .time li{grid-template-columns:90px minmax(0,1fr)}
+  .cta__title{font-size:clamp(56px,16vw,100px)}
+  .ftr .wrap{flex-direction:column}
+}
+</style>
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+  (function (m, e, t, r, i, k, a) {
+    m[i] = m[i] || function () { (m[i].a = m[i].a || []).push(arguments) };
+    m[i].l = 1 * new Date();
+    for (var j = 0; j < document.scripts.length; j++) { if (document.scripts[j].src === r) { return; } }
+    k = e.createElement(t), a = e.getElementsByTagName(t)[0], k.async = 1, k.src = r, a.parentNode.insertBefore(k, a)
+  })(window, document, 'script', 'https://mc.yandex.ru/metrika/tag.js?id=113674282', 'ym');
+  ym(113674282, 'init', { ssr: true, webvisor: true, clickmap: true, referrer: document.referrer, url: location.href, accurateTrackBounce: true, trackLinks: true });
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/113674282" style="position:absolute; left:-9999px;" alt=""></div></noscript>
+<!-- /Yandex.Metrika counter -->
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+
+<header class="hdr">
+  <div class="wrap hdr__in">
+    <a href="#top" class="logo">Shelmy<i></i></a>
+    <span class="hdr__tag">Тестовое / Reels и Shorts</span>
+    <nav class="nav">
+      <a href="#task">Задание</a>
+      <a href="#reels">3 ролика</a>
+      <a href="#hooks">3 хука</a>
+      <a href="#how">Как сделано</a>
+      <a href="#ideas">Идеи</a>
+    </nav>
+    <a href="https://t.me/shelmyr" target="_blank" rel="noopener" class="btn btn--acc btn--sm">Telegram</a>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <div class="wrap">
+    <div class="hero__grid">
+      <div>
+        <div class="who rv"><span>Монтаж Reels и Shorts</span><span>3 ролика и 3 хука</span><span>Александр, Shelmy</span></div>
+        <h1 class="hero__title rv">Тестовое<br><em>задание</em></h1>
+        <p class="hero__lead rv">Взял папку 4: креатор рассказывает про термозащиту для волос перед Новым годом. Из 7 минут сырой речи с паузами и дублями собрал три разных ролика и три варианта начала для одного фрагмента. Ниже всё по порядку: что сделал, зачем и как.</p>
+        <div class="hero__cta rv"><a href="#reels" class="btn btn--acc">Смотреть ролики</a><a href="#hooks" class="btn btn--line">Сравнить хуки</a></div>
+      </div>
+      <div class="mon rv" data-pl>
+        <video muted autoplay loop playsinline preload="auto" poster="r2.jpg" src="r2.mp4" aria-label="Ролик 2, история с пиком"></video>
+        <span class="mon__rec">Ролик 2 / 0:34</span>
+        <span class="pl__snd">Со звуком</span>
+        <span class="pl__bar"><i></i></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="task">
+  <div class="wrap">
+    <div class="sec__head">
+      <div><span class="sec__no">01 / Задание</span><h2 class="sec__title rv">Что нужно<br>было <em>сделать</em></h2></div>
+      <p class="sec__lead rv">Работодатель смотрит на разнообразие, сильные моменты, хуки и удержание. Под каждый пункт ниже есть отдельный блок.</p>
+    </div>
+    <div class="task">
+      <a href="#reels" class="rv"><span class="task__ok"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span><span class="task__k">Пункт 1</span><h3>3 разных ролика 15-60 сек</h3><p>Отзыв, история с пиком и короткий совет. Разная подача, длина, ритм и цель у каждого.</p></a>
+      <a href="#hooks" class="rv"><span class="task__ok"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span><span class="task__k">Пункт 2</span><h3>1 фрагмент в 3 хуках</h3><p>Середина одинаковая, меняются первые секунды: вопрос, обещание и пик в начале.</p></a>
+      <a href="#ideas" class="rv"><span class="task__ok"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span><span class="task__k">Пункт 3</span><h3>Идеи и время</h3><p>10 идей роликов с таймкодами исходника и хуками. Время работы честно в конце страницы.</p></a>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="source">
+  <div class="wrap">
+    <div class="sec__head">
+      <div><span class="sec__no">02 / Исходник</span><h2 class="sec__title rv">Было <em>и</em><br>стало</h2></div>
+      <p class="sec__lead rv">Почему папка 4: в ней цельная живая речь со сценарием. Есть вопрос к зрителю, перечисление, правило, эмоциональный пик и отзыв на продукт. Из такого материала можно собрать совсем разные подачи.</p>
+    </div>
+    <div class="ba">
+      <div class="rv">
+        <div class="pl" data-pl><video src="raw.mp4" poster="raw.jpg" muted loop playsinline preload="none"></video><span class="pl__tag">До / исходник C3850</span><span class="pl__snd">Звук</span><span class="pl__bar"><i></i></span></div>
+      </div>
+      <div class="rv">
+        <div class="pl" data-pl data-start="3.1"><video src="r3.mp4" poster="r3.jpg" muted loop playsinline preload="none"></video><span class="pl__tag pl__tag--acc">После / ролик 3</span><span class="pl__snd">Звук</span><span class="pl__bar"><i></i></span></div>
+      </div>
+      <div class="ba__txt rv">
+        <div class="ba__num"><div><b>18 с</b><span>в исходнике</span></div><div class="ba__arr">→</div><div><b><em>11 с</em></b><span>в ролике</span></div></div>
+        <ul>
+          <li><b>01</b><span><strong>Паузы и вдохи вырезаны.</strong> Фраза про солому идёт без провалов, смысл тот же.</span></li>
+          <li><b>02</b><span><strong>Смена плана на склейках.</strong> Общий и крупный чередуются, поэтому склейка читается как акцент, а не как прыжок.</span></li>
+          <li><b>03</b><span><strong>Субтитры цельными фразами.</strong> Например, 1 января и я к плойке не разрываются между экранами.</span></li>
+          <li><b>04</b><span><strong>Картинка по смыслу.</strong> На слове солома выскакивает стог сена.</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="reels">
+  <div class="wrap">
+    <div class="sec__head">
+      <div><span class="sec__no">03 / Три ролика</span><h2 class="sec__title rv">Три подачи<br>одной <em>темы</em></h2></div>
+      <p class="sec__lead rv">Один спикер и один сценарий, но три разные задачи: вызвать доверие, удержать до пика и собрать комментарии. Нажмите на ролик, чтобы включить звук. Нажмите на строку таймкода, чтобы перейти к моменту.</p>
+    </div>
+
+    <article class="reel">
+      <div class="rv"><div class="pl" data-pl><video src="r1.mp4" poster="r1.jpg" muted loop playsinline preload="none"></video><span class="pl__snd">Звук</span><span class="pl__bar"><i></i></span></div></div>
+      <div>
+        <div class="reel__meta rv"><span class="acc">Ролик 1</span><span>0:34</span><span>Отзыв</span></div>
+        <h3 class="rv">Честный отзыв</h3>
+        <div class="reel__hook rv"><small>Хук на экране</small><b>Честный отзыв<i>на термозащиту</i></b></div>
+        <p class="reel__p rv">Разбор продукта по возражениям: не склеивает пряди, не делает сосульки, даёт блеск. Название специально не звучит, и это интрига: вопрос какая именно уводит зрителя писать в комментарии.</p>
+        <p class="reel__goal rv"><b>Цель:</b> доверие к совету и комментарии под роликом.</p>
+        <ul class="beats rv">
+          <li data-t="0"><b>0:00</b>Хук заголовком и главный плюс: не склеивает пряди</li>
+          <li data-t="10.2"><b>0:10</b>Интрига: не скажу какая, спросите в комментариях</li>
+          <li data-t="18.1"><b>0:18</b>Результат: не превращает волосы в сосульки</li>
+          <li data-t="23.2"><b>0:23</b>Бонус: ещё и блеск добавляется</li>
+          <li data-t="25.4"><b>0:25</b>Можно крутить хоть каждый день</li>
+          <li data-t="30.5"><b>0:30</b>Финал: не забывайте защищать длину</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="reel">
+      <div class="rv"><div class="pl" data-pl><video src="r2.mp4" poster="r2.jpg" muted loop playsinline preload="none"></video><span class="pl__snd">Звук</span><span class="pl__bar"><i></i></span></div></div>
+      <div>
+        <div class="reel__meta rv"><span class="acc">Ролик 2</span><span>0:34</span><span>История</span></div>
+        <h3 class="rv">История с пиком</h3>
+        <div class="reel__hook rv"><small>Хук на экране</small><b>Во все тяжкие<i>перед Новым годом</i></b></div>
+        <p class="reel__p rv">Начало в чёрно-белом: хаос с причёсками, каждый вариант со счётчиком 1, 2, 3. Цвет возвращается вместе с фразой про одно правило, а в конце бьёт пик на слове солома.</p>
+        <p class="reel__goal rv"><b>Цель:</b> досмотр до конца ради развязки.</p>
+        <ul class="beats rv">
+          <li data-t="0"><b>0:00</b>Вопрос в ч/б: кто уже пошёл во все тяжкие?</li>
+          <li data-t="5.3"><b>0:05</b>Перечисление со счётчиком: кудри, выпрямить, начёс, гофре</li>
+          <li data-t="15.9"><b>0:16</b>Цвет возвращается: у меня есть одно правило</li>
+          <li data-t="22.5"><b>0:23</b>Пик: 1 января вместо причёски будет солома</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="reel">
+      <div class="rv"><div class="pl" data-pl><video src="r3.mp4" poster="r3.jpg" muted loop playsinline preload="none"></video><span class="pl__snd">Звук</span><span class="pl__bar"><i></i></span></div></div>
+      <div>
+        <div class="reel__meta rv"><span class="acc">Ролик 3</span><span>0:23</span><span>Совет</span></div>
+        <h3 class="rv">Совет и вопрос</h3>
+        <div class="reel__hook rv"><small>Хук на экране</small><b>Плойка без защиты<i>= солома</i></b></div>
+        <p class="reel__p rv">Самый короткий и прямой. Сразу последствие, потом одно действие, в конце вопрос зрителям про причёску на новогоднюю ночь.</p>
+        <p class="reel__goal rv"><b>Цель:</b> сохранения и комментарии, повторный просмотр за счёт длины.</p>
+        <ul class="beats rv">
+          <li data-t="0"><b>0:00</b>Хук: без термозащиты я к плойке не подхожу</li>
+          <li data-t="3.1"><b>0:03</b>Иначе 1 января будет солома</li>
+          <li data-t="14.2"><b>0:14</b>Не забывайте защищать длину</li>
+          <li data-t="17.2"><b>0:17</b>Вопрос: какую причёску будете делать на Новый год?</li>
+        </ul>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="sec" id="hooks">
+  <div class="wrap">
+    <div class="sec__head">
+      <div><span class="sec__no">04 / Три хука</span><h2 class="sec__title rv">Один фрагмент,<br>три <em>начала</em></h2></div>
+      <p class="sec__lead rv">Совет про термозащиту одинаковый во всех трёх версиях. Меняются только первые секунды и текст на экране, поэтому разница в удержании покажет, какой заход работает лучше.</p>
+    </div>
+    <div class="hooks">
+      <div class="rv">
+        <div class="pl" data-pl><video src="ha.mp4" poster="ha.jpg" muted loop playsinline preload="none"></video><span class="pl__tag pl__tag--acc">Хук A</span><span class="pl__snd">Звук</span><span class="pl__bar"><i></i></span></div>
+        <div class="hk__cap"><span class="hk__type">Вопрос-провокация / 0:23</span><h3>Кто уже пошёл<i>во все тяжкие?</i></h3><p>Цепляет узнаванием: зритель мысленно отвечает про себя и остаётся. Начало в ч/б, цвет приходит вместе с решением.</p></div>
+      </div>
+      <div class="rv">
+        <div class="pl" data-pl><video src="hb.mp4" poster="hb.jpg" muted loop playsinline preload="none"></video><span class="pl__tag pl__tag--acc">Хук B</span><span class="pl__snd">Звук</span><span class="pl__bar"><i></i></span></div>
+        <div class="hk__cap"><span class="hk__type">Обещание пользы / 0:21</span><h3>Одно правило<i>для волос на Новый год</i></h3><p>Даёт понятную награду за досмотр: одно правило, и сразу ясно, о чём ролик. Самый спокойный и полезный заход.</p></div>
+      </div>
+      <div class="rv">
+        <div class="pl" data-pl><video src="hc.mp4" poster="hc.jpg" muted loop playsinline preload="none"></video><span class="pl__tag pl__tag--acc">Хук C</span><span class="pl__snd">Звук</span><span class="pl__bar"><i></i></span></div>
+        <div class="hk__cap"><span class="hk__type">Пик в начало / 0:22</span><h3>1 января<i>без термозащиты</i></h3><p>Последствие показано первым, в ч/б: будет солома. Дальше ролик объясняет, как этого избежать. Работает на любопытстве: а почему так?</p></div>
+      </div>
+    </div>
+    <div class="flow rv">
+      <div class="flow__k">Общая часть</div>
+      <div class="flow__row">
+        <div class="acc"><b>Хук</b>A, B или C, первые 3-5 сек</div>
+        <div><b>Правило</b>без термозащиты к плойке не подхожу</div>
+        <div><b>Пик</b>1 января вместо причёски солома</div>
+        <div><b>Финал</b>не забывайте защищать длину</div>
+      </div>
+    </div>
+    <p class="test rv"><b>Как бы я тестировал:</b> выложить три версии в одно время на похожую аудиторию и сравнить удержание на 3 секунде и досмотр. Победивший заход взять как шаблон для следующих роликов креатора.</p>
+  </div>
+</section>
+
+<section class="sec" id="how">
+  <div class="wrap">
+    <div class="sec__head">
+      <div><span class="sec__no">05 / Как сделано</span><h2 class="sec__title rv">Решения<br>в <em>монтаже</em></h2></div>
+      <p class="sec__lead rv">Ориентир по стилю: свежие ролики в нише, где заголовок держит первые секунды, а дальше картинка и речь идут плотно, без пустых мест.</p>
+    </div>
+    <ul class="how">
+      <li class="rv"><b>01</b><h3>Хук заголовком</h3><p>Крупная строка сверху, слова появляются по одному в такт речи, под ней короткая подпись. Пока идёт заголовок, субтитров нет, чтобы не спорили.</p></li>
+      <li class="rv"><b>02</b><h3>Текст не на лице</h3><p>Субтитры стоят в двух местах: над головой или под подбородком, по тому, где в кадре больше воздуха. Внутри сцены не прыгают.</p></li>
+      <li class="rv"><b>03</b><h3>Цельные фразы</h3><p>По 1-3 слова, но смысловые пары не рвутся: предлог не висит в конце строки, дата и число идут вместе. Ключевое слово выделено цветом.</p></li>
+      <li class="rv"><b>04</b><h3>Плотный ритм</h3><p>Паузы и дубли вырезаны. На склейках меняется план, общий и крупный, вместо плавающих зумов.</p></li>
+      <li class="rv"><b>05</b><h3>Картинки по смыслу</h3><p>На словах солома, сосульки, утюжок, плойка сверху выскакивает фото с лёгким отскоком. Лицо не перекрывают.</p></li>
+      <li class="rv"><b>06</b><h3>Переходы на смене темы</h3><p>Засветы и прожиг плёнки только там, где меняется мысль. Звук перехода еле слышен, чтобы не пугать.</p></li>
+      <li class="rv"><b>07</b><h3>Фанк под голос</h3><p>У каждого ролика свой энергичный трек. Музыка тихая и проседает, когда говорит спикер.</p></li>
+      <li class="rv"><b>08</b><h3>Чистый звук</h3><p>Громкость выровнена до стандарта площадок, около -14 LUFS. Шум микрофона мягко убран в паузах, голос не пережат.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec" id="ideas">
+  <div class="wrap">
+    <div class="sec__head">
+      <div><span class="sec__no">06 / Идеи</span><h2 class="sec__title rv">Ещё 10 роликов<br>из этого <em>материала</em></h2></div>
+      <p class="sec__lead rv">Таймкоды даны по исходным клипам C3848-C3853. Каждая идея уже с хуком и объяснением, почему она сработает.</p>
+    </div>
+    <ul class="ideas">
+      <li class="rv top"><span class="n">01</span><h3>Список-перебор<small>12-15 сек / C3848, 63-97 с</small></h3><p class="hk"><span>Хук</span>Счётчик на экране: Причёска №1 ... №4 за один вечер</p><p class="why">Четыре быстрые смены подряд, зритель узнаёт себя и досматривает до конца списка.</p></li>
+      <li class="rv"><span class="n">02</span><h3>Мем-лупа<small>6-8 сек / C3848, 107-111 с</small></h3><p class="hk"><span>Хук</span>Сразу фраза Издеваемся над волосами как можем, в ч/б</p><p class="why">Короткий ролик досматривают целиком, зацикливание поднимает удержание, подруги репостят.</p></li>
+      <li class="rv top"><span class="n">03</span><h3>Интрига в комменты<small>18-22 сек / C3853, 12-30 с</small></h3><p class="hk"><span>Хук</span>С какой термозащитой у меня был плохой опыт? Не скажу</p><p class="why">Автор сам просит писать в комментарии, любопытство даёт ответы, а ролики с обсуждением площадки показывают охотнее.</p></li>
+      <li class="rv"><span class="n">04</span><h3>Доказательство<small>12-15 сек / C3853, 4-11 и 39-50 с</small></h3><p class="hk"><span>Хук</span>Склеивает пряди? У меня нет, на кадре с флаконом</p><p class="why">Два главных возражения к термозащите закрыты за 12 секунд.</p></li>
+      <li class="rv"><span class="n">05</span><h3>Блеск<small>8-10 сек / C3853, 57-63 с</small></h3><p class="hk"><span>Хук</span>Медленный наезд на волосы и надпись Бонус</p><p class="why">Результат виден глазами, а не только словами. Хорош для сохранений.</p></li>
+      <li class="rv"><span class="n">06</span><h3>Вопрос-ответ<small>10 сек / C3853, 73-80 с</small></h3><p class="hk"><span>Хук</span>Плойку можно каждый день?</p><p class="why">Такой вопрос люди сами ищут в поиске. Ответ короткий, повторный просмотр обеспечен.</p></li>
+      <li class="rv top"><span class="n">07</span><h3>Опрос подписчикам<small>10-12 сек / C3853, 138-147 с</small></h3><p class="hk"><span>Хук</span>Какая причёска на НГ? Варианты списком</p><p class="why">Чистый ролик на вовлечение, пока сезон. Под него удобно собирать комментарии.</p></li>
+      <li class="rv"><span class="n">08</span><h3>Правило<small>7-9 сек / C3849, 5.6-13 с</small></h3><p class="hk"><span>Хук</span>Одно слово ПРАВИЛО на весь экран и сразу голос</p><p class="why">Короткая цитата, которую хочется переслать. Подходит как закреплённое видео.</p></li>
+      <li class="rv"><span class="n">09</span><h3>Солома или блеск<small>10 сек / C3850 и C3853</small></h3><p class="hk"><span>Хук</span>Первая половина про солому в ч/б, на блеске цвет</p><p class="why">Контраст до и после без отдельной съёмки, понятен даже без звука.</p></li>
+      <li class="rv"><span class="n">10</span><h3>Дубли<small>12-15 сек / C3848, 33-49 с</small></h3><p class="hk"><span>Хук</span>Счётчик Дубль 1, 2, 3, 4 в углу</p><p class="why">Живое закулисье: автор честно мучается с одной фразой. Такое хорошо подписывает на аккаунт.</p></li>
+    </ul>
+    <div class="first rv"><b>Взял бы первыми</b><p>03 и 07 в одну неделю: оба просят писать в комментарии. 01 как самый быстрый по ритму ролик для охвата.</p></div>
+  </div>
+</section>
+
+<section class="sec" id="time">
+  <div class="wrap">
+    <div class="sec__head">
+      <div><span class="sec__no">07 / Время</span><h2 class="sec__title rv">Сколько <em>заняло</em></h2></div>
+      <p class="sec__lead rv">Честно, по факту. Первая версия была готова примерно за час, остальное время ушло на то, чтобы довести детали до чистого результата.</p>
+    </div>
+    <div class="time">
+      <div class="rv">
+        <div class="time__big">~3<em>часа</em></div>
+        <div class="time__bar"><i class="acc" style="flex:1"></i><i style="flex:2"></i></div>
+        <div class="time__legend"><span class="acc">первая версия, ~1 ч</span><span>доработка, ~2 ч</span></div>
+      </div>
+      <div class="rv">
+        <ul>
+          <li><b>~1 ч</b>Просмотр папок и исходников, выбор моментов, сборка шести роликов, тексты</li>
+          <li><b>~2 ч</b>Доводка: заголовки хуков, положение и разбивка субтитров, картинки по смыслу, переходы, подбор музыки, чистка звука и финальные рендеры</li>
+        </ul>
+        <p class="note"><b>Про водяной знак.</b> На роликах стоит небольшой знак @shelmyr. Версии без знака готовы и отправлю их после обсуждения сотрудничества.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <span class="cta__st rv">Готов взять задачи</span>
+    <h2 class="cta__title rv">Давайте<br><em>работать</em></h2>
+    <div class="cta__row rv">
+      <p>Буду рад обратной связи по стилю и ритму. Если такой подход вам близок, могу сразу взять рабочие ролики и подстроиться под ваш формат.</p>
+      <div class="cta__btns"><a href="https://t.me/shelmyr" target="_blank" rel="noopener" class="btn btn--acc">Telegram @shelmyr</a><a href="https://roomc4ik.github.io/reels" target="_blank" rel="noopener" class="btn btn--line">Другие работы</a></div>
+    </div>
+    <details class="src">
+      <summary>Источники картинок и музыки</summary>
+      <p>Фото: Wikimedia Commons, автор указан на странице файла.
+        <a href="https://commons.wikimedia.org/wiki/File:Woman_Using_Hair_Straighteners_01.jpg" target="_blank" rel="noopener">Woman Using Hair Straighteners 01</a> (geehairimages, CC BY 2.0);
+        <a href="https://commons.wikimedia.org/wiki/File:Hair_being_straightened_with_a_flat_iron_(01).jpg" target="_blank" rel="noopener">Hair being straightened with a flat iron (01)</a> (CC BY-SA 4.0);
+        <a href="https://commons.wikimedia.org/wiki/File:2013.040.071_Electric_Curling_Tongs_(10458435515).jpg" target="_blank" rel="noopener">Electric Curling Tongs</a> (CC BY 2.0);
+        <a href="https://commons.wikimedia.org/wiki/File:2014-365-80_The_Subtle_Texture_of_Ice_and_Light_(13333636123).jpg" target="_blank" rel="noopener">The Subtle Texture of Ice and Light</a> (CC0);
+        <a href="https://commons.wikimedia.org/wiki/File:28_October_2011_Hay_(136957011).jpeg" target="_blank" rel="noopener">28 October 2011 Hay</a> (CC BY 3.0).<br>
+        Музыка: Mixkit, Free License. Simon Says, Year 2001, Five, Funkee Monkeee, Gimme that Groove!, Midnight Funk.<br>
+        Исходные видео предоставлены работодателем для тестового задания.</p>
+    </details>
+  </div>
+</section>
+
+</main>
+
+<footer class="ftr"><div class="wrap"><span>Александр, Shelmy. Монтаж Reels и Shorts</span><a href="https://t.me/shelmyr" target="_blank" rel="noopener">t.me/shelmyr</a></div></footer>
+
+<script>
+(function(){
+  var pls=[].slice.call(document.querySelectorAll('[data-pl]'));
+  function tryPlay(v){var p=v.play();if(p&&p.catch)p.catch(function(){})}
+  function muteAll(except){pls.forEach(function(p){if(p===except)return;var v=p.querySelector('video');v.muted=true;p.classList.remove('is-sound');var s=p.querySelector('.pl__snd');if(s)s.textContent=p.classList.contains('mon')?'Со звуком':'Звук'})}
+  function sound(p,from){
+    var v=p.querySelector('video');muteAll(p);
+    if(from!=null){v.currentTime=from}
+    v.muted=false;p.classList.add('is-sound');var s=p.querySelector('.pl__snd');if(s)s.textContent='Звук вкл';tryPlay(v);
+  }
+  pls.forEach(function(p){
+    var v=p.querySelector('video'), bar=p.querySelector('.pl__bar i');
+    p.tabIndex=0;p.setAttribute('role','button');p.setAttribute('aria-label','Включить или выключить звук');
+    function toggle(){
+      if(v.muted){sound(p,p.dataset.start!=null?+p.dataset.start:0)}
+      else{v.muted=true;p.classList.remove('is-sound');var s=p.querySelector('.pl__snd');if(s)s.textContent='Звук'}
+    }
+    p.addEventListener('click',toggle);
+    p.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle()}});
+    if(bar)v.addEventListener('timeupdate',function(){if(v.duration)bar.style.width=(v.currentTime/v.duration*100)+'%'});
+    if(p.dataset.start)v.addEventListener('loadedmetadata',function(){if(v.muted&&v.currentTime<.1)v.currentTime=+p.dataset.start},{once:true});
+  });
+  // играть только видимые ролики
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target.querySelector('video');if(e.isIntersecting){if(v.preload==='none')v.preload='auto';tryPlay(v)}else{v.pause()}})},{threshold:.35});
+    pls.forEach(function(p){io.observe(p)});
+  }else{pls.forEach(function(p){tryPlay(p.querySelector('video'))})}
+  // таймкоды: прыжок к моменту со звуком
+  [].forEach.call(document.querySelectorAll('.reel'),function(r){
+    var p=r.querySelector('[data-pl]');
+    [].forEach.call(r.querySelectorAll('.beats li'),function(li){li.addEventListener('click',function(){sound(p,+li.dataset.t);p.scrollIntoView({behavior:'smooth',block:'center'})})});
+  });
+  // появление блоков
+  var rv=[].slice.call(document.querySelectorAll('.rv'));
+  if('IntersectionObserver' in window){
+    var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');o.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+    rv.forEach(function(el){o.observe(el)});
+  }else{rv.forEach(function(el){el.classList.add('in')})}
+})();
+</script>
+</body>
+</html>
